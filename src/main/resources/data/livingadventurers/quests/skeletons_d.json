@@ -1,0 +1,17 @@
+{
+  "type": "kill",
+  "rank": "D",
+  "target": "#minecraft:skeletons",
+  "count": 8,
+  "reward_xp": 80,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 8
+    },
+    {
+      "item": "minecraft:arrow",
+      "count": 32
+    }
+  ]
+}

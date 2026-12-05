@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "livingadventurers:dungeon_ruins",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 24,
+    "separation": 8,
+    "salt": 482910377
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "goods": [
+    {
+      "item": "minecraft:bread",
+      "count": 16,
+      "cost": {
+        "stone": "common",
+        "count": 2
+      },
+      "min_rank": "E",
+      "max_uses": 16
+    },
+    {
+      "item": "minecraft:cooked_beef",
+      "count": 12,
+      "cost": {
+        "stone": "common",
+        "count": 3
+      },
+      "min_rank": "E",
+      "max_uses": 16
+    },
+    {
+      "item": "minecraft:torch",
+      "count": 32,
+      "cost": {
+        "stone": "common",
+        "count": 2
+      },
+      "min_rank": "E",
+      "max_uses": 16
+    },
+    {
+      "item": "minecraft:arrow",
+      "count": 32,
+      "cost": {
+        "stone": "common",
+        "count": 3
+      },
+      "min_rank": "E",
+      "max_uses": 16
+    },
+    {
+      "item": "minecraft:golden_carrot",
+      "count": 8,
+      "cost": {
+        "stone": "common",
+        "count": 4
+      },
+      "min_rank": "E",
+      "max_uses": 16
+    },
+    {
+      "item": "livingadventurers:adventurer_journal",
+      "count": 1,
+      "cost": {
+        "stone": "common",
+        "count": 3
+      },
+      "min_rank": "E",
+      "max_uses": 4
+    },
+    {
+      "item": "minecraft:shield",
+      "count": 1,
+      "cost": {
+        "stone": "common",
+        "count": 10
+      },
+      "min_rank": "D",
+      "max_uses": 2
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "count": 2,
+      "cost": {
+        "stone": "common",
+        "count": 12
+      },
+      "min_rank": "D",
+      "max_uses": 16
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 8,
+      "cost": {
+        "stone": "common",
+        "count": 16
+      },
+      "min_rank": "D",
+      "max_uses": 16
+    },
+    {
+      "item": "minecraft:golden_apple",
+      "count": 1,
+      "cost": {
+        "stone": "pure",
+        "count": 2
+      },
+      "min_rank": "C",
+      "max_uses": 4
+    },
+    {
+      "item": "minecraft:name_tag",
+      "count": 1,
+      "cost": {
+        "stone": "pure",
+        "count": 1
+      },
+      "min_rank": "C",
+      "max_uses": 4
+    },
+    {
+      "item": "livingadventurers:quest_board",
+      "count": 1,
+      "cost": {
+        "stone": "pure",
+        "count": 2
+      },
+      "min_rank": "C",
+      "max_uses": 2
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 16,
+      "cost": {
+        "stone": "pure",
+        "count": 3
+      },
+      "min_rank": "B",
+      "max_uses": 16
+    },
+    {
+      "item": "minecraft:saddle",
+      "count": 1,
+      "cost": {
+        "stone": "pure",
+        "count": 3
+      },
+      "min_rank": "B",
+      "max_uses": 2
+    },
+    {
+      "item": "minecraft:ender_chest",
+      "count": 1,
+      "cost": {
+        "stone": "pure",
+        "count": 6
+      },
+      "min_rank": "B",
+      "max_uses": 2
+    },
+    {
+      "item": "minecraft:totem_of_undying",
+      "count": 1,
+      "cost": {
+        "stone": "true",
+        "count": 1
+      },
+      "min_rank": "A",
+      "max_uses": 2
+    },
+    {
+      "item": "minecraft:netherite_upgrade_smithing_template",
+      "count": 1,
+      "cost": {
+        "stone": "black",
+        "count": 2
+      },
+      "min_rank": "A",
+      "max_uses": 2
+    },
+    {
+      "item": "minecraft:enchanted_golden_apple",
+      "count": 1,
+      "cost": {
+        "stone": "true",
+        "count": 2
+      },
+      "min_rank": "S",
+      "max_uses": 2
+    },
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 1,
+      "cost": {
+        "stone": "black",
+        "count": 4
+      },
+      "min_rank": "S",
+      "max_uses": 2
+    },
+    {
+      "item": "minecraft:elytra",
+      "count": 1,
+      "cost": {
+        "stone": "true",
+        "count": 8
+      },
+      "min_rank": "SS",
+      "max_uses": 1
+    },
+    {
+      "item": "minecraft:nether_star",
+      "count": 1,
+      "cost": {
+        "stone": "black",
+        "count": 8
+      },
+      "min_rank": "SS",
+      "max_uses": 1
+    },
+    {
+      "item": "minecraft:totem_of_undying",
+      "count": 1,
+      "cost": {
+        "stone": "pure",
+        "count": 8
+      },
+      "min_rank": "A",
+      "max_uses": 2,
+      "seal": true
+    },
+    {
+      "item": "minecraft:enchanted_golden_apple",
+      "count": 1,
+      "cost": {
+        "stone": "true",
+        "count": 2
+      },
+      "min_rank": "S",
+      "max_uses": 2,
+      "seal": true
+    }
+  ]
+}

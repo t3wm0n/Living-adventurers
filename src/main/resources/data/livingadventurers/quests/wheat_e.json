@@ -1,0 +1,17 @@
+{
+  "type": "fetch",
+  "rank": "E",
+  "target": "minecraft:wheat",
+  "count": 16,
+  "reward_xp": 35,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 3
+    },
+    {
+      "item": "minecraft:cooked_beef",
+      "count": 4
+    }
+  ]
+}

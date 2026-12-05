@@ -1,0 +1,17 @@
+{
+  "type": "elite",
+  "rank": "B",
+  "target": "minecraft:vindicator",
+  "count": 1,
+  "reward_xp": 320,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 16
+    },
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 7
+    }
+  ]
+}

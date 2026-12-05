@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "pressed=false": {
+      "model": "livingadventurers:block/arena_switch"
+    },
+    "pressed=true": {
+      "model": "livingadventurers:block/arena_switch_on"
+    }
+  }
+}

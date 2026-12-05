@@ -1,0 +1,28 @@
+{
+  "type": "journey",
+  "rank": "B",
+  "reward_xp": 650,
+  "stages": [
+    {
+      "type": "reach"
+    },
+    {
+      "type": "clue"
+    },
+    {
+      "type": "defeat",
+      "target": "minecraft:pillager",
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 8
+    },
+    {
+      "item": "livingadventurers:map_fragment",
+      "count": 2
+    }
+  ]
+}

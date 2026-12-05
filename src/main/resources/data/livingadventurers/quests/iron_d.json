@@ -1,0 +1,13 @@
+{
+  "type": "fetch",
+  "rank": "D",
+  "target": "minecraft:iron_ingot",
+  "count": 12,
+  "reward_xp": 80,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 10
+    }
+  ]
+}

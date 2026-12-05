@@ -1,0 +1,13 @@
+{
+  "type": "elite",
+  "rank": "S",
+  "exam": true,
+  "reward_xp": 0,
+  "target": "minecraft:evoker",
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 2
+    }
+  ]
+}

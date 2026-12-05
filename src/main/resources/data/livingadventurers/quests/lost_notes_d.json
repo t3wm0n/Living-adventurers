@@ -1,0 +1,26 @@
+{
+  "type": "journey",
+  "rank": "D",
+  "reward_xp": 260,
+  "stages": [
+    {
+      "type": "reach"
+    },
+    {
+      "type": "clue"
+    },
+    {
+      "type": "inspect"
+    }
+  ],
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 14
+    },
+    {
+      "item": "livingadventurers:map_fragment",
+      "count": 1
+    }
+  ]
+}

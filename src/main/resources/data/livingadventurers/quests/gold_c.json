@@ -1,0 +1,17 @@
+{
+  "type": "fetch",
+  "rank": "C",
+  "target": "minecraft:gold_ingot",
+  "count": 16,
+  "reward_xp": 140,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 9
+    },
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 2
+    }
+  ]
+}

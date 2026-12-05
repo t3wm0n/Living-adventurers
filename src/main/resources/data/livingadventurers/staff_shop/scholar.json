@@ -1,0 +1,104 @@
+{
+  "goods": [
+    {
+      "item": "minecraft:book",
+      "count": 8,
+      "cost": {
+        "stone": "common",
+        "count": 3
+      },
+      "min_rank": "E",
+      "max_uses": 16
+    },
+    {
+      "item": "minecraft:enchanting_table",
+      "count": 1,
+      "cost": {
+        "stone": "common",
+        "count": 25
+      },
+      "min_rank": "E",
+      "max_uses": 2
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "count": 32,
+      "cost": {
+        "stone": "common",
+        "count": 5
+      },
+      "min_rank": "E",
+      "max_uses": 16
+    },
+    {
+      "item": "minecraft:name_tag",
+      "count": 2,
+      "cost": {
+        "stone": "common",
+        "count": 6
+      },
+      "min_rank": "E",
+      "max_uses": 8
+    },
+    {
+      "item": "minecraft:spyglass",
+      "count": 1,
+      "cost": {
+        "stone": "common",
+        "count": 10
+      },
+      "min_rank": "E",
+      "max_uses": 2
+    },
+    {
+      "item": "livingadventurers:map_fragment",
+      "count": 1,
+      "cost": {
+        "stone": "common",
+        "count": 8
+      },
+      "min_rank": "D",
+      "max_uses": 8
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 8,
+      "cost": {
+        "stone": "pure",
+        "count": 2
+      },
+      "min_rank": "D",
+      "max_uses": 8
+    },
+    {
+      "item": "livingadventurers:tracker_compass",
+      "count": 1,
+      "cost": {
+        "stone": "pure",
+        "count": 5
+      },
+      "min_rank": "C",
+      "max_uses": 4
+    },
+    {
+      "item": "minecraft:recovery_compass",
+      "count": 1,
+      "cost": {
+        "stone": "pure",
+        "count": 4
+      },
+      "min_rank": "C",
+      "max_uses": 2
+    },
+    {
+      "item": "minecraft:ender_eye",
+      "count": 2,
+      "cost": {
+        "stone": "pure",
+        "count": 3
+      },
+      "min_rank": "B",
+      "max_uses": 8
+    }
+  ]
+}

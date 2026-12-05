@@ -1,0 +1,25 @@
+{
+  "type": "elite",
+  "rank": "SSS",
+  "target": "minecraft:warden",
+  "count": 1,
+  "reward_xp": 3000,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 4
+    },
+    {
+      "item": "livingadventurers:black_magestone",
+      "count": 2
+    },
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 3
+    },
+    {
+      "item": "minecraft:enchanted_golden_apple",
+      "count": 2
+    }
+  ]
+}

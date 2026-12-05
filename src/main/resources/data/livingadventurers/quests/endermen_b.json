@@ -1,0 +1,21 @@
+{
+  "type": "kill",
+  "rank": "B",
+  "target": "minecraft:enderman",
+  "count": 6,
+  "reward_xp": 260,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 12
+    },
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 3
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "count": 4
+    }
+  ]
+}

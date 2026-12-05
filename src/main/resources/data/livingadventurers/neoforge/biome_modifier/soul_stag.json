@@ -1,0 +1,15 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:dark_forest",
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp",
+    "minecraft:soul_sand_valley"
+  ],
+  "spawners": {
+    "type": "livingadventurers:soul_stag",
+    "weight": 3,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

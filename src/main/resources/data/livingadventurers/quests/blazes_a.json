@@ -1,0 +1,13 @@
+{
+  "type": "kill",
+  "rank": "A",
+  "target": "minecraft:blaze",
+  "count": 10,
+  "reward_xp": 450,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 10
+    }
+  ]
+}

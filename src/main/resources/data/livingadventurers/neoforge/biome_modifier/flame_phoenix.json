@@ -1,0 +1,16 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:desert",
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands",
+    "minecraft:savanna_plateau"
+  ],
+  "spawners": {
+    "type": "livingadventurers:flame_phoenix",
+    "weight": 3,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

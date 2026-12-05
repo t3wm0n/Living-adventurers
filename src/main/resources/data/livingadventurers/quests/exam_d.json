@@ -1,0 +1,25 @@
+{
+  "type": "journey",
+  "rank": "D",
+  "exam": true,
+  "reward_xp": 0,
+  "stages": [
+    {
+      "type": "reach"
+    },
+    {
+      "type": "clue"
+    },
+    {
+      "type": "defeat",
+      "target": "minecraft:pillager",
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 16
+    }
+  ]
+}

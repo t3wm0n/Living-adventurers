@@ -1,0 +1,21 @@
+{
+  "type": "elite",
+  "rank": "SS",
+  "target": "minecraft:piglin_brute",
+  "count": 1,
+  "reward_xp": 1500,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 4
+    },
+    {
+      "item": "livingadventurers:black_magestone",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "elite",
+  "rank": "SS",
+  "exam": true,
+  "reward_xp": 0,
+  "target": "minecraft:ravager",
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 3
+    }
+  ]
+}

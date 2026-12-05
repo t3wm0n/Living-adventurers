@@ -1,0 +1,13 @@
+{
+  "type": "elite",
+  "rank": "A",
+  "target": "minecraft:ravager",
+  "count": 1,
+  "reward_xp": 550,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 14
+    }
+  ]
+}

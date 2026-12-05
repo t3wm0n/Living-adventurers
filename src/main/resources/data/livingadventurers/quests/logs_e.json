@@ -1,0 +1,13 @@
+{
+  "type": "fetch",
+  "rank": "E",
+  "target": "#minecraft:logs",
+  "count": 24,
+  "reward_xp": 35,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 4
+    }
+  ]
+}

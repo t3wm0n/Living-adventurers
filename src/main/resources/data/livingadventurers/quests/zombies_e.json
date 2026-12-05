@@ -1,0 +1,13 @@
+{
+  "type": "kill",
+  "rank": "E",
+  "target": "minecraft:zombie",
+  "count": 5,
+  "reward_xp": 40,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 4
+    }
+  ]
+}

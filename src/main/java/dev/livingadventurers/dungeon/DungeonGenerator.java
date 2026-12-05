@@ -1,0 +1,379 @@
+package dev.livingadventurers.dungeon;
+
+import dev.livingadventurers.LivingAdventurers;
+import dev.livingadventurers.ModRegistry;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.RandomizableContainer;
+import net.minecraft.world.phys.AABB;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** Builds a fresh labyrinth and its arena in a plot, replacing whatever was there. */
+final class DungeonGenerator {
+    private static final int N = DungeonLayout.N;
+    private static final int P = DungeonLayout.PITCH;
+    private static final int FLOOR = DungeonLayout.FLOOR;
+    private static final int HEIGHT = 4;
+    private static final int[] DX = {0, 1, 0, -1};
+    private static final int[] DZ = {-1, 0, 1, 0};
+    private static final Direction[] DIRS = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
+
+    private final ServerLevel level;
+    private final DungeonData.Plot plot;
+    private final RandomSource random;
+    private final int ox;
+    private final int oz;
+    private static final int L = DungeonLayout.LEVELS;
+    private final int[][][] doors = new int[L][N][N];
+    private final int[][][] depth = new int[L][N][N];
+    private final boolean[][][] blocked = new boolean[L][N][N];
+    private final int[][] ramp = new int[L - 1][4];
+
+    private DungeonGenerator(ServerLevel level, DungeonData.Plot plot) {
+        this.level = level;
+        this.plot = plot;
+        this.random = RandomSource.create(plot.seed);
+        this.ox = plot.ox();
+        this.oz = plot.oz();
+    }
+
+    static void generate(ServerLevel level, DungeonData.Plot plot) {
+        plot.seed = level.random.nextLong();
+        plot.cleared = false;
+        plot.pressed = 0;
+        new DungeonGenerator(level, plot).build();
+    }
+
+    private void build() {
+        clear();
+        plan();
+        walls();
+        ramps();
+        arena();
+        loot();
+        traps();
+        mobs();
+        BlockPos portal = DungeonLayout.portal(plot);
+        set(portal, ModRegistry.DUNGEON_PORTAL.get().defaultBlockState());
+        spawnKeeper();
+    }
+
+    // ---- helpers ----
+
+    private void set(BlockPos pos, BlockState state) {
+        level.setBlock(pos, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+    }
+
+    private void set(int x, int y, int z, BlockState state) {
+        set(new BlockPos(x, y, z), state);
+    }
+
+    private void fill(int x1, int y1, int z1, int x2, int y2, int z2, BlockState state) {
+        for (int x = x1; x <= x2; x++) for (int y = y1; y <= y2; y++) for (int z = z1; z <= z2; z++) set(x, y, z, state);
+    }
+
+    private BlockState brick() {
+        float r = random.nextFloat();
+        return (r < 0.12F ? Blocks.MOSSY_STONE_BRICKS : r < 0.24F ? Blocks.CRACKED_STONE_BRICKS : Blocks.STONE_BRICKS).defaultBlockState();
+    }
+
+    private void clear() {
+        AABB box = new AABB(ox - 2, FLOOR - 4, oz - 2, ox + DungeonLayout.WIDTH + 2, FLOOR + 30, oz + DungeonLayout.DEPTH + 2);
+        for (Entity entity : level.getEntitiesOfClass(Entity.class, box, e -> !(e instanceof Player))) entity.discard();
+        BlockState air = Blocks.AIR.defaultBlockState();
+        for (int x = ox - 1; x <= ox + DungeonLayout.WIDTH; x++) {
+            for (int z = oz - 1; z <= oz + DungeonLayout.DEPTH; z++) {
+                for (int y = FLOOR; y <= FLOOR + 26; y++) set(x, y, z, air);
+            }
+        }
+    }
+
+    // ---- maze ----
+
+    private int[] start(int level) {
+        return level == 0 ? new int[] {0, 0} : new int[] {ramp[level - 1][2], ramp[level - 1][3]};
+    }
+
+    private boolean bad(int x, int z) {
+        return x == 4 && z == N - 1 || x == 0 && z == 0;
+    }
+
+    /** Picks the ramps and grows one maze per level; retries until every open cell is reachable. */
+    private void plan() {
+        for (int attempt = 0; attempt < 200; attempt++) {
+            for (int l = 0; l < L; l++) {
+                for (int x = 0; x < N; x++) {
+                    java.util.Arrays.fill(doors[l][x], 0);
+                    java.util.Arrays.fill(depth[l][x], 0);
+                    java.util.Arrays.fill(blocked[l][x], false);
+                }
+            }
+            boolean ok = true;
+            for (int k = 0; k < L - 1 && ok; k++) {
+                int ax = random.nextInt(N - 1);
+                int az = random.nextInt(N);
+                if (bad(ax, az) || bad(ax + 1, az)) ok = false;
+                if (k > 0) {
+                    int[] prev = ramp[k - 1];
+                    for (int x = ax; x <= ax + 1; x++) {
+                        for (int px = prev[0]; px <= prev[0] + 1; px++) if (x == px && az == prev[1]) ok = false;
+                    }
+                }
+                ramp[k] = new int[] {ax, az, ax + 1, az};
+            }
+            if (!ok) continue;
+            for (int k = 0; k < L - 1; k++) {
+                blocked[k][ramp[k][2]][ramp[k][3]] = true;
+                blocked[k + 1][ramp[k][0]][ramp[k][1]] = true;
+            }
+            for (int l = 0; l < L && ok; l++) {
+                int open = 0;
+                for (int x = 0; x < N; x++) for (int z = 0; z < N; z++) if (!blocked[l][x][z]) open++;
+                int[] s = start(l);
+                ok = !blocked[l][s[0]][s[1]] && carve(l, s[0], s[1]) == open;
+            }
+            if (ok) return;
+        }
+    }
+
+    private int carve(int level, int sx, int sz) {
+        boolean[][] seen = new boolean[N][N];
+        for (int x = 0; x < N; x++) for (int z = 0; z < N; z++) seen[x][z] = blocked[level][x][z];
+        List<int[]> stack = new ArrayList<>();
+        stack.add(new int[] {sx, sz});
+        seen[sx][sz] = true;
+        int count = 1;
+        while (!stack.isEmpty()) {
+            int[] cell = stack.get(stack.size() - 1);
+            List<Integer> options = new ArrayList<>();
+            for (int d = 0; d < 4; d++) {
+                int nx = cell[0] + DX[d];
+                int nz = cell[1] + DZ[d];
+                if (nx >= 0 && nz >= 0 && nx < N && nz < N && !seen[nx][nz]) options.add(d);
+            }
+            if (options.isEmpty()) {
+                stack.remove(stack.size() - 1);
+                continue;
+            }
+            int d = options.get(random.nextInt(options.size()));
+            int nx = cell[0] + DX[d];
+            int nz = cell[1] + DZ[d];
+            doors[level][cell[0]][cell[1]] |= 1 << d;
+            doors[level][nx][nz] |= 1 << ((d + 2) % 4);
+            depth[level][nx][nz] = depth[level][cell[0]][cell[1]] + 1;
+            seen[nx][nz] = true;
+            count++;
+            stack.add(new int[] {nx, nz});
+        }
+        return count;
+    }
+
+    private void walls() {
+        int top = DungeonLayout.levelY(L - 1) + HEIGHT + 1;
+        for (int x = 0; x < DungeonLayout.MAZE; x++) {
+            for (int z = 0; z < DungeonLayout.MAZE; z++) {
+                for (int y = FLOOR; y <= top; y++) set(ox + x, y, oz + z, brick());
+            }
+        }
+        BlockState air = Blocks.AIR.defaultBlockState();
+        for (int l = 0; l < L; l++) {
+            int y0 = DungeonLayout.levelY(l);
+            for (int cx = 0; cx < N; cx++) {
+                for (int cz = 0; cz < N; cz++) {
+                    if (blocked[l][cx][cz]) continue;
+                    int x0 = ox + cx * P + 1;
+                    int z0 = oz + cz * P + 1;
+                    fill(x0, y0 + 1, z0, x0 + 2, y0 + HEIGHT, z0 + 2, air);
+                    for (int d = 0; d < 4; d++) {
+                        if ((doors[l][cx][cz] & (1 << d)) == 0) continue;
+                        switch (d) {
+                            case 0 -> fill(x0, y0 + 1, z0 - 1, x0 + 2, y0 + HEIGHT, z0 - 1, air);
+                            case 1 -> fill(x0 + 3, y0 + 1, z0, x0 + 3, y0 + HEIGHT, z0 + 2, air);
+                            case 2 -> fill(x0, y0 + 1, z0 + 3, x0 + 2, y0 + HEIGHT, z0 + 3, air);
+                            default -> fill(x0 - 1, y0 + 1, z0, x0 - 1, y0 + HEIGHT, z0 + 2, air);
+                        }
+                    }
+                    if (random.nextFloat() < 0.15F) set(x0, y0 + HEIGHT, z0, Blocks.COBWEB.defaultBlockState());
+                }
+            }
+        }
+        int top0 = DungeonLayout.ARENA_FLOOR;
+        fill(ox + 17, top0 + 1, oz + DungeonLayout.MAZE - 1, ox + 19, top0 + HEIGHT, oz + DungeonLayout.MAZE - 1, air);
+    }
+
+    /** Each ramp climbs five blocks east over two cells; the hole above it leaves room for the head. */
+    private void ramps() {
+        BlockState air = Blocks.AIR.defaultBlockState();
+        BlockState stairs = Blocks.STONE_BRICK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.EAST);
+        for (int k = 0; k < L - 1; k++) {
+            int y0 = DungeonLayout.levelY(k);
+            int x0 = ox + ramp[k][0] * P + 1;
+            int z0 = oz + ramp[k][1] * P + 1;
+            fill(x0 + 3, y0 + 1, z0, x0 + 3, y0 + HEIGHT, z0 + 2, air);
+            fill(x0 + 2, y0 + 5, z0, x0 + 4, y0 + 5, z0 + 2, air);
+            fill(x0 + 3, y0 + 6, z0, x0 + 3, y0 + 6, z0 + 2, air);
+            for (int i = 0; i < 5; i++) {
+                for (int z = z0; z <= z0 + 2; z++) {
+                    for (int y = y0 + 1; y < y0 + 1 + i; y++) set(x0 + 1 + i, y, z, brick());
+                    set(x0 + 1 + i, y0 + 1 + i, z, stairs);
+                }
+            }
+        }
+    }
+
+    // ---- arena ----
+
+    private void arena() {
+        int ax = ox + DungeonLayout.ARENA_X;
+        int az = oz + DungeonLayout.ARENA_Z;
+        int size = DungeonLayout.ARENA_SIZE;
+        int base = DungeonLayout.ARENA_FLOOR;
+        int top = base + DungeonLayout.ARENA_HEIGHT;
+        for (int x = ax - 1; x <= ax + size; x++) {
+            for (int z = az - 1; z <= az + size; z++) {
+                for (int y = FLOOR; y <= top + 1; y++) set(x, y, z, brick());
+            }
+        }
+        BlockState air = Blocks.AIR.defaultBlockState();
+        fill(ax, base + 1, az, ax + size - 1, top, az + size - 1, air);
+        for (int x = ax; x < ax + size; x++) {
+            for (int z = az; z < az + size; z++) {
+                set(x, base, z, ((x + z) % 2 == 0 ? Blocks.DEEPSLATE_BRICKS : Blocks.DEEPSLATE_TILES).defaultBlockState());
+            }
+        }
+        // doorway back into the maze
+        fill(ox + 17, base + 1, az - 1, ox + 19, base + HEIGHT, az - 1, air);
+        BlockPos c = DungeonLayout.arenaCenter(plot);
+        for (int dx : new int[] {-6, 6}) {
+            for (int dz : new int[] {-6, 6}) {
+                for (int y = 1; y <= 8; y++) set(c.offset(dx, y, dz), (y == 8 ? Blocks.CHISELED_STONE_BRICKS : Blocks.STONE_BRICKS).defaultBlockState());
+            }
+        }
+        for (BlockPos pos : DungeonLayout.switches(plot)) set(pos, ModRegistry.ARENA_SWITCH.get().defaultBlockState());
+        for (int i = 0; i < 8; i++) {
+            double angle = i * Math.PI / 4.0;
+            set(c.offset((int) Math.round(Math.cos(angle) * 5), 0, (int) Math.round(Math.sin(angle) * 5)),
+                    ModRegistry.TRAP_TILE.get().defaultBlockState());
+        }
+    }
+
+    private void spawnKeeper() {
+        BlockPos c = DungeonLayout.arenaCenter(plot);
+        KeeperEntity keeper = ModRegistry.KEEPER.get().create(level);
+        if (keeper == null) return;
+        keeper.moveTo(c.getX() + 0.5, c.getY() + 1, c.getZ() + 0.5, 0.0F, 0.0F);
+        level.addFreshEntity(keeper);
+    }
+
+    // ---- contents ----
+
+    private boolean reserved(int level, int cx, int cz) {
+        if (level == 0 && cx == 0 && cz == 0 || level == L - 1 && cx == 4 && cz == N - 1) return true;
+        for (int[] r : ramp) {
+            if (cx == r[0] && cz == r[1] || cx == r[2] && cz == r[3]) return true;
+        }
+        return false;
+    }
+
+    private void loot() {
+        List<int[]> ends = new ArrayList<>();
+        for (int l = 0; l < L; l++) {
+            for (int cx = 0; cx < N; cx++) {
+                for (int cz = 0; cz < N; cz++) {
+                    if (!blocked[l][cx][cz] && !reserved(l, cx, cz) && Integer.bitCount(doors[l][cx][cz]) == 1) ends.add(new int[] {l, cx, cz});
+                }
+            }
+        }
+        ends.sort((a, b) -> (b[0] * 100 + depth[b[0]][b[1]][b[2]]) - (a[0] * 100 + depth[a[0]][a[1]][a[2]]));
+        ResourceKey<LootTable> table = ResourceKey.create(Registries.LOOT_TABLE, LivingAdventurers.id("chests/dungeon"));
+        for (int i = 0; i < Math.min(8, ends.size()); i++) {
+            int[] cell = ends.get(i);
+            int l = cell[0];
+            int d = Integer.numberOfTrailingZeros(doors[l][cell[1]][cell[2]]);
+            BlockPos center = DungeonLayout.cellCenter(plot, l, cell[1], cell[2]).above();
+            Direction facing = DIRS[d];
+            BlockPos chest = center.offset(-DX[d], 0, -DZ[d]);
+            set(chest, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, facing));
+            RandomizableContainer.setBlockEntityLootTable(level, random, chest, table);
+            if (i >= 4 && random.nextFloat() < 0.5F) {
+                set(chest, Blocks.AIR.defaultBlockState());
+                mimic(chest, facing);
+            }
+            if (i < 4) {
+                for (int k = -1; k <= 1; k++) {
+                    for (int y = 0; y < HEIGHT; y++) {
+                        set(center.offset(DZ[d] != 0 ? k : 0, y, DX[d] != 0 ? k : 0), ModRegistry.SECRET_WALL.get().defaultBlockState());
+                    }
+                }
+            }
+        }
+    }
+
+    private void mimic(BlockPos pos, Direction facing) {
+        dev.livingadventurers.mob.MimicEntity mimic = ModRegistry.MIMIC.get().create(level);
+        if (mimic == null) return;
+        mimic.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, facing.toYRot(), 0.0F);
+        mimic.setDisguise(dev.livingadventurers.mob.MimicEntity.Disguise.CHEST);
+        mimic.setPersistenceRequired();
+        level.addFreshEntity(mimic);
+    }
+
+    private List<int[]> cells(int minDepth, int minDoors) {
+        List<int[]> cells = new ArrayList<>();
+        for (int l = 0; l < L; l++) {
+            for (int cx = 0; cx < N; cx++) {
+                for (int cz = 0; cz < N; cz++) {
+                    if (!blocked[l][cx][cz] && !reserved(l, cx, cz) && depth[l][cx][cz] >= minDepth
+                            && Integer.bitCount(doors[l][cx][cz]) >= minDoors) cells.add(new int[] {l, cx, cz});
+                }
+            }
+        }
+        return cells;
+    }
+
+    private void traps() {
+        List<int[]> cells = cells(3, 2);
+        for (int i = 0; i < 14 && !cells.isEmpty(); i++) {
+            int[] cell = cells.remove(random.nextInt(cells.size()));
+            set(DungeonLayout.cellCenter(plot, cell[0], cell[1], cell[2]), ModRegistry.TRAP_TILE.get().defaultBlockState());
+        }
+    }
+
+    private void mobs() {
+        EntityType<?>[] kinds = {EntityType.ZOMBIE, EntityType.SKELETON, EntityType.SPIDER, EntityType.HUSK, EntityType.STRAY};
+        List<int[]> cells = cells(2, 1);
+        for (int i = 0; i < 24 && !cells.isEmpty(); i++) {
+            int[] cell = cells.remove(random.nextInt(cells.size()));
+            BlockPos pos = DungeonLayout.cellCenter(plot, cell[0], cell[1], cell[2]).above();
+            float roll = random.nextFloat();
+            EntityType<?> kind;
+            if (cell[0] >= 1 && roll < 0.15F) kind = ModRegistry.MAD_ADVENTURER.get();
+            else if (roll < 0.40F) kind = ModRegistry.SKELETON_WARRIOR.get();
+            else if (cell[0] >= 1 && roll < 0.60F && dev.livingadventurers.compat.spellengine.SpellEngineCompat.hasMagicMods()) kind = ModRegistry.SKELETON_MAGE.get();
+            else kind = kinds[random.nextInt(kinds.length)];
+            Entity entity = kind.create(level);
+            if (!(entity instanceof Mob mob)) continue;
+            mob.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
+            mob.setPersistenceRequired();
+            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null);
+            level.addFreshEntity(mob);
+        }
+    }
+}

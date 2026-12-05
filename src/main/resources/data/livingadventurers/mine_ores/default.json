@@ -1,0 +1,85 @@
+{
+  "ores": [
+    {
+      "block": "minecraft:coal_ore",
+      "deepslate": "minecraft:deepslate_coal_ore",
+      "min_depth": 0,
+      "max_depth": 30,
+      "weight": 12,
+      "min_vein": 3,
+      "max_vein": 7
+    },
+    {
+      "block": "minecraft:coal_ore",
+      "deepslate": "minecraft:deepslate_coal_ore",
+      "min_depth": 31,
+      "max_depth": 512,
+      "weight": 4,
+      "min_vein": 3,
+      "max_vein": 6
+    },
+    {
+      "block": "minecraft:copper_ore",
+      "deepslate": "minecraft:deepslate_copper_ore",
+      "min_depth": 0,
+      "max_depth": 34,
+      "weight": 9,
+      "min_vein": 3,
+      "max_vein": 7
+    },
+    {
+      "block": "minecraft:iron_ore",
+      "deepslate": "minecraft:deepslate_iron_ore",
+      "min_depth": 14,
+      "max_depth": 512,
+      "weight": 9,
+      "min_vein": 2,
+      "max_vein": 6
+    },
+    {
+      "block": "minecraft:gold_ore",
+      "deepslate": "minecraft:deepslate_gold_ore",
+      "min_depth": 24,
+      "max_depth": 512,
+      "weight": 4,
+      "min_vein": 2,
+      "max_vein": 4
+    },
+    {
+      "block": "minecraft:redstone_ore",
+      "deepslate": "minecraft:deepslate_redstone_ore",
+      "min_depth": 28,
+      "max_depth": 512,
+      "weight": 4,
+      "min_vein": 2,
+      "max_vein": 5
+    },
+    {
+      "block": "minecraft:lapis_ore",
+      "deepslate": "minecraft:deepslate_lapis_ore",
+      "min_depth": 24,
+      "max_depth": 512,
+      "weight": 3,
+      "min_vein": 2,
+      "max_vein": 4
+    },
+    {
+      "block": "minecraft:emerald_ore",
+      "deepslate": "minecraft:deepslate_emerald_ore",
+      "min_depth": 30,
+      "max_depth": 512,
+      "weight": 1,
+      "min_vein": 1,
+      "max_vein": 1
+    },
+    {
+      "block": "minecraft:diamond_ore",
+      "deepslate": "minecraft:deepslate_diamond_ore",
+      "min_depth": 36,
+      "max_depth": 512,
+      "weight": 2,
+      "min_vein": 1,
+      "max_vein": 3
+    }
+  ]
+}

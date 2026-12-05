@@ -1,0 +1,13 @@
+{
+  "type": "elite",
+  "rank": "E",
+  "exam": true,
+  "reward_xp": 0,
+  "target": "minecraft:zombie",
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 10
+    }
+  ]
+}

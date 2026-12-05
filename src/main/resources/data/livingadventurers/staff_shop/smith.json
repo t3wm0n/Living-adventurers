@@ -1,0 +1,124 @@
+{
+  "goods": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 16,
+      "cost": {
+        "stone": "common",
+        "count": 6
+      },
+      "min_rank": "E",
+      "max_uses": 16
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 8,
+      "cost": {
+        "stone": "common",
+        "count": 6
+      },
+      "min_rank": "D",
+      "max_uses": 16
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 2,
+      "cost": {
+        "stone": "pure",
+        "count": 2
+      },
+      "min_rank": "C",
+      "max_uses": 8
+    },
+    {
+      "item": "minecraft:netherite_scrap",
+      "count": 1,
+      "cost": {
+        "stone": "true",
+        "count": 3
+      },
+      "min_rank": "A",
+      "max_uses": 4
+    },
+    {
+      "item": "minecraft:anvil",
+      "count": 1,
+      "cost": {
+        "stone": "common",
+        "count": 20
+      },
+      "min_rank": "D",
+      "max_uses": 2
+    },
+    {
+      "item": "minecraft:grindstone",
+      "count": 1,
+      "cost": {
+        "stone": "common",
+        "count": 8
+      },
+      "min_rank": "E",
+      "max_uses": 2
+    },
+    {
+      "item": "minecraft:smithing_table",
+      "count": 1,
+      "cost": {
+        "stone": "common",
+        "count": 8
+      },
+      "min_rank": "E",
+      "max_uses": 2
+    },
+    {
+      "item": "minecraft:shield",
+      "count": 1,
+      "cost": {
+        "stone": "common",
+        "count": 10
+      },
+      "min_rank": "D",
+      "max_uses": 2
+    },
+    {
+      "item": "minecraft:crossbow",
+      "count": 1,
+      "cost": {
+        "stone": "common",
+        "count": 10
+      },
+      "min_rank": "D",
+      "max_uses": 2
+    },
+    {
+      "item": "minecraft:arrow",
+      "count": 64,
+      "cost": {
+        "stone": "common",
+        "count": 5
+      },
+      "min_rank": "E",
+      "max_uses": 16
+    },
+    {
+      "item": "minecraft:spectral_arrow",
+      "count": 16,
+      "cost": {
+        "stone": "pure",
+        "count": 2
+      },
+      "min_rank": "C",
+      "max_uses": 8
+    },
+    {
+      "item": "minecraft:iron_pickaxe",
+      "count": 1,
+      "cost": {
+        "stone": "common",
+        "count": 8
+      },
+      "min_rank": "E",
+      "max_uses": 2
+    }
+  ]
+}
