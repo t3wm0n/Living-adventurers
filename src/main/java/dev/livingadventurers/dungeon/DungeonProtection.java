@@ -19,6 +19,12 @@ import net.neoforged.neoforge.event.level.PistonEvent;
  */
 public final class DungeonProtection {
     public static void register() {
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) -> {
+            if (!(e.getLevel() instanceof ServerLevel server) || server.dimension() != DungeonManager.DUNGEON
+                    || e.getEntity() instanceof net.minecraft.world.entity.player.Player) return;
+            DungeonData.Plot plot = DungeonData.get(server.getServer()).plotAt(e.getEntity().blockPosition());
+            if (plot != null && DungeonManager.isStale(e.getEntity(), plot)) e.setCanceled(true);
+        });
         NeoForge.EVENT_BUS.addListener((BlockEvent.BreakEvent e) -> {
             if (!e.getPlayer().isCreative() && locked(e.getLevel(), e.getPos())) e.setCanceled(true);
         });

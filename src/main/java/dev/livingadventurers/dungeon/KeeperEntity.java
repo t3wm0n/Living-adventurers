@@ -1,6 +1,12 @@
 package dev.livingadventurers.dungeon;
 
 import dev.livingadventurers.Config;
+import dev.livingadventurers.ModRegistry;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -48,8 +54,8 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Labyrinth Keeper. Its shield only drops when the arena mechanisms are pressed, and returns at
- * each health phase. Every attack is telegraphed with particles before it lands.
+ * Labyrinth Keeper. Its shield is fed by ward crystals on the arena pillars: break them all and it
+ * drops for a few seconds, then returns with a fresh wave. Every attack is telegraphed with particles.
  */
 public class KeeperEntity extends Monster implements GeoEntity {
     private enum Attack { NONE, SLAM, CHARGE, RUNES, WALLS }
@@ -61,6 +67,8 @@ public class KeeperEntity extends Monster implements GeoEntity {
     private final List<Wall> walls = new ArrayList<>();
     private final List<Vec3> marks = new ArrayList<>();
     private final Set<UUID> hit = new HashSet<>();
+    private final List<UUID> wards = new ArrayList<>();
+    private boolean wardsSpawned;
     private static final EntityDataAccessor<Boolean> SHIELD = SynchedEntityData.defineId(KeeperEntity.class, EntityDataSerializers.BOOLEAN);
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.keeper.idle");
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.keeper.walk");
@@ -181,15 +189,80 @@ public class KeeperEntity extends Monster implements GeoEntity {
         return super.hurt(source, amount);
     }
 
-    void dropShield() {
+    private void dropShield(ServerLevel level) {
         if (!isShielded()) return;
         setShield(false);
-        stunned = 60;
+        wards.clear();
+        wardsSpawned = false;
+        stunned = 140;
         triggerAnim("attack", "stun");
         attack = Attack.NONE;
         setAggressive(false);
         playSound(SoundEvents.SHIELD_BREAK, 1.5F, 0.7F);
         bar.getPlayers().forEach(p -> p.displayClientMessage(Component.translatable("boss.livingadventurers.keeper_open"), true));
+    }
+
+    private void raiseShield(ServerLevel level) {
+        setShield(true);
+        wardsSpawned = false;
+        wards.clear();
+        if (phase >= 2) summonMinions(level, phase == 2 ? 2 : 4);
+    }
+
+    private void tickWards(ServerLevel level) {
+        if (tickCount % 10 != 0) return;
+        if (!wardsSpawned) {
+            spawnWards(level);
+            return;
+        }
+        wards.removeIf(id -> {
+            Entity entity = level.getEntity(id);
+            return entity == null || !entity.isAlive();
+        });
+        if (wards.isEmpty()) dropShield(level);
+    }
+
+    private void spawnWards(ServerLevel level) {
+        DungeonData.Plot plot = DungeonManager.plotOf(this);
+        if (plot == null) return;
+        BlockPos[] pillars = DungeonLayout.pillars(plot);
+        int[] order = {0, 2, 4, 1, 3};
+        int count = Math.min(pillars.length, phase + 2);
+        wards.clear();
+        for (int i = 0; i < count; i++) {
+            BlockPos top = pillars[order[i]];
+            WardCrystal crystal = ModRegistry.WARD_CRYSTAL.get().create(level);
+            if (crystal == null) continue;
+            crystal.moveTo(top.getX() + 0.5, top.getY() + 1.0, top.getZ() + 0.5, 0.0F, 0.0F);
+            crystal.setup(getUUID(), phase);
+            crystal.setBeamTarget(blockPosition().above(2));
+            DungeonManager.stamp(crystal, plot);
+            level.addFreshEntity(crystal);
+            wards.add(crystal.getUUID());
+            level.sendParticles(ParticleTypes.END_ROD, crystal.getX(), crystal.getY() + 1.0, crystal.getZ(), 20, 0.5, 0.5, 0.5, 0.05);
+        }
+        wardsSpawned = true;
+        for (ServerPlayer p : bar.getPlayers()) {
+            p.displayClientMessage(Component.translatable("boss.livingadventurers.keeper_wards", wards.size()), true);
+        }
+    }
+
+    private void summonMinions(ServerLevel level, int count) {
+        int alive = level.getEntitiesOfClass(Mob.class, getBoundingBox().inflate(30.0, 8.0, 30.0), m -> m.getTags().contains("keeper_minion")).size();
+        for (int i = alive; i < count; i++) {
+            Mob mob = ModRegistry.SKELETON_WARRIOR.get().create(level);
+            if (mob == null) continue;
+            double angle = random.nextDouble() * Math.PI * 2.0;
+            mob.moveTo(getX() + Math.cos(angle) * 7.0, getY(), getZ() + Math.sin(angle) * 7.0, random.nextFloat() * 360.0F, 0.0F);
+            mob.addTag("keeper_minion");
+            getTags().stream().filter(t -> t.startsWith(DungeonManager.GEN_TAG)).forEach(mob::addTag);
+            mob.setPersistenceRequired();
+            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(mob.blockPosition()), MobSpawnType.MOB_SUMMONED, null);
+            LivingEntity target = getTarget();
+            if (target != null) mob.setTarget(target);
+            level.addFreshEntity(mob);
+            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, mob.getX(), mob.getY() + 1.0, mob.getZ(), 15, 0.4, 0.8, 0.4, 0.03);
+        }
     }
 
     // ---- behaviour ----
@@ -205,17 +278,18 @@ public class KeeperEntity extends Monster implements GeoEntity {
         int now = ratio > 0.66F ? 1 : ratio > 0.33F ? 2 : 3;
         if (now > phase) {
             phase = now;
-            setShield(true);
+            raiseShield(level);
             triggerAnim("attack", "roar");
             stunned = 40;
             attack = Attack.NONE;
-            DungeonManager.rearm(level, this);
             playSound(SoundEvents.RAVAGER_ROAR, 1.5F, 0.7F);
             bar.getPlayers().forEach(p -> p.displayClientMessage(Component.translatable("boss.livingadventurers.keeper_phase", phase), true));
         }
+        if (isShielded()) tickWards(level);
         if (stunned > 0) {
             stunned--;
             getNavigation().stop();
+            if (stunned == 0 && !isShielded()) raiseShield(level);
             return;
         }
         if (attack != Attack.NONE) {
@@ -404,6 +478,9 @@ public class KeeperEntity extends Monster implements GeoEntity {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("Shielded", isShielded());
         tag.putInt("Phase", phase);
+        ListTag list = new ListTag();
+        for (UUID id : wards) list.add(NbtUtils.createUUID(id));
+        tag.put("Wards", list);
     }
 
     @Override
@@ -411,5 +488,8 @@ public class KeeperEntity extends Monster implements GeoEntity {
         super.readAdditionalSaveData(tag);
         setShield(!tag.contains("Shielded") || tag.getBoolean("Shielded"));
         phase = Math.max(1, tag.getInt("Phase"));
+        wards.clear();
+        for (Tag t : tag.getList("Wards", Tag.TAG_INT_ARRAY)) wards.add(NbtUtils.loadUUID(t));
+        wardsSpawned = !wards.isEmpty();
     }
 }

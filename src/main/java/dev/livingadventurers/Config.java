@@ -54,6 +54,12 @@ public final class Config {
 
     public static final ModConfigSpec.BooleanValue RELICS_ENABLED = B.comment("Quest and cache rewards may include relics")
             .define("relics.enabled", true);
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> DUNGEON_LOOT_ITEMS =
+            B.comment("Item ids that may appear in S+ dungeon chests; ids of missing mods are ignored")
+                    .defineListAllowEmpty("dungeon.lootItems", java.util.List.of("apotheosis:gem_dust", "apotheosis:gem_fused_slate",
+                            "apotheosis:sigil_of_socketing", "apotheosis:sigil_of_withdrawal", "apotheosis:sigil_of_rebirth",
+                            "apotheosis:sigil_of_enhancement", "apotheosis:sigil_of_unnaming", "apotheosis:rare_material",
+                            "apotheosis:epic_material", "apotheosis:mythic_material"), () -> "", o -> o instanceof String);
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> RELIC_MODS =
             B.comment("Mod ids whose single-stack, non-block items join the relic pools (tier by item rarity; relic_tiers data files can override)")
                     .defineListAllowEmpty("relics.sourceMods", java.util.List.of("artifacts", "relics"), () -> "", o -> o instanceof String);
@@ -87,9 +93,6 @@ public final class Config {
             .defineInRange("dungeon.bossHealth", 450.0D, 20.0D, 100000.0D);
     public static final ModConfigSpec.IntValue DUNGEON_REWARD_COOLDOWN = B.comment("Minutes before the same player can get the boss reward again")
             .defineInRange("dungeon.rewardCooldownMinutes", 60, 0, 100000);
-
-    public static final ModConfigSpec.BooleanValue WORLDGEN_FORCE = B.comment("Testing: guild and ruins ignore village distance, chance and slope checks (makes /place structure work anywhere)")
-            .define("worldgen.forcePlacement", false);
 
     public static final ModConfigSpec SPEC = B.build();
 

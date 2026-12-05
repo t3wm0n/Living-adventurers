@@ -76,9 +76,13 @@ public final class AdventurerCommand {
 
         root.then(Commands.literal("dungeon")
                 .then(Commands.literal("enter").executes(c -> {
-                    dev.livingadventurers.dungeon.DungeonManager.enter(c.getSource().getPlayerOrException(), true);
+                    dev.livingadventurers.dungeon.DungeonManager.enter(c.getSource().getPlayerOrException(), dev.livingadventurers.core.AdventurerRank.B, true);
                     return 1;
-                }))
+                }).then(Commands.argument("rank", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(c -> {
+                    dev.livingadventurers.dungeon.DungeonManager.enter(c.getSource().getPlayerOrException(), dev.livingadventurers.core.AdventurerRank.parse(
+                            com.mojang.brigadier.arguments.StringArgumentType.getString(c, "rank"), dev.livingadventurers.core.AdventurerRank.B), true);
+                    return 1;
+                })))
                 .then(Commands.literal("leave").executes(c -> {
                     dev.livingadventurers.dungeon.DungeonManager.leave(c.getSource().getPlayerOrException());
                     return 1;

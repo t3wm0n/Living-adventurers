@@ -22,7 +22,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 import javax.annotation.Nullable;
@@ -32,12 +31,31 @@ import java.util.List;
 public final class DungeonManager {
     public static final ResourceKey<Level> DUNGEON = ResourceKey.create(Registries.DIMENSION, LivingAdventurers.id("dungeon"));
 
-    public static void use(ServerPlayer player) {
-        if (player.level().dimension() == DUNGEON) leave(player);
-        else enter(player, false);
+    static final String GEN_TAG = "dgen:";
+
+    /** Marks an entity with the generation of its plot so leftovers of earlier runs can be dropped when they load. */
+    static void stamp(net.minecraft.world.entity.Entity entity, DungeonData.Plot plot) {
+        entity.addTag(GEN_TAG + plot.seed);
     }
 
-    public static void enter(ServerPlayer player, boolean bypass) {
+    /** Removes bosses, crystals and monsters of an earlier generation that were saved in unloaded chunks. */
+    static boolean isStale(net.minecraft.world.entity.Entity entity, DungeonData.Plot plot) {
+        String current = GEN_TAG + plot.seed;
+        boolean tagged = false;
+        for (String tag : entity.getTags()) {
+            if (!tag.startsWith(GEN_TAG)) continue;
+            if (!tag.equals(current)) return true;
+            tagged = true;
+        }
+        return !tagged && (entity instanceof KeeperEntity || entity instanceof WardCrystal);
+    }
+
+    public static void use(ServerPlayer player, AdventurerRank rank) {
+        if (player.level().dimension() == DUNGEON) leave(player);
+        else enter(player, rank, false);
+    }
+
+    public static void enter(ServerPlayer player, AdventurerRank rank, boolean bypass) {
         MinecraftServer server = player.server;
         ServerLevel dungeon = server.getLevel(DUNGEON);
         if (dungeon == null) {
@@ -49,7 +67,7 @@ public final class DungeonManager {
                 player.sendSystemMessage(Component.translatable("guild.livingadventurers.not_member"));
                 return;
             }
-            AdventurerRank needed = AdventurerRank.values()[Math.min(Config.DUNGEON_MIN_RANK.get(), AdventurerRank.values().length - 1)];
+            AdventurerRank needed = AdventurerRank.byIndex(Math.max(Config.DUNGEON_MIN_RANK.get(), rank.ordinal() - 1));
             if (!QuestManager.rankData(player).rank().atLeast(needed)) {
                 player.sendSystemMessage(Component.translatable("dungeon.livingadventurers.rank", needed.name()));
                 return;
@@ -61,7 +79,8 @@ public final class DungeonManager {
         boolean occupied = dungeon.players().stream()
                 .anyMatch(p -> p != player && p.isAlive() && plot.contains(p.blockPosition()));
         if (!occupied) {
-            DungeonGenerator.generate(dungeon, plot);
+            plot.rank = DungeonRank.rank(DungeonRank.index(rank));
+            DungeonGenerator.generate(dungeon, plot, player);
             data.setDirty();
         }
         data.setReturn(player.getUUID(), new DungeonData.Return(player.level().dimension().location().toString(), player.blockPosition()));
@@ -69,6 +88,8 @@ public final class DungeonManager {
         player.teleportTo(dungeon, start.getX() + 0.5, DungeonLayout.FLOOR + 1, start.getZ() - 0.5, 0.0F, 0.0F);
         player.sendSystemMessage(Component.translatable(occupied ? "dungeon.livingadventurers.join" : "dungeon.livingadventurers.enter")
                 .withStyle(ChatFormatting.GRAY));
+        player.sendSystemMessage(Component.translatable("dungeon.livingadventurers.depth", plot.rank.name(), plot.levels())
+                .withStyle(plot.rank.color()));
     }
 
     public static void reset(ServerPlayer player) {
@@ -79,7 +100,7 @@ public final class DungeonManager {
         PartyData.Party party = PartyManager.partyOf(player);
         DungeonData.Plot plot = data.plotFor(party != null ? "party:" + party.id : "player:" + player.getUUID());
         for (ServerPlayer p : playersIn(dungeon, plot)) leave(p);
-        DungeonGenerator.generate(dungeon, plot);
+        DungeonGenerator.generate(dungeon, plot, player);
         data.setDirty();
     }
 
@@ -106,43 +127,11 @@ public final class DungeonManager {
         for (ServerPlayer player : List.copyOf(dungeon.players())) {
             DungeonData.Plot plot = data.plotAt(player.blockPosition());
             if (plot == null) {
-                if (player.getY() < 30 || player.getY() > 100 || player.tickCount > 40) leave(player);
+                if (player.getY() < 30 || player.getY() > 126 || player.tickCount > 40) leave(player);
             } else if (player.getY() < 50) {
                 BlockPos start = DungeonLayout.cellCenter(plot, 0, 0);
                 player.teleportTo(dungeon, start.getX() + 0.5, DungeonLayout.FLOOR + 1, start.getZ() - 0.5, 0.0F, 0.0F);
             }
-        }
-    }
-
-    // ---- arena mechanism ----
-
-    static void pressed(ServerLevel level, BlockPos pos) {
-        DungeonData.Plot plot = DungeonData.get(level.getServer()).plotAt(pos);
-        if (plot == null) return;
-        int count = 0;
-        for (BlockPos p : DungeonLayout.switches(plot)) {
-            BlockState state = level.getBlockState(p);
-            if (state.is(ModRegistry.ARENA_SWITCH.get()) && state.getValue(DungeonBlocks.ArenaSwitch.PRESSED)) count++;
-        }
-        plot.pressed = count;
-        if (count >= DungeonLayout.switches(plot).length) {
-            for (KeeperEntity keeper : level.getEntitiesOfClass(KeeperEntity.class, box(plot))) keeper.dropShield();
-        } else {
-            for (ServerPlayer p : playersIn(level, plot)) {
-                p.displayClientMessage(Component.translatable("dungeon.livingadventurers.switch", count,
-                        DungeonLayout.switches(plot).length), true);
-            }
-        }
-    }
-
-    /** Called when the keeper raises its shield again: every mechanism is armed anew. */
-    static void rearm(ServerLevel level, KeeperEntity keeper) {
-        DungeonData.Plot plot = DungeonData.get(level.getServer()).plotAt(keeper.blockPosition());
-        if (plot == null) return;
-        plot.pressed = 0;
-        for (BlockPos p : DungeonLayout.switches(plot)) {
-            BlockState state = level.getBlockState(p);
-            if (state.is(ModRegistry.ARENA_SWITCH.get())) level.setBlock(p, state.setValue(DungeonBlocks.ArenaSwitch.PRESSED, false), 3);
         }
     }
 
@@ -154,10 +143,27 @@ public final class DungeonManager {
         if (plot == null) return;
         plot.cleared = true;
         data.setDirty();
+        for (WardCrystal crystal : level.getEntitiesOfClass(WardCrystal.class, box(plot))) crystal.discard();
+        for (net.minecraft.world.entity.Mob mob : level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, box(plot), m -> m.getTags().contains("keeper_minion"))) mob.discard();
         BlockPos center = DungeonLayout.arenaCenter(plot).above();
         level.setBlock(center, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, net.minecraft.core.Direction.SOUTH), 3);
         net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, level.random, center,
                 ResourceKey.create(Registries.LOOT_TABLE, LivingAdventurers.id("chests/dungeon_boss")));
+        int rank = DungeonRank.index(plot.rank);
+        if (level.getBlockEntity(center) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
+            List<ItemStack> unique = new java.util.ArrayList<>();
+            unique.add(new ItemStack(ModRegistry.KEEPER_HEAD.get()));
+            unique.add(new ItemStack(ModRegistry.KEEPER_CORE.get(), rank >= 3 ? 2 : 1));
+            int minerals = switch (rank) {
+                case 0 -> 1;
+                case 1, 2 -> 1 + level.random.nextInt(2);
+                case 3 -> 2 + level.random.nextInt(2);
+                default -> 3;
+            };
+            unique.add(new ItemStack(ModRegistry.KEEPER_MINERAL.get(), minerals));
+            DungeonLoot.put(chest, unique, level.random);
+        }
+        buildExit(level, plot, rank);
         long cooldown = Config.DUNGEON_REWARD_COOLDOWN.get() * 1200L;
         for (ServerPlayer player : playersIn(level, plot)) {
             player.sendSystemMessage(Component.translatable("dungeon.livingadventurers.cleared").withStyle(ChatFormatting.GOLD));
@@ -166,16 +172,30 @@ public final class DungeonManager {
                 continue;
             }
             data.markRewarded(player.getUUID(), level.getGameTime());
-            QuestManager.give(player, new ItemStack(ModRegistry.GUILD_SEAL.get(), 2));
-            QuestManager.give(player, Magestone.TRUE.stack(3));
-            QuestManager.give(player, Magestone.BLACK.stack(1));
-            ItemStack relic = RelicPool.roll(AdventurerRank.SS, level.random);
+            int tier = DungeonRank.index(plot.rank);
+            QuestManager.give(player, new ItemStack(ModRegistry.GUILD_SEAL.get(), 1 + tier));
+            QuestManager.give(player, Magestone.TRUE.stack(1 + tier));
+            if (tier >= 1) QuestManager.give(player, Magestone.BLACK.stack((tier + 1) / 2));
+            ItemStack relic = RelicPool.roll(plot.rank, level.random);
             if (!relic.isEmpty()) QuestManager.give(player, relic);
         }
     }
 
+    /** 5x5 return portal beside the boss chest. */
+    private static void buildExit(ServerLevel level, DungeonData.Plot plot, int rank) {
+        BlockPos c = DungeonLayout.arenaCenter(plot).offset(5, 0, 0);
+        var frame = ModRegistry.PORTAL_FRAME.get().defaultBlockState().setValue(DungeonBlocks.PortalFrame.STONE, DungeonBlocks.FrameStone.TRUE);
+        var portal = ModRegistry.DUNGEON_PORTAL.get().defaultBlockState().setValue(DungeonBlocks.Portal.RANK, rank);
+        for (int x = -2; x <= 2; x++) {
+            for (int z = -2; z <= 2; z++) {
+                level.setBlock(c.offset(x, 0, z), Math.abs(x) == 2 || Math.abs(z) == 2 ? frame : portal, 3);
+                level.setBlock(c.offset(x, 1, z), Blocks.AIR.defaultBlockState(), 3);
+            }
+        }
+    }
+
     private static AABB box(DungeonData.Plot plot) {
-        return new AABB(plot.ox() - 2, 40, plot.oz() - 2, plot.ox() + DungeonLayout.WIDTH, 90, plot.oz() + DungeonLayout.DEPTH);
+        return new AABB(plot.ox() - 2, 40, plot.oz() - 2, plot.ox() + DungeonLayout.WIDTH, 126, plot.oz() + DungeonLayout.DEPTH);
     }
 
     private static List<ServerPlayer> playersIn(ServerLevel level, DungeonData.Plot plot) {

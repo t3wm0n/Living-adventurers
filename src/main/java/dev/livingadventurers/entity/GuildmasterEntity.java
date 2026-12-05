@@ -1,5 +1,9 @@
 package dev.livingadventurers.entity;
 
+import dev.livingadventurers.Config;
+import dev.livingadventurers.ModRegistry;
+import dev.livingadventurers.world.GuildCamps;
+import net.minecraft.server.level.ServerLevel;
 import dev.livingadventurers.dialog.DialogManager;
 import dev.livingadventurers.trade.GuildShop;
 import net.minecraft.core.BlockPos;
@@ -33,6 +37,8 @@ import javax.annotation.Nullable;
 /** Stays in the guild hall and enrolls players. Cannot be killed in survival. */
 public class GuildmasterEntity extends PathfinderMob implements Merchant {
     private int tavern;
+    private int camps = -1;
+    private int campTries;
     private Player tradingPlayer;
     private MerchantOffers offers = new MerchantOffers();
 
@@ -57,6 +63,11 @@ public class GuildmasterEntity extends PathfinderMob implements Merchant {
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (!hasRestriction()) restrictTo(blockPosition(), 2);
+        if (getType() == ModRegistry.GUILDMASTER.get() && camps != 0 && tickCount % 100 == 20 && level() instanceof ServerLevel server) {
+            if (camps < 0) camps = 1 + random.nextInt(2);
+            if (!Config.BASES.get() || ++campTries > 60) camps = 0;
+            else if (GuildCamps.tryPlant(server, blockPosition())) camps--;
+        }
     }
 
     @Override
@@ -86,6 +97,8 @@ public class GuildmasterEntity extends PathfinderMob implements Merchant {
         super.addAdditionalSaveData(tag);
         if (hasRestriction()) tag.putLong("Home", getRestrictCenter().asLong());
         tag.putInt("Tavern", tavern);
+        tag.putInt("Camps", camps);
+        tag.putInt("CampTries", campTries);
     }
 
     @Override
@@ -93,6 +106,8 @@ public class GuildmasterEntity extends PathfinderMob implements Merchant {
         super.readAdditionalSaveData(tag);
         if (tag.contains("Home")) restrictTo(BlockPos.of(tag.getLong("Home")), 2);
         tavern = tag.getInt("Tavern");
+        if (tag.contains("Camps")) camps = tag.getInt("Camps");
+        campTries = tag.getInt("CampTries");
     }
 
     // ---- guild shop: the stock is built for each customer when the counter opens ----

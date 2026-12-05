@@ -1,3 +1,13 @@
 {
-  "values": []
+  "values": [
+    "livingadventurers:eternal_sword",
+    "livingadventurers:eternal_pickaxe",
+    "livingadventurers:eternal_axe",
+    "livingadventurers:eternal_shovel",
+    "livingadventurers:eternal_hoe",
+    "livingadventurers:eternal_helmet",
+    "livingadventurers:eternal_chestplate",
+    "livingadventurers:eternal_leggings",
+    "livingadventurers:eternal_boots"
+  ]
 }

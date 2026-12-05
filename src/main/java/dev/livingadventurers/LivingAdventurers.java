@@ -71,6 +71,8 @@ public class LivingAdventurers {
         NeoForge.EVENT_BUS.addListener(MagestoneDrops::onDrops);
         NeoForge.EVENT_BUS.addListener(MagestoneDrops::onFinalizeSpawn);
         NeoForge.EVENT_BUS.addListener(WorldTicker::onServerTick);
+        NeoForge.EVENT_BUS.addListener(dev.livingadventurers.entity.HostilityHandler::onJoin);
+        NeoForge.EVENT_BUS.addListener(dev.livingadventurers.item.EternalEvents::onDeath);
         dev.livingadventurers.dungeon.DungeonProtection.register();
         NeoForge.EVENT_BUS.addListener(CampChest::onOpen);
         NeoForge.EVENT_BUS.addListener(CampChest::onClose);

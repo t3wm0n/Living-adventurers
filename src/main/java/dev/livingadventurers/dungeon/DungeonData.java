@@ -1,5 +1,6 @@
 package dev.livingadventurers.dungeon;
 
+import dev.livingadventurers.core.AdventurerRank;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -26,7 +27,7 @@ public class DungeonData extends SavedData {
         public final String owner;
         public long seed;
         public boolean cleared;
-        public int pressed;
+        public AdventurerRank rank = AdventurerRank.B;
 
         Plot(int index, String owner) {
             this.index = index;
@@ -41,10 +42,14 @@ public class DungeonData extends SavedData {
             return (index / PER_ROW) * SPACING + 64;
         }
 
+        public int levels() {
+            return DungeonRank.levels(rank);
+        }
+
         public boolean contains(BlockPos pos) {
             return pos.getX() >= ox() - 2 && pos.getX() <= ox() + DungeonLayout.WIDTH
                     && pos.getZ() >= oz() - 2 && pos.getZ() <= oz() + DungeonLayout.DEPTH
-                    && pos.getY() >= 40 && pos.getY() <= 90;
+                    && pos.getY() >= 40 && pos.getY() <= 126;
         }
     }
 
@@ -106,7 +111,7 @@ public class DungeonData extends SavedData {
             p.putString("owner", plot.owner);
             p.putLong("seed", plot.seed);
             p.putBoolean("cleared", plot.cleared);
-            p.putInt("pressed", plot.pressed);
+            p.putString("rank", plot.rank.name());
             list.add(p);
         }
         tag.put("plots", list);
@@ -137,7 +142,7 @@ public class DungeonData extends SavedData {
             Plot plot = new Plot(data.plots.size(), p.getString("owner"));
             plot.seed = p.getLong("seed");
             plot.cleared = p.getBoolean("cleared");
-            plot.pressed = p.getInt("pressed");
+            plot.rank = AdventurerRank.parse(p.getString("rank"), AdventurerRank.B);
             data.plots.add(plot);
             data.byOwner.put(plot.owner, plot);
         }

@@ -28,8 +28,24 @@ import net.minecraft.world.effect.MobEffects;
 import dev.livingadventurers.journal.JournalMenu;
 import dev.livingadventurers.guild.QuestBoardBlock;
 import dev.livingadventurers.guild.QuestBoardMenu;
-import dev.livingadventurers.world.DryLandStructure;
+import dev.livingadventurers.world.SurfacePiece;
+import dev.livingadventurers.world.SurfaceStructure;
+import dev.livingadventurers.dungeon.WardCrystal;
+import dev.livingadventurers.item.EternalArmor;
+import dev.livingadventurers.item.EternalPickaxe;
+import dev.livingadventurers.item.EternalSword;
+import dev.livingadventurers.item.EternalTier;
+import dev.livingadventurers.item.KeeperHeadItem;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.inventory.MenuType;
@@ -58,6 +74,9 @@ public final class ModRegistry {
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, ID);
     private static final DeferredRegister<StructureType<?>> STRUCTURES = DeferredRegister.create(Registries.STRUCTURE_TYPE, ID);
+    private static final DeferredRegister<net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType> PIECES =
+            DeferredRegister.create(Registries.STRUCTURE_PIECE, ID);
+    private static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, ID);
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ID);
 
@@ -110,7 +129,7 @@ public final class ModRegistry {
                     .sized(1.9F, 2.5F).clientTrackingRange(10).build(ID + ":frost_bear"));
     public static final DeferredHolder<EntityType<?>, EntityType<SoulStagEntity>> SOUL_STAG =
             ENTITIES.register("soul_stag", () -> EntityType.Builder.of(SoulStagEntity::new, MobCategory.MONSTER)
-                    .sized(1.1F, 2.8F).clientTrackingRange(10).build(ID + ":soul_stag"));
+                    .sized(1.7F, 3.1F).clientTrackingRange(10).build(ID + ":soul_stag"));
     public static final DeferredHolder<EntityType<?>, EntityType<ArcaneFoxEntity>> ARCANE_FOX =
             ENTITIES.register("arcane_fox", () -> EntityType.Builder.of(ArcaneFoxEntity::new, MobCategory.MONSTER)
                     .sized(1.0F, 1.4F).clientTrackingRange(10).build(ID + ":arcane_fox"));
@@ -119,20 +138,74 @@ public final class ModRegistry {
             ENTITIES.register("keeper", () -> EntityType.Builder.of(KeeperEntity::new, MobCategory.MISC)
                     .sized(1.2F, 3.8F).clientTrackingRange(16).fireImmune().build(ID + ":keeper"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<WardCrystal>> WARD_CRYSTAL =
+            ENTITIES.register("ward_crystal", () -> EntityType.Builder.<WardCrystal>of(WardCrystal::new, MobCategory.MISC)
+                    .sized(2.0F, 2.0F).clientTrackingRange(16).fireImmune().build(ID + ":ward_crystal"));
+
+    // ---- eternal metal ----
+    public static final DeferredItem<Item> KEEPER_CORE = ITEMS.register("keeper_core",
+            () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
+    public static final DeferredItem<Item> KEEPER_MINERAL = ITEMS.register("keeper_mineral",
+            () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final DeferredItem<KeeperHeadItem> KEEPER_HEAD = ITEMS.register("keeper_head",
+            () -> new KeeperHeadItem(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+    public static final DeferredItem<Item> ETERNAL_NUGGET = ITEMS.register("eternal_nugget",
+            () -> new Item(new Item.Properties().rarity(Rarity.RARE).fireResistant()));
+    public static final DeferredItem<Item> ETERNAL_INGOT = ITEMS.register("eternal_ingot",
+            () -> new Item(new Item.Properties().rarity(Rarity.EPIC).fireResistant()));
+    public static final DeferredItem<Item> MINERAL_STICK = ITEMS.register("mineral_stick",
+            () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ETERNAL_ARMOR = ARMOR_MATERIALS.register("eternal",
+            () -> new ArmorMaterial(java.util.Map.of(ArmorItem.Type.BOOTS, 3, ArmorItem.Type.LEGGINGS, 6, ArmorItem.Type.CHESTPLATE, 8,
+                    ArmorItem.Type.HELMET, 3, ArmorItem.Type.BODY, 11), 20, SoundEvents.ARMOR_EQUIP_NETHERITE,
+                    () -> Ingredient.of(ETERNAL_INGOT.get()),
+                    java.util.List.of(new ArmorMaterial.Layer(LivingAdventurers.id("eternal"))), 4.0F, 0.15F));
+
+    private static Item.Properties eternal() {
+        return new Item.Properties().rarity(Rarity.EPIC).fireResistant();
+    }
+
+    private static Item.Properties eternalArmor(ArmorItem.Type type) {
+        return eternal().durability(type.getDurability(74));
+    }
+
+    public static final DeferredItem<EternalSword> ETERNAL_SWORD = ITEMS.register("eternal_sword",
+            () -> new EternalSword(EternalTier.INSTANCE, eternal().attributes(SwordItem.createAttributes(EternalTier.INSTANCE, 7, -2.4F))));
+    public static final DeferredItem<EternalPickaxe> ETERNAL_PICKAXE = ITEMS.register("eternal_pickaxe",
+            () -> new EternalPickaxe(EternalTier.INSTANCE, eternal().attributes(PickaxeItem.createAttributes(EternalTier.INSTANCE, 1.0F, -2.8F))));
+    public static final DeferredItem<AxeItem> ETERNAL_AXE = ITEMS.register("eternal_axe",
+            () -> new AxeItem(EternalTier.INSTANCE, eternal().attributes(AxeItem.createAttributes(EternalTier.INSTANCE, 5.0F, -3.0F))));
+    public static final DeferredItem<ShovelItem> ETERNAL_SHOVEL = ITEMS.register("eternal_shovel",
+            () -> new ShovelItem(EternalTier.INSTANCE, eternal().attributes(ShovelItem.createAttributes(EternalTier.INSTANCE, 1.5F, -3.0F))));
+    public static final DeferredItem<HoeItem> ETERNAL_HOE = ITEMS.register("eternal_hoe",
+            () -> new HoeItem(EternalTier.INSTANCE, eternal().attributes(HoeItem.createAttributes(EternalTier.INSTANCE, -4.0F, 0.0F))));
+    public static final DeferredItem<EternalArmor> ETERNAL_HELMET = ITEMS.register("eternal_helmet",
+            () -> new EternalArmor(ETERNAL_ARMOR, ArmorItem.Type.HELMET, eternalArmor(ArmorItem.Type.HELMET)));
+    public static final DeferredItem<EternalArmor> ETERNAL_CHESTPLATE = ITEMS.register("eternal_chestplate",
+            () -> new EternalArmor(ETERNAL_ARMOR, ArmorItem.Type.CHESTPLATE, eternalArmor(ArmorItem.Type.CHESTPLATE)));
+    public static final DeferredItem<EternalArmor> ETERNAL_LEGGINGS = ITEMS.register("eternal_leggings",
+            () -> new EternalArmor(ETERNAL_ARMOR, ArmorItem.Type.LEGGINGS, eternalArmor(ArmorItem.Type.LEGGINGS)));
+    public static final DeferredItem<EternalArmor> ETERNAL_BOOTS = ITEMS.register("eternal_boots",
+            () -> new EternalArmor(ETERNAL_ARMOR, ArmorItem.Type.BOOTS, eternalArmor(ArmorItem.Type.BOOTS)));
+
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Long>> TOTEM_READY = ATTACHMENTS.register("eternal_totem",
+            () -> AttachmentType.builder(() -> 0L).serialize(com.mojang.serialization.Codec.LONG).copyOnDeath().build());
+
+
     public static final DeferredBlock<DungeonBlocks.Portal> DUNGEON_PORTAL = BLOCKS.registerBlock("dungeon_portal",
-            DungeonBlocks.Portal::new, BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).lightLevel(s -> 10)
-                    .noOcclusion().sound(SoundType.AMETHYST));
-    public static final DeferredItem<BlockItem> DUNGEON_PORTAL_ITEM = ITEMS.registerSimpleBlockItem(DUNGEON_PORTAL);
+            DungeonBlocks.Portal::new, BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).lightLevel(s -> 15)
+                    .noCollission().noOcclusion().sound(SoundType.AMETHYST));
+    public static final DeferredBlock<DungeonBlocks.PortalFrame> PORTAL_FRAME = BLOCKS.registerBlock("portal_frame",
+            DungeonBlocks.PortalFrame::new, BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.DEEPSLATE_BRICKS)
+                    .lightLevel(s -> s.getValue(DungeonBlocks.PortalFrame.STONE) == DungeonBlocks.FrameStone.EMPTY ? 0 : 8));
+    public static final DeferredItem<BlockItem> PORTAL_FRAME_ITEM = ITEMS.registerSimpleBlockItem(PORTAL_FRAME);
     public static final DeferredBlock<DungeonBlocks.TrapTile> TRAP_TILE = BLOCKS.registerBlock("trap_tile",
             DungeonBlocks.TrapTile::new, BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.STONE));
     public static final DeferredItem<BlockItem> TRAP_TILE_ITEM = ITEMS.registerSimpleBlockItem(TRAP_TILE);
     public static final DeferredBlock<DungeonBlocks.SecretWall> SECRET_WALL = BLOCKS.registerBlock("secret_wall",
             DungeonBlocks.SecretWall::new, BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.STONE));
     public static final DeferredItem<BlockItem> SECRET_WALL_ITEM = ITEMS.registerSimpleBlockItem(SECRET_WALL);
-    public static final DeferredBlock<DungeonBlocks.ArenaSwitch> ARENA_SWITCH = BLOCKS.registerBlock("arena_switch",
-            DungeonBlocks.ArenaSwitch::new, BlockBehaviour.Properties.of().strength(-1.0F, 3600000.0F).sound(SoundType.STONE)
-                    .lightLevel(s -> s.getValue(DungeonBlocks.ArenaSwitch.PRESSED) ? 12 : 4));
-    public static final DeferredItem<BlockItem> ARENA_SWITCH_ITEM = ITEMS.registerSimpleBlockItem(ARENA_SWITCH);
 
     public static final DeferredBlock<QuestBoardBlock> QUEST_BOARD = BLOCKS.registerBlock("quest_board",
             QuestBoardBlock::new, BlockBehaviour.Properties.of().strength(2.5F).sound(SoundType.WOOD).noOcclusion());
@@ -246,8 +319,10 @@ public final class ModRegistry {
     public static final DeferredHolder<MenuType<?>, MenuType<DialogMenu>> DIALOG_MENU =
             MENUS.register("dialog", () -> IMenuTypeExtension.create(DialogMenu::new));
 
-    public static final DeferredHolder<StructureType<?>, StructureType<DryLandStructure>> DRY_LAND =
-            STRUCTURES.register("dry_land", () -> () -> DryLandStructure.CODEC);
+    public static final DeferredHolder<StructureType<?>, StructureType<SurfaceStructure>> SURFACE =
+            STRUCTURES.register("surface", () -> () -> SurfaceStructure.CODEC);
+    public static final DeferredHolder<net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType, net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType> SURFACE_PIECE =
+            PIECES.register("surface", () -> (net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType) SurfacePiece::new);
 
     private static final DeferredRegister<net.minecraft.world.item.CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
@@ -266,7 +341,9 @@ public final class ModRegistry {
         ENTITIES.register(bus);
         MENUS.register(bus);
         STRUCTURES.register(bus);
+        PIECES.register(bus);
         ATTACHMENTS.register(bus);
+        ARMOR_MATERIALS.register(bus);
     }
 
     private ModRegistry() {}

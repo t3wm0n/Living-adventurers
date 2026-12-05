@@ -16,6 +16,7 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModRegistry.GUILDMASTER.get(), GuildmasterRenderer::new);
         event.registerEntityRenderer(ModRegistry.GUILD_TRADER.get(), GuildmasterRenderer::new);
         event.registerEntityRenderer(ModRegistry.KEEPER.get(), KeeperRenderer::new);
+        event.registerEntityRenderer(ModRegistry.WARD_CRYSTAL.get(), net.minecraft.client.renderer.entity.EndCrystalRenderer::new);
         event.registerEntityRenderer(ModRegistry.STORM_WOLF.get(), ctx -> new MobRenderers.Beast<>(ctx, "storm_wolf"));
         event.registerEntityRenderer(ModRegistry.FLAME_PHOENIX.get(), ctx -> new MobRenderers.Beast<>(ctx, "flame_phoenix"));
         event.registerEntityRenderer(ModRegistry.FROST_BEAR.get(), ctx -> new MobRenderers.Beast<>(ctx, "frost_bear"));

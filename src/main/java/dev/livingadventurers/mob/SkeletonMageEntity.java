@@ -35,7 +35,7 @@ import java.util.EnumSet;
 /** Hooded skeleton caster; the robe colour tells the school of its bolts. */
 public class SkeletonMageEntity extends Monster implements GeoEntity {
     public enum School {
-        FIRE, FROST, LIGHTNING, SOUL;
+        FIRE, FROST, ARCANE, LIGHTNING, SOUL;
 
         public String id() {
             return name().toLowerCase();
