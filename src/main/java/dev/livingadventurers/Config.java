@@ -31,6 +31,9 @@ public final class Config {
     public static final ModConfigSpec.IntValue MAX_GEAR_DAMAGE = B.comment("Items with a larger attack damage bonus are ignored")
             .defineInRange("gear.maxAttackDamage", 60, 1, 100000);
 
+    public static final ModConfigSpec.DoubleValue CURSED_CHANCE = B.comment("Chance per SS/SSS dungeon chest to hold one cursed item")
+            .defineInRange("loot.cursedItemChance", 0.01D, 0.0D, 1.0D);
+
     public static final ModConfigSpec.BooleanValue STONES_ENABLED = B.comment("Hostile mobs drop magestones")
             .define("stones.enabled", true);
     public static final ModConfigSpec.DoubleValue STONE_CHANCE = B.comment("Drop chance of a common magestone from an ordinary hostile mob")

@@ -53,10 +53,10 @@ public final class JournalManager {
             QuestDefinition def = QuestDefinition.get(active.quest());
             if (def == null) continue;
             int progress = QuestManager.progress(player, active, def);
-            int state = progress >= def.count() ? JournalMenu.READY
+            int state = progress >= def.required(active) ? JournalMenu.READY
                     : def.type() == QuestDefinition.Type.ELITE ? JournalMenu.HUNT : JournalMenu.IN_PROGRESS;
-            missions.add(new JournalMenu.Mission(active.quest(), def.title(), def.rewardText(), JourneyManager.detail(active, def), state, progress,
-                    def.count(), active.giver().isPresent()));
+            missions.add(new JournalMenu.Mission(active.quest(), def.title(), def.rewardText(active.seed()), JourneyManager.detail(player, active, def), state, progress,
+                    def.required(active), active.giver().isPresent()));
         }
 
         PartyData.Party party = PartyManager.partyOf(player);
@@ -84,10 +84,10 @@ public final class JournalManager {
             if (invite != null) invites.add(new JournalMenu.Invite(invite.party(), invite.inviterName()));
         }
 
-        int needed = data.rank() == AdventurerRank.SSS ? 0 : RankSettings.get(data.rank()).xpToNext();
+        int needed = data.rank() == AdventurerRank.SSS ? dev.livingadventurers.core.AdventurerData.prestigeCost(data.prestige()) : RankSettings.get(data.rank()).xpToNext();
         return new JournalMenu.State(quests.member(), rankName(data.rank()), data.xp(), needed, quests.completed(), stones,
                 missions, party != null, party != null && party.leader.equals(player.getUUID()),
-                dev.livingadventurers.Config.PARTY_MAX.get(), members, candidates, invites, ExploreManager.lines(player));
+                dev.livingadventurers.Config.PARTY_MAX.get(), members, candidates, invites, ExploreManager.lines(player), data.prestige());
     }
 
     /** The menu's snapshot decides which player or quest an index means; the client only sends the index. */

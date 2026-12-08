@@ -43,7 +43,8 @@ public class JournalMenu extends AbstractContainerMenu {
 
     public record State(boolean member, Component rank, int xp, int xpToNext, int completed, int[] stones,
                         List<Mission> missions, boolean inParty, boolean leader, int maxParty,
-                        List<Member> members, List<Candidate> candidates, List<Invite> invites, List<Component> rumors) {
+                        List<Member> members, List<Candidate> candidates, List<Invite> invites, List<Component> rumors,
+                        int prestige) {
         public void write(RegistryFriendlyByteBuf buf) {
             buf.writeBoolean(member);
             ComponentSerialization.STREAM_CODEC.encode(buf, rank);
@@ -86,6 +87,7 @@ public class JournalMenu extends AbstractContainerMenu {
             }
             buf.writeVarInt(rumors.size());
             for (Component r : rumors) ComponentSerialization.STREAM_CODEC.encode(buf, r);
+            buf.writeVarInt(prestige);
         }
 
         static State read(RegistryFriendlyByteBuf buf) {
@@ -124,7 +126,7 @@ public class JournalMenu extends AbstractContainerMenu {
             List<Component> rumors = new ArrayList<>();
             for (int i = 0; i < rumorCount; i++) rumors.add(ComponentSerialization.STREAM_CODEC.decode(buf));
             return new State(member, rank, xp, xpToNext, completed, stones, missions, inParty, leader, maxParty,
-                    members, candidates, invites, rumors);
+                    members, candidates, invites, rumors, buf.readVarInt());
         }
     }
 

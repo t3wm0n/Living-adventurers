@@ -60,7 +60,7 @@ public final class JourneyManager {
         BlockPos site = new BlockPos(player.getBlockX() + (int) (Math.cos(angle) * distance), 0,
                 player.getBlockZ() + (int) (Math.sin(angle) * distance));
         return new PlayerQuests.Active(quest, 0, Optional.empty(), Optional.empty(),
-                Optional.of(new PlayerQuests.Journey(UUID.randomUUID(), site)));
+                Optional.of(new PlayerQuests.Journey(UUID.randomUUID(), site, Optional.of(player.blockPosition()))));
     }
 
     /** Solid dry ground in a column (steps down through water). */
@@ -91,6 +91,10 @@ public final class JourneyManager {
                     continue;
                 }
                 QuestDefinition.Stage stage = def.stages().get(active.progress());
+                if (stage.type() == QuestDefinition.StageType.ESCORT) {
+                    escort(player, level, journey);
+                    continue;
+                }
                 if (stage.type() == QuestDefinition.StageType.REACH && distance <= REACH_RANGE) {
                     advance(player, journey.id(), QuestDefinition.StageType.REACH);
                 } else if (stage.type() == QuestDefinition.StageType.DEFEAT && distance <= GUARD_RANGE) {
@@ -128,6 +132,8 @@ public final class JourneyManager {
                 }
             }
             level.setBlock(ground, ModRegistry.INSCRIBED_STONE.get().defaultBlockState(), 3);
+            def.stages().stream().filter(st -> st.type() == QuestDefinition.StageType.SQUAD).findFirst()
+                    .ifPresent(st -> placeSquad(level, ground, journey, def, st));
             if (def.stages().stream().anyMatch(s -> s.type() == QuestDefinition.StageType.CLUE)) {
                 double angle = random.nextDouble() * Math.PI * 2;
                 int distance = 9 + random.nextInt(5);
@@ -148,6 +154,94 @@ public final class JourneyManager {
                     QuestManager.save(receiver, QuestManager.quests(receiver)
                             .replace(active, active.withJourney(journey.withSite(built))));
                 }
+            }
+        }
+    }
+
+    // ---- squads ----
+
+    static final String SQUAD = "LivingAdventurersSquad";
+
+    private static boolean alwaysAlive(QuestDefinition def) {
+        return def.stages().stream().anyMatch(s -> s.type() == QuestDefinition.StageType.ESCORT);
+    }
+
+    private static void placeSquad(ServerLevel level, BlockPos center, PlayerQuests.Journey journey, QuestDefinition def, QuestDefinition.Stage stage) {
+        boolean fallen = !alwaysAlive(def) && (stage.target().equals("fallen")
+                || (!stage.target().equals("alive") && (journey.id().getMostSignificantBits() & 1L) == 1L));
+        for (int i = 0; i < Math.min(6, stage.count()); i++) {
+            double angle = i * Math.PI * 2 / Math.max(1, stage.count()) + 0.6;
+            int x = center.getX() + (int) Math.round(Math.cos(angle) * 4);
+            int z = center.getZ() + (int) Math.round(Math.sin(angle) * 4);
+            BlockPos pos = AdventurerSpawner.surface(level, x, z);
+            if (pos == null) pos = center.above();
+            if (fallen) {
+                level.setBlock(pos.below(), Blocks.BONE_BLOCK.defaultBlockState(), 3);
+                level.setBlock(pos, Blocks.SKELETON_SKULL.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.SkullBlock.ROTATION, level.random.nextInt(16)), 3);
+            } else {
+                AdventurerRank rank = AdventurerRank.byIndex(Math.max(0, def.rank().ordinal() - level.random.nextInt(2)));
+                var member = AdventurerSpawner.spawn(level, pos, rank, dev.livingadventurers.core.CombatStyle.random(level.random),
+                        Optional.of(journey.id()), Optional.empty());
+                if (member != null) member.getPersistentData().putUUID(SQUAD, journey.id());
+            }
+        }
+    }
+
+    private static List<dev.livingadventurers.entity.AdventurerEntity> squad(ServerLevel level, BlockPos near, UUID id, int radius) {
+        return level.getEntitiesOfClass(dev.livingadventurers.entity.AdventurerEntity.class, new AABB(near).inflate(radius),
+                a -> a.isAlive() && a.getPersistentData().hasUUID(SQUAD) && a.getPersistentData().getUUID(SQUAD).equals(id));
+    }
+
+    /** Squad members follow the player; arriving home with someone alive completes the stage. */
+    private static void escort(ServerPlayer player, ServerLevel level, PlayerQuests.Journey journey) {
+        var members = squad(level, player.blockPosition(), journey.id(), 96);
+        for (var member : members) {
+            double distance = member.distanceTo(player);
+            if (distance > 40) member.teleportTo(player.getX() + 1.5, player.getY(), player.getZ() + 1.5);
+            else if (distance > 5) member.getNavigation().moveTo(player, 1.15);
+        }
+        BlockPos home = journey.home().orElse(null);
+        if (home == null || members.isEmpty()) return;
+        double dx = home.getX() - player.getX();
+        double dz = home.getZ() - player.getZ();
+        if (dx * dx + dz * dz <= 14 * 14) {
+            members.forEach(Entity::discard);
+            advance(player, journey.id(), QuestDefinition.StageType.ESCORT);
+        }
+    }
+
+    /** True when the stone or a squad member was used for the squad stage. */
+    public static boolean onSquadTalk(ServerPlayer player, dev.livingadventurers.entity.AdventurerEntity member) {
+        if (!member.getPersistentData().hasUUID(SQUAD)) return false;
+        UUID id = member.getPersistentData().getUUID(SQUAD);
+        for (PlayerQuests.Active active : QuestManager.quests(player).active()) {
+            QuestDefinition def = QuestDefinition.get(active.quest());
+            if (def == null || def.type() != QuestDefinition.Type.JOURNEY || active.journey().filter(j -> j.id().equals(id)).isEmpty()
+                    || active.progress() >= def.count()) continue;
+            var type = def.stages().get(active.progress()).type();
+            if (type == QuestDefinition.StageType.SQUAD) {
+                player.sendSystemMessage(stageText(def, active.progress()));
+                advance(player, id, QuestDefinition.StageType.SQUAD);
+            } else {
+                player.displayClientMessage(Component.translatable("journey.livingadventurers.squad_wait"), true);
+            }
+            return true;
+        }
+        return false;
+    }
+
+    private static void failIfSquadGone(ServerLevel level, LivingEntity victim, UUID id) {
+        if (!squad(level, victim.blockPosition(), id, 160).stream().allMatch(a -> a == victim)) return;
+        for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
+            for (PlayerQuests.Active active : List.copyOf(QuestManager.quests(player).active())) {
+                QuestDefinition def = QuestDefinition.get(active.quest());
+                if (def == null || def.type() != QuestDefinition.Type.JOURNEY || active.journey().filter(j -> j.id().equals(id)).isEmpty()
+                        || active.progress() >= def.count()
+                        || def.stages().get(active.progress()).type() != QuestDefinition.StageType.ESCORT) continue;
+                QuestManager.save(player, QuestManager.quests(player).remove(active, false));
+                player.sendSystemMessage(Component.translatable("journey.livingadventurers.failed", def.title())
+                        .withStyle(net.minecraft.ChatFormatting.RED));
             }
         }
     }
@@ -177,6 +271,7 @@ public final class JourneyManager {
 
     public static void onDeath(LivingEntity victim, @Nullable Entity attacker) {
         CompoundTag data = victim.getPersistentData();
+        if (data.hasUUID(SQUAD) && victim.level() instanceof ServerLevel squadLevel) failIfSquadGone(squadLevel, victim, data.getUUID(SQUAD));
         if (!data.hasUUID(GUARD) || !(victim.level() instanceof ServerLevel level)) return;
         UUID id = data.getUUID(GUARD);
         if (!guards(level, victim.blockPosition(), id, victim).isEmpty()) return;
@@ -216,12 +311,38 @@ public final class JourneyManager {
     }
 
     /** Hint for the journal: what to do now and roughly where. */
-    public static Component detail(PlayerQuests.Active active, QuestDefinition def) {
-        if (def.type() != QuestDefinition.Type.JOURNEY || active.journey().isEmpty()) return Component.empty();
+    public static Component detail(ServerPlayer player, PlayerQuests.Active active, QuestDefinition def) {
+        if (active.journey().isEmpty()) return Component.empty();
+        PlayerQuests.Journey journey = active.journey().get();
+        if (def.type() == QuestDefinition.Type.CONTRACT) {
+            if (active.progress() > 0) return Component.empty();
+            return where(player, Component.translatable("journey.livingadventurers.duel", def.rank().name()), journey.site(), true);
+        }
+        if (def.type() != QuestDefinition.Type.JOURNEY) return Component.empty();
         if (active.progress() >= def.count()) return Component.translatable("journey.livingadventurers.return");
-        BlockPos site = active.journey().get().site();
-        return Component.translatable("journey.livingadventurers.where", stageText(def, active.progress()),
-                Math.round(site.getX() / 50.0F) * 50, Math.round(site.getZ() / 50.0F) * 50);
+        if (def.stages().get(active.progress()).type() == QuestDefinition.StageType.ESCORT) {
+            return where(player, stageText(def, active.progress()), journey.home().orElse(journey.site()), false);
+        }
+        return where(player, stageText(def, active.progress()), journey.site(), true);
+    }
+
+    /** Direction, distance, rounded coordinates and biome, so the target can be found without a map. */
+    private static Component where(ServerPlayer player, Component text, BlockPos target, boolean biome) {
+        double dx = target.getX() - player.getX();
+        double dz = target.getZ() - player.getZ();
+        int distance = (int) (Math.round(Math.sqrt(dx * dx + dz * dz) / 10.0) * 10);
+        int sector = Math.floorMod((int) Math.round(Math.atan2(dx, -dz) / (Math.PI / 4)), 8);
+        String[] names = {"n", "ne", "e", "se", "s", "sw", "w", "nw"};
+        Component biomeName = biome ? biomeName(player.serverLevel(), target) : Component.translatable("journey.livingadventurers.guild");
+        return Component.translatable("journey.livingadventurers.where", text, distance,
+                Component.translatable("compass.livingadventurers." + names[sector]), biomeName,
+                Math.round(target.getX() / 50.0F) * 50, Math.round(target.getZ() / 50.0F) * 50);
+    }
+
+    private static Component biomeName(ServerLevel level, BlockPos pos) {
+        return level.getBiome(new BlockPos(pos.getX(), 64, pos.getZ())).unwrapKey()
+                .map(k -> (Component) Component.translatable("biome." + k.location().getNamespace() + "." + k.location().getPath()))
+                .orElse(Component.empty());
     }
 
     private static Optional<PlayerQuests.Active> current(ServerPlayer player, BlockPos pos, int radius,
@@ -240,7 +361,7 @@ public final class JourneyManager {
     /** Right click on an inscribed stone: inspects it, or offers an item as the answer to its riddle. */
     public static void useStone(ServerPlayer player, BlockPos pos, ItemStack held) {
         Optional<PlayerQuests.Active> found = current(player, pos, 4,
-                t -> t == QuestDefinition.StageType.INSPECT || t == QuestDefinition.StageType.RIDDLE);
+                t -> t == QuestDefinition.StageType.INSPECT || t == QuestDefinition.StageType.RIDDLE || t == QuestDefinition.StageType.SQUAD);
         if (found.isEmpty()) {
             boolean other = current(player, pos, 4, t -> true).isPresent();
             player.displayClientMessage(Component.translatable(other ? "journey.livingadventurers.silent"
@@ -251,7 +372,14 @@ public final class JourneyManager {
         QuestDefinition def = QuestDefinition.get(active.quest());
         QuestDefinition.Stage stage = def.stages().get(active.progress());
         UUID id = active.journey().get().id();
-        if (stage.type() == QuestDefinition.StageType.INSPECT) {
+        if (stage.type() == QuestDefinition.StageType.SQUAD) {
+            if (!squad(player.serverLevel(), pos, id, 48).isEmpty()) {
+                player.displayClientMessage(Component.translatable("journey.livingadventurers.squad_alive"), true);
+                return;
+            }
+            player.sendSystemMessage(stageText(def, active.progress()));
+            advance(player, id, QuestDefinition.StageType.SQUAD);
+        } else if (stage.type() == QuestDefinition.StageType.INSPECT) {
             player.sendSystemMessage(stageText(def, active.progress()));
             advance(player, id, QuestDefinition.StageType.INSPECT);
         } else if (stage.accepts(held)) {

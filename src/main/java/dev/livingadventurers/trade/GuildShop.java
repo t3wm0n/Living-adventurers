@@ -87,7 +87,7 @@ public final class GuildShop {
             if (!rank.atLeast(good.minRank())) continue;
             offers.add(new MerchantOffer(new ItemCost(good.stone().item(), good.price()),
                     good.seal() ? Optional.of(new ItemCost(ModRegistry.GUILD_SEAL.get(), 1)) : Optional.empty(),
-                    new ItemStack(good.item(), good.count()), good.maxUses(), 0, 0.0F));
+                    dev.livingadventurers.compat.tiers.TiersCompat.apply(new ItemStack(good.item(), good.count()), rank.ordinal(), RandomSource.create(good.item().hashCode() ^ player.getUUID().getLeastSignificantBits())), good.maxUses(), 0, 0.0F));
         }
 
         if (role != StaffRole.SMITH) return offers;
@@ -97,7 +97,7 @@ public final class GuildShop {
         GearScanner.Category[] categories = GearScanner.Category.values();
         int pieces = 3 + rank.ordinal() / 2;
         for (int i = 0; i < pieces; i++) {
-            ItemStack gear = GearScanner.pick(categories[random.nextInt(categories.length)], rank, random);
+            ItemStack gear = dev.livingadventurers.compat.tiers.TiersCompat.apply(GearScanner.pick(categories[random.nextInt(categories.length)], rank, random), rank.ordinal(), random);
             if (gear.isEmpty()) continue;
             int price = 6 + rank.ordinal() * rank.ordinal() * 3 + random.nextInt(6);
             // From rank S the best gear also asks for a guild seal.

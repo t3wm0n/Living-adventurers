@@ -90,7 +90,7 @@ public final class RelicPool {
         List<List<Item>> pools = pools();
         for (int tier = ExploreManager.tier(rank); tier >= 1; tier--) {
             List<Item> pool = pools.get(tier - 1);
-            if (!pool.isEmpty()) return new ItemStack(pool.get(random.nextInt(pool.size())));
+            if (!pool.isEmpty()) return dev.livingadventurers.compat.tiers.TiersCompat.apply(new ItemStack(pool.get(random.nextInt(pool.size()))), rank.ordinal(), random);
         }
         return ItemStack.EMPTY;
     }

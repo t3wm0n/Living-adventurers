@@ -85,7 +85,7 @@ public final class QuestManager {
         long day = player.level().getGameTime() / 24000L;
         int salt = PartyManager.boardSalt(player);
         QuestDefinition.all().stream()
-                .filter(d -> !d.exam() && rank.atLeast(d.rank()))
+                .filter(d -> !d.exam() && rank.atLeast(d.rank()) && !quests.onCooldown(d.id()))
                 .filter(d -> quests.active().stream().noneMatch(a -> a.quest().equals(d.id())))
                 .sorted(Comparator.<QuestDefinition>comparingInt(d -> -d.rank().ordinal())
                         .thenComparingInt(d -> (d.id().hashCode() ^ Long.hashCode(day * 31) ^ salt) * 0x9E3779B9))
@@ -103,12 +103,18 @@ public final class QuestManager {
             int progress = 0;
             if (active.isPresent()) {
                 progress = progress(player, active.get(), def);
-                state = progress >= def.count() ? QuestBoardMenu.READY
+                state = progress >= def.required(active.get()) ? QuestBoardMenu.READY
                         : def.type() == QuestDefinition.Type.ELITE ? QuestBoardMenu.HUNT : QuestBoardMenu.IN_PROGRESS;
             }
-            entries.add(new QuestBoardMenu.Entry(def.id(), state, progress, def.count(), def.title(), def.rewardText()));
+            int seed = active.map(PlayerQuests.Active::seed).orElseGet(() -> seedFor(player, def.id()));
+            entries.add(new QuestBoardMenu.Entry(def.id(), state, progress, def.total(seed), def.title(), def.rewardText(seed)));
         }
         return entries;
+    }
+
+    /** Same for one player, quest and game day, so the board preview matches what is accepted. */
+    public static int seedFor(ServerPlayer player, ResourceLocation quest) {
+        return Math.floorMod(java.util.Objects.hash(player.getUUID(), quest, player.level().getGameTime() / 24000L), 1000);
     }
 
     public static void openBoard(ServerPlayer player, BlockPos pos) {
@@ -118,8 +124,11 @@ public final class QuestManager {
         }
         List<QuestBoardMenu.Entry> entries = boardEntries(player);
         AdventurerData data = rankData(player);
-        Component header = Component.translatable("gui.livingadventurers.header",
-                data.rank().name(), data.xp(), RankSettings.get(data.rank()).xpToNext());
+        Component header = data.rank() == AdventurerRank.SSS
+                ? Component.translatable("gui.livingadventurers.header_prestige", data.rank().name(), data.prestige(),
+                        data.xp(), AdventurerData.prestigeCost(data.prestige()))
+                : Component.translatable("gui.livingadventurers.header",
+                        data.rank().name(), data.xp(), RankSettings.get(data.rank()).xpToNext());
         QuestBoardMenu.BoardState state = new QuestBoardMenu.BoardState(pos, header, entries);
         player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new QuestBoardMenu(id, state),
                 Component.translatable("block.livingadventurers.quest_board")), state::write);
@@ -139,18 +148,20 @@ public final class QuestManager {
             return;
         }
         if (found.isEmpty()) {
-            if (!rankData(player).rank().atLeast(def.rank())) return;
+            if (!rankData(player).rank().atLeast(def.rank()) || quests(player).onCooldown(id)) return;
             if (quests(player).active().stream().filter(a -> a.giver().isEmpty()).count() >= MAX_BOARD) {
                 player.sendSystemMessage(Component.translatable("quest.livingadventurers.limit"));
                 return;
             }
-            save(player, quests(player).add(def.type() == QuestDefinition.Type.JOURNEY
-                    ? JourneyManager.start(player, id)
-                    : new PlayerQuests.Active(id, 0, Optional.empty(), Optional.empty())));
+            clearTracking(player, def);
+            boolean sited = def.type() == QuestDefinition.Type.JOURNEY
+                    || def.objectives().stream().anyMatch(o -> o.type() == QuestDefinition.ObjType.DUEL);
+            save(player, quests(player).add((sited ? JourneyManager.start(player, id)
+                    : new PlayerQuests.Active(id, 0, Optional.empty(), Optional.empty())).withSeed(seedFor(player, id))));
             return;
         }
         PlayerQuests.Active active = found.get();
-        if (progress(player, active, def) >= def.count()) {
+        if (progress(player, active, def) >= def.required(active)) {
             complete(player, active, def, 0);
         } else if (def.type() == QuestDefinition.Type.ELITE) {
             summonElite(player, active, def);
@@ -164,12 +175,70 @@ public final class QuestManager {
     }
 
     public static int progress(ServerPlayer player, PlayerQuests.Active active, QuestDefinition def) {
+        if (def.type() == QuestDefinition.Type.CONTRACT) {
+            int sum = 0;
+            for (QuestDefinition.Objective o : def.objectives(active.seed())) {
+                sum += Math.min(o.count(), o.type() == QuestDefinition.ObjType.FETCH ? fetchProgress(player, o) : def.stored(active.progress(), o));
+            }
+            return sum;
+        }
         if (def.type() != QuestDefinition.Type.FETCH) return Math.min(def.count(), active.progress());
         int found = 0;
         for (ItemStack stack : player.getInventory().items) {
             if (def.matches(stack)) found += stack.getCount();
         }
         return Math.min(def.count(), found);
+    }
+
+    private static int countItems(ServerPlayer player, QuestDefinition.Objective o) {
+        int found = 0;
+        for (ItemStack stack : player.getInventory().items) if (o.matches(stack)) found += stack.getCount();
+        return found;
+    }
+
+    /** Distinct objectives count the item kinds of which the player holds at least "each". */
+    private static int fetchProgress(ServerPlayer player, QuestDefinition.Objective o) {
+        if (!o.distinct()) return countItems(player, o);
+        java.util.Map<String, Integer> held = new java.util.HashMap<>();
+        for (ItemStack stack : player.getInventory().items) {
+            if (o.matches(stack)) held.merge(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(), stack.getCount(), Integer::sum);
+        }
+        return (int) held.values().stream().filter(n -> n >= o.each()).count();
+    }
+
+    private static void takeFetch(ServerPlayer player, QuestDefinition.Objective o) {
+        if (!o.distinct()) {
+            int remaining = o.count();
+            for (ItemStack stack : player.getInventory().items) {
+                if (remaining > 0 && o.matches(stack)) {
+                    int taken = Math.min(remaining, stack.getCount());
+                    stack.shrink(taken);
+                    remaining -= taken;
+                }
+            }
+            return;
+        }
+        java.util.Map<String, Integer> held = new java.util.HashMap<>();
+        for (ItemStack stack : player.getInventory().items) {
+            if (o.matches(stack)) held.merge(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(), stack.getCount(), Integer::sum);
+        }
+        java.util.Map<String, Integer> need = new java.util.HashMap<>();
+        int kinds = 0;
+        for (var e : held.entrySet()) {
+            if (e.getValue() >= o.each() && kinds < o.count()) {
+                need.put(e.getKey(), o.each());
+                kinds++;
+            }
+        }
+        for (ItemStack stack : player.getInventory().items) {
+            String key = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+            int n = need.getOrDefault(key, 0);
+            if (n > 0 && o.matches(stack)) {
+                int taken = Math.min(n, stack.getCount());
+                stack.shrink(taken);
+                need.put(key, n - taken);
+            }
+        }
     }
 
     private static void complete(ServerPlayer player, PlayerQuests.Active active, QuestDefinition def, int bonusStones) {
@@ -183,7 +252,14 @@ public final class QuestManager {
                 }
             }
         }
+        if (def.type() == QuestDefinition.Type.CONTRACT) {
+            for (QuestDefinition.Objective o : def.objectives(active.seed())) {
+                if (o.type() == QuestDefinition.ObjType.FETCH) takeFetch(player, o);
+            }
+            clearTracking(player, def);
+        }
         save(player, quests(player).remove(active, true));
+        if (active.giver().isPresent()) bump(player, QuestDefinition.ObjType.ERRAND, d -> true, o -> true, "");
         for (QuestDefinition.Reward reward : def.rewards()) {
             BuiltInRegistries.ITEM.getOptional(reward.item()).ifPresent(item -> give(player, new ItemStack(item, reward.count())));
         }
@@ -210,6 +286,10 @@ public final class QuestManager {
         if (quests(player).member()) {
             AdventurerData before = rankData(player);
             AdventurerData after = before.addXp(active.giver().isPresent() ? def.rewardXp() / 2 : def.rewardXp());
+            while (after.canPrestige()) {
+                after = after.prestigeUp();
+                prestigeReward(player, after.prestige());
+            }
             player.setData(ModRegistry.ADVENTURER_DATA, after);
             if (examReady(player) && before.xp() < RankSettings.get(before.rank()).xpToNext()) {
                 player.sendSystemMessage(Component.translatable("guild.livingadventurers.exam_ready").withStyle(ChatFormatting.AQUA));
@@ -217,9 +297,179 @@ public final class QuestManager {
             if (after.rank() != before.rank()) {
                 player.sendSystemMessage(Component.translatable("guild.livingadventurers.rank_up", after.rank().name())
                         .withStyle(after.rank().color()));
-                player.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, player.getSoundSource(), 1.0F, 1.0F);
+                popup(player, Component.translatable("title.livingadventurers.rank_up").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD),
+                        Component.literal("✦ " + after.rank().name() + " ✦").withStyle(after.rank().color(), ChatFormatting.BOLD));
             }
         }
+    }
+
+    public static void popup(ServerPlayer player, Component title, Component subtitle) {
+        player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(10, 70, 25));
+        player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(subtitle));
+        player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(title));
+        player.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, player.getSoundSource(), 1.0F, 1.0F);
+    }
+
+    private static void prestigeReward(ServerPlayer player, int level) {
+        give(player, Magestone.TRUE.stack(4 + level));
+        give(player, new ItemStack(ModRegistry.GUILD_SEAL.get(), 2));
+        if (level % 5 == 0) {
+            ItemStack relic = RelicPool.roll(AdventurerRank.SSS, player.getRandom());
+            if (!relic.isEmpty()) give(player, relic);
+        }
+        player.sendSystemMessage(Component.translatable("guild.livingadventurers.prestige_up", level).withStyle(ChatFormatting.LIGHT_PURPLE));
+        player.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, player.getSoundSource(), 1.0F, 0.8F);
+    }
+
+    // ---- contract tracking ----
+
+    private static final String BIOMES = "LivingAdventurersBiomes_";
+    private static final String ENTER = "LivingAdventurersEnter";
+
+    public static void markEntered(ServerPlayer player) {
+        player.getPersistentData().putLong(ENTER, player.level().getGameTime());
+    }
+
+    private static final String SEEN = "LivingAdventurersSeen_";
+
+    static void clearTracking(ServerPlayer player, QuestDefinition def) {
+        player.getPersistentData().remove(BIOMES + def.id().getPath());
+        player.getPersistentData().remove(SEEN + def.id().getPath());
+    }
+
+    /** Remembers a distinct key for one objective slot and returns how many different keys that slot has seen. */
+    private static int see(ServerPlayer player, QuestDefinition def, QuestDefinition.Objective o, String key, boolean add) {
+        var root = player.getPersistentData();
+        String name = SEEN + def.id().getPath();
+        var list = root.getList(name, 8);
+        String entry = o.slot() + "|" + key;
+        int n = 0;
+        boolean known = false;
+        for (int i = 0; i < list.size(); i++) {
+            String v = list.getString(i);
+            if (v.startsWith(o.slot() + "|")) n++;
+            known |= v.equals(entry);
+        }
+        if (add && !known) {
+            list.add(net.minecraft.nbt.StringTag.valueOf(entry));
+            root.put(name, list);
+            n++;
+        }
+        return n;
+    }
+
+    private static void bump(ServerPlayer player, QuestDefinition.ObjType type, java.util.function.Predicate<QuestDefinition> condOk,
+                             java.util.function.Predicate<QuestDefinition.Objective> test, String key) {
+        for (PlayerQuests.Active active : quests(player).active()) {
+            QuestDefinition def = QuestDefinition.get(active.quest());
+            if (def == null || def.type() != QuestDefinition.Type.CONTRACT || !condOk.test(def)) continue;
+            int packed = active.progress();
+            boolean changed = false;
+            for (QuestDefinition.Objective o : def.objectives()) {
+                if (o.type() != type || !test.test(o)) continue;
+                int cur = def.stored(packed, o);
+                int next = o.distinct() ? Math.min(o.count(), see(player, def, o, key, true)) : cur + 1;
+                if (next > cur && cur < o.count()) {
+                    packed = def.withStored(packed, o, next);
+                    changed = true;
+                }
+            }
+            if (!changed) continue;
+            PlayerQuests.Active updated = active.withProgress(packed);
+            save(player, quests(player).replace(active, updated));
+            player.displayClientMessage(Component.translatable("quest.livingadventurers.progress",
+                    def.title(), progress(player, updated, def), def.required(updated)), true);
+        }
+    }
+
+    public static void onDungeonCleared(ServerPlayer player, AdventurerRank rank, String boss) {
+        long elapsed = player.level().getGameTime() - player.getPersistentData().getLong(ENTER);
+        var party = PartyManager.partyOf(player);
+        boolean solo = party == null || party.members.size() <= 1;
+        bump(player, QuestDefinition.ObjType.DUNGEON,
+                d -> (!d.conditions().solo() || solo) && (d.conditions().timeLimit() <= 0 || elapsed <= d.conditions().timeLimit()),
+                o -> o.dungeonRankOk(rank) && (o.bosses().isEmpty() || o.bosses().contains(boss)), boss);
+    }
+
+    public static void onTalk(ServerPlayer player, AdventurerEntity adventurer) {
+        int r = adventurer.rank().ordinal();
+        bump(player, QuestDefinition.ObjType.TALK, d -> true, o -> r >= Math.max(0, o.rankMin()) && r <= o.rankMax(), "");
+    }
+
+    private static void resetContracts(ServerPlayer player, java.util.function.Predicate<QuestDefinition> which) {
+        for (PlayerQuests.Active active : quests(player).active()) {
+            QuestDefinition def = QuestDefinition.get(active.quest());
+            if (def == null || def.type() != QuestDefinition.Type.CONTRACT || !which.test(def) || active.progress() == 0 && !player.getPersistentData().contains(SEEN + def.id().getPath())) continue;
+            save(player, quests(player).replace(active, active.withProgress(0)));
+            clearTracking(player, def);
+            player.sendSystemMessage(Component.translatable("quest.livingadventurers.reset", def.title()).withStyle(ChatFormatting.RED));
+        }
+    }
+
+    public static void totemUsed(ServerPlayer player) {
+        resetContracts(player, d -> d.conditions().noTotem());
+    }
+
+    public static void onTotem(net.neoforged.neoforge.event.entity.living.LivingUseTotemEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) resetContracts(player, d -> d.conditions().noTotem());
+    }
+
+    public static void tick(net.minecraft.server.MinecraftServer server) {
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            ServerLevel level = player.serverLevel();
+            for (PlayerQuests.Active active : quests(player).active()) {
+                QuestDefinition def = QuestDefinition.get(active.quest());
+                if (def == null || def.type() != QuestDefinition.Type.CONTRACT) continue;
+                if (active.journey().isPresent() && def.objectives().stream()
+                        .anyMatch(o -> o.type() == QuestDefinition.ObjType.DUEL && def.stored(active.progress(), o) == 0)) {
+                    spawnDuelist(player, level, active, def);
+                    continue;
+                }
+                if (def.conditions().oneNight() && !level.isNight() && active.progress() != 0) {
+                    resetContracts(player, d -> d == def);
+                    continue;
+                }
+                for (QuestDefinition.Objective o : def.objectives()) {
+                    if (o.type() != QuestDefinition.ObjType.EXPLORE || level.dimension() != net.minecraft.world.level.Level.OVERWORLD
+                            || (o.surface() && !level.canSeeSky(player.blockPosition()))) continue;
+                    String biome = level.getBiome(player.blockPosition()).unwrapKey().map(k -> k.location().toString()).orElse("");
+                    var root = player.getPersistentData();
+                    var list = root.getList(BIOMES + def.id().getPath(), 8);
+                    boolean known = false;
+                    for (int i = 0; i < list.size(); i++) known |= list.getString(i).equals(biome);
+                    if (known || biome.isEmpty()) continue;
+                    list.add(net.minecraft.nbt.StringTag.valueOf(biome));
+                    root.put(BIOMES + def.id().getPath(), list);
+                    PlayerQuests.Active updated = active.withProgress(def.withStored(active.progress(), o, list.size()));
+                    save(player, quests(player).replace(active, updated));
+                    player.displayClientMessage(Component.translatable("quest.livingadventurers.progress",
+                            def.title(), progress(player, updated, def), def.required(updated)), true);
+                    break;
+                }
+            }
+        }
+    }
+
+    private static void spawnDuelist(ServerPlayer player, ServerLevel level, PlayerQuests.Active active, QuestDefinition def) {
+        BlockPos site = active.journey().get().site();
+        double dx = site.getX() - player.getX();
+        double dz = site.getZ() - player.getZ();
+        if (dx * dx + dz * dz > 70 * 70 || level.dimension() != net.minecraft.world.level.Level.OVERWORLD) return;
+        if (active.elite().isPresent() && level.getEntity(active.elite().get()) != null) return;
+        if (!level.hasChunkAt(site)) return;
+        QuestDefinition.Objective duel = def.objectives().stream().filter(o -> o.type() == QuestDefinition.ObjType.DUEL).findFirst().get();
+        int low = Math.max(0, duel.rankMin());
+        int high = Math.min(AdventurerRank.SSS.ordinal(), duel.rankMax());
+        AdventurerRank rank = AdventurerRank.byIndex(low + level.random.nextInt(Math.max(1, high - low + 1)));
+        BlockPos ground = JourneyManager.ground(level, site.getX(), site.getZ());
+        AdventurerEntity target = AdventurerSpawner.spawn(level, ground, rank,
+                dev.livingadventurers.core.CombatStyle.random(level.random), Optional.empty(), Optional.empty());
+        if (target == null) return;
+        target.getPersistentData().putUUID(ELITE_OWNER, player.getUUID());
+        PlayerQuests.Active updated = active.withElite(target.getUUID())
+                .withJourney(active.journey().get().withSite(new BlockPos(ground.getX(), Math.max(1, ground.getY()), ground.getZ())));
+        save(player, quests(player).replace(active, updated));
+        player.sendSystemMessage(Component.translatable("quest.livingadventurers.duel_found", rank.name()).withStyle(rank.color()));
     }
 
     // ---- exams ----
@@ -249,18 +499,19 @@ public final class QuestManager {
     }
 
     /** Starts, hunts for or hands in the exam; the fee is paid once per rank, so a retry is free. */
-    public static void examAction(ServerPlayer player) {
+    public static void examAction(ServerPlayer player, ResourceLocation choice) {
         if (!examReady(player)) return;
         AdventurerRank rank = rankData(player).rank();
-        QuestDefinition def = QuestDefinition.examFor(rank);
         Optional<PlayerQuests.Active> active = activeExam(player);
         if (active.isPresent()) {
             QuestDefinition current = QuestDefinition.get(active.get().quest());
             if (current == null) return;
-            if (progress(player, active.get(), current) >= current.count()) complete(player, active.get(), current, 0);
+            if (progress(player, active.get(), current) >= current.required(active.get())) complete(player, active.get(), current, 0);
             else if (current.type() == QuestDefinition.Type.ELITE) summonElite(player, active.get(), current);
             return;
         }
+        List<QuestDefinition> exams = QuestDefinition.examsFor(rank);
+        QuestDefinition def = exams.stream().filter(d -> d.id().equals(choice)).findFirst().orElse(exams.isEmpty() ? null : exams.get(0));
         Fee fee = examFee(rank);
         if (!quests(player).examPaid()) {
             if (fee.stone().count(player) < fee.count()) return;
@@ -271,9 +522,36 @@ public final class QuestManager {
             passExam(player);
             return;
         }
-        save(player, quests(player).add(def.type() == QuestDefinition.Type.JOURNEY
-                ? JourneyManager.start(player, def.id())
-                : new PlayerQuests.Active(def.id(), 0, Optional.empty(), Optional.empty())));
+        clearTracking(player, def);
+        boolean sited = def.type() == QuestDefinition.Type.JOURNEY
+                || def.objectives().stream().anyMatch(o -> o.type() == QuestDefinition.ObjType.DUEL);
+        save(player, quests(player).add((sited ? JourneyManager.start(player, def.id())
+                : new PlayerQuests.Active(def.id(), 0, Optional.empty(), Optional.empty())).withSeed(seedFor(player, def.id()))));
+    }
+
+    /** Dungeon boss (index into the boss list) that an active contract still needs for this dungeon rank, or -1. */
+    public static int requiredBoss(ServerPlayer player, AdventurerRank rank, java.util.function.Function<String, Integer> index) {
+        List<Integer> options = new ArrayList<>();
+        for (PlayerQuests.Active active : quests(player).active()) {
+            QuestDefinition def = QuestDefinition.get(active.quest());
+            if (def == null || def.type() != QuestDefinition.Type.CONTRACT) continue;
+            for (QuestDefinition.Objective o : def.objectives()) {
+                if (o.type() != QuestDefinition.ObjType.DUNGEON || o.bosses().isEmpty() || !o.dungeonRankOk(rank)
+                        || def.stored(active.progress(), o) >= o.count()) continue;
+                for (String boss : o.bosses()) {
+                    if (o.distinct() && seenKey(player, def, o, boss)) continue;
+                    int i = index.apply(boss);
+                    if (i >= 0 && !options.contains(i)) options.add(i);
+                }
+            }
+        }
+        return options.isEmpty() ? -1 : options.get(player.getRandom().nextInt(options.size()));
+    }
+
+    private static boolean seenKey(ServerPlayer player, QuestDefinition def, QuestDefinition.Objective o, String key) {
+        var list = player.getPersistentData().getList(SEEN + def.id().getPath(), 8);
+        for (int i = 0; i < list.size(); i++) if (list.getString(i).equals(o.slot() + "|" + key)) return true;
+        return false;
     }
 
     public static void abandonExam(ServerPlayer player) {
@@ -353,7 +631,14 @@ public final class QuestManager {
             if (owner != null) {
                 for (PlayerQuests.Active active : quests(owner).active()) {
                     if (active.elite().filter(victim.getUUID()::equals).isPresent()) {
-                        save(owner, quests(owner).replace(active, active.withProgress(1)));
+                        QuestDefinition duelDef = QuestDefinition.get(active.quest());
+                        int packed = 1;
+                        if (duelDef != null && duelDef.type() == QuestDefinition.Type.CONTRACT) {
+                            for (QuestDefinition.Objective o : duelDef.objectives()) {
+                                if (o.type() == QuestDefinition.ObjType.DUEL) packed = duelDef.withStored(active.progress(), o, 1);
+                            }
+                        }
+                        save(owner, quests(owner).replace(active, active.withProgress(packed)));
                         owner.sendSystemMessage(Component.translatable("quest.livingadventurers.objective_done"));
                         break;
                     }
@@ -361,6 +646,7 @@ public final class QuestManager {
             }
         }
 
+        if (victim instanceof ServerPlayer dead) resetContracts(dead, d -> d.conditions().resetOnDeath());
         JourneyManager.onDeath(victim, event.getSource().getEntity());
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
         creditKill(player, victim);
@@ -368,6 +654,10 @@ public final class QuestManager {
     }
 
     private static void creditKill(ServerPlayer player, LivingEntity victim) {
+        if (victim.level() instanceof ServerLevel level) {
+            bump(player, QuestDefinition.ObjType.KILL, d -> true, o -> o.matches(victim) && o.accepts(level, victim.blockPosition()),
+                    BuiltInRegistries.ENTITY_TYPE.getKey(victim.getType()).toString());
+        }
         for (PlayerQuests.Active active : quests(player).active()) {
             QuestDefinition def = QuestDefinition.get(active.quest());
             if (def == null || def.type() != QuestDefinition.Type.KILL || active.progress() >= def.count()
@@ -399,7 +689,7 @@ public final class QuestManager {
     /** Stable for one adventurer during one game day. */
     public static Optional<QuestDefinition> errandOffer(ServerPlayer player, AdventurerEntity giver) {
         List<QuestDefinition> pool = QuestDefinition.all().stream()
-                .filter(d -> !d.exam() && d.type() != QuestDefinition.Type.ELITE && d.type() != QuestDefinition.Type.JOURNEY && giver.rank().atLeast(d.rank()))
+                .filter(d -> !d.exam() && d.type() != QuestDefinition.Type.ELITE && d.type() != QuestDefinition.Type.JOURNEY && d.simple() && giver.rank().atLeast(d.rank()) && !quests(player).onCooldown(d.id()))
                 .filter(d -> quests(player).active().stream().noneMatch(a -> a.quest().equals(d.id())))
                 .sorted(Comparator.<QuestDefinition>comparingInt(d -> -d.rank().ordinal()).thenComparing(d -> d.id().toString()))
                 .limit(4).toList();
@@ -411,13 +701,13 @@ public final class QuestManager {
     public static void acceptErrand(ServerPlayer player, AdventurerEntity giver) {
         if (errandFrom(player, giver.getUUID()).isPresent() || errandLimitReached(player)) return;
         errandOffer(player, giver).ifPresent(offer -> save(player, quests(player)
-                .add(new PlayerQuests.Active(offer.id(), 0, Optional.of(giver.getUUID()), Optional.empty()))));
+                .add(new PlayerQuests.Active(offer.id(), 0, Optional.of(giver.getUUID()), Optional.empty()).withSeed(seedFor(player, offer.id())))));
     }
 
     public static void turnInErrand(ServerPlayer player, AdventurerEntity giver) {
         errandFrom(player, giver.getUUID()).ifPresent(active -> {
             QuestDefinition def = QuestDefinition.get(active.quest());
-            if (def != null && progress(player, active, def) >= def.count()) {
+            if (def != null && progress(player, active, def) >= def.required(active)) {
                 complete(player, active, def, 2 + giver.rank().ordinal() * 2);
             }
         });

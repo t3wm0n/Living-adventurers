@@ -22,8 +22,9 @@ public final class Tracking {
         List<Target> list = new ArrayList<>();
         for (PlayerQuests.Active active : QuestManager.quests(player).active()) {
             QuestDefinition def = QuestDefinition.get(active.quest());
-            if (def == null || def.type() != QuestDefinition.Type.JOURNEY || active.journey().isEmpty()
-                    || active.progress() >= def.count()) continue;
+            if (def == null || active.journey().isEmpty()
+                    || (def.type() == QuestDefinition.Type.CONTRACT ? active.progress() > 0
+                    : def.type() != QuestDefinition.Type.JOURNEY || active.progress() >= def.count())) continue;
             list.add(new Target(def.title(), active.journey().get().site()));
         }
         CacheData data = CacheData.get(player.server);

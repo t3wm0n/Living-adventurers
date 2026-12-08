@@ -88,7 +88,7 @@ final class DungeonGenerator {
                 .setValue(DungeonBlocks.PortalFrame.STONE, DungeonBlocks.FrameStone.values()[Math.min(3, 1 + tier / 2)]);
         set(portal.west(), frame);
         set(portal.north(), frame);
-        spawnKeeper();
+        spawnBoss();
     }
 
     // ---- helpers ----
@@ -342,14 +342,14 @@ final class DungeonGenerator {
         if (dmg != null) dmg.setBaseValue(dmg.getBaseValue() * damage);
     }
 
-    private void spawnKeeper() {
+    private void spawnBoss() {
         BlockPos c = DungeonLayout.arenaCenter(plot);
-        KeeperEntity keeper = ModRegistry.KEEPER.get().create(level);
-        if (keeper == null) return;
-        scale(keeper, 1.0 + 0.35 * tier, 1.0 + 0.12 * tier);
-        keeper.moveTo(c.getX() + 0.5, c.getY() + 1, c.getZ() + 0.5, 0.0F, 0.0F);
-        DungeonManager.stamp(keeper, plot);
-        level.addFreshEntity(keeper);
+        Mob boss = (plot.boss() == 3 ? ModRegistry.ABYSSAL_CORE_SLIME.get() : plot.boss() == 2 ? ModRegistry.BONE_DEMON.get() : plot.boss() == 1 ? ModRegistry.BABA_YAGA_HUT.get() : ModRegistry.KEEPER.get()).create(level);
+        if (boss == null) return;
+        scale(boss, 1.0 + 0.35 * tier, 1.0 + 0.12 * tier);
+        boss.moveTo(c.getX() + 0.5, c.getY() + 1, c.getZ() + 0.5, 0.0F, 0.0F);
+        DungeonManager.stamp(boss, plot);
+        level.addFreshEntity(boss);
     }
 
     // ---- contents ----

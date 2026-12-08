@@ -27,6 +27,8 @@ public class DungeonData extends SavedData {
         public final String owner;
         public long seed;
         public boolean cleared;
+        /** Boss index an active guild contract asks for; applied once at generation. */
+        public int forcedBoss = -1;
         public AdventurerRank rank = AdventurerRank.B;
 
         Plot(int index, String owner) {
@@ -40,6 +42,12 @@ public class DungeonData extends SavedData {
 
         public int oz() {
             return (index / PER_ROW) * SPACING + 64;
+        }
+
+        public int boss() {
+            if (forcedBoss >= 0) return forcedBoss;
+            int[] pool = DungeonManager.bossPool(rank);
+            return pool[(int) Math.floorMod(seed >>> 9, (long) pool.length)];
         }
 
         public int levels() {

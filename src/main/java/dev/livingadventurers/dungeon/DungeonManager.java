@@ -47,7 +47,7 @@ public final class DungeonManager {
             if (!tag.equals(current)) return true;
             tagged = true;
         }
-        return !tagged && (entity instanceof KeeperEntity || entity instanceof WardCrystal);
+        return !tagged && (entity instanceof KeeperEntity || entity instanceof BabaYagaHutEntity || entity instanceof BoneDemonEntity || entity instanceof AbyssalCoreSlimeEntity || entity instanceof AbyssalCoreEntity || entity instanceof WardCrystal);
     }
 
     public static void use(ServerPlayer player, AdventurerRank rank) {
@@ -80,12 +80,14 @@ public final class DungeonManager {
                 .anyMatch(p -> p != player && p.isAlive() && plot.contains(p.blockPosition()));
         if (!occupied) {
             plot.rank = DungeonRank.rank(DungeonRank.index(rank));
+            plot.forcedBoss = QuestManager.requiredBoss(player, plot.rank, DungeonManager::bossIndex);
             DungeonGenerator.generate(dungeon, plot, player);
             data.setDirty();
         }
         data.setReturn(player.getUUID(), new DungeonData.Return(player.level().dimension().location().toString(), player.blockPosition()));
         BlockPos start = DungeonLayout.cellCenter(plot, 0, 0);
         player.teleportTo(dungeon, start.getX() + 0.5, DungeonLayout.FLOOR + 1, start.getZ() - 0.5, 0.0F, 0.0F);
+        QuestManager.markEntered(player);
         player.sendSystemMessage(Component.translatable(occupied ? "dungeon.livingadventurers.join" : "dungeon.livingadventurers.enter")
                 .withStyle(ChatFormatting.GRAY));
         player.sendSystemMessage(Component.translatable("dungeon.livingadventurers.depth", plot.rank.name(), plot.levels())
@@ -137,7 +139,7 @@ public final class DungeonManager {
 
     // ---- victory ----
 
-    static void onBossDeath(KeeperEntity keeper, ServerLevel level) {
+    static void onBossDeath(net.minecraft.world.entity.Mob keeper, ServerLevel level) {
         DungeonData data = DungeonData.get(level.getServer());
         DungeonData.Plot plot = data.plotAt(keeper.blockPosition());
         if (plot == null) return;
@@ -152,20 +154,37 @@ public final class DungeonManager {
         int rank = DungeonRank.index(plot.rank);
         if (level.getBlockEntity(center) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
             List<ItemStack> unique = new java.util.ArrayList<>();
-            unique.add(new ItemStack(ModRegistry.KEEPER_HEAD.get()));
-            unique.add(new ItemStack(ModRegistry.KEEPER_CORE.get(), rank >= 3 ? 2 : 1));
+            if (keeper instanceof AbyssalCoreSlimeEntity) {
+                unique.add(new ItemStack(ModRegistry.ABYSSAL_HEART.get()));
+                unique.add(new ItemStack(ModRegistry.ABYSSAL_SHARD.get(), 2 + rank / 2));
+            } else if (keeper instanceof BoneDemonEntity) {
+                unique.add(new ItemStack(ModRegistry.BONE_DEMON_HEART.get()));
+                unique.add(new ItemStack(ModRegistry.DEMON_BONE.get(), 1 + rank / 2));
+            } else if (keeper instanceof BabaYagaHutEntity) {
+                unique.add(new ItemStack(ModRegistry.HUT_HEAD.get()));
+                unique.add(new ItemStack(ModRegistry.HUT_EMBER.get(), 1 + rank / 2 + level.random.nextInt(2)));
+                unique.add(new ItemStack(ModRegistry.HUT_HEARTH.get()));
+                var pool = dev.livingadventurers.alchemy.GrannyBrew.ingredients();
+                for (int i = 0; i < (rank >= 3 ? 2 : 1); i++) unique.add(new ItemStack(pool.get(level.random.nextInt(pool.size()))));
+            } else {
+                unique.add(new ItemStack(ModRegistry.KEEPER_HEAD.get()));
+                unique.add(new ItemStack(ModRegistry.KEEPER_CORE.get(), rank >= 3 ? 2 : 1));
+            }
             int minerals = switch (rank) {
                 case 0 -> 1;
                 case 1, 2 -> 1 + level.random.nextInt(2);
                 case 3 -> 2 + level.random.nextInt(2);
                 default -> 3;
             };
-            unique.add(new ItemStack(ModRegistry.KEEPER_MINERAL.get(), minerals));
+            if (keeper instanceof KeeperEntity) unique.add(new ItemStack(ModRegistry.KEEPER_MINERAL.get(), minerals));
             DungeonLoot.put(chest, unique, level.random);
         }
         buildExit(level, plot, rank);
         long cooldown = Config.DUNGEON_REWARD_COOLDOWN.get() * 1200L;
         for (ServerPlayer player : playersIn(level, plot)) {
+            QuestManager.onDungeonCleared(player, plot.rank, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(keeper.getType()).toString());
+            QuestManager.popup(player, net.minecraft.network.chat.Component.translatable("title.livingadventurers.dungeon_cleared").withStyle(net.minecraft.ChatFormatting.GOLD, net.minecraft.ChatFormatting.BOLD),
+                    net.minecraft.network.chat.Component.literal("✦ " + plot.rank + " ✦").withStyle(net.minecraft.ChatFormatting.AQUA));
             player.sendSystemMessage(Component.translatable("dungeon.livingadventurers.cleared").withStyle(ChatFormatting.GOLD));
             if (level.getGameTime() - data.lastReward(player.getUUID()) < cooldown) {
                 player.sendSystemMessage(Component.translatable("dungeon.livingadventurers.no_reward"));
@@ -203,8 +222,27 @@ public final class DungeonManager {
     }
 
     @Nullable
-    static DungeonData.Plot plotOf(KeeperEntity keeper) {
+    static DungeonData.Plot plotOf(net.minecraft.world.entity.Entity keeper) {
         return keeper.level() instanceof ServerLevel level ? DungeonData.get(level.getServer()).plotAt(keeper.blockPosition()) : null;
+    }
+
+    static final int BOSS_COUNT = 4;
+    /** Boss ids by index: 0 keeper, 1 hut, 2 bone demon, 3 abyssal core slime. */
+    public static final String[] BOSS_IDS = {"livingadventurers:keeper", "livingadventurers:baba_yaga_hut",
+            "livingadventurers:bone_demon", "livingadventurers:abyssal_core_slime"};
+
+    public static int bossIndex(String id) {
+        for (int i = 0; i < BOSS_IDS.length; i++) if (BOSS_IDS[i].equals(id)) return i;
+        return -1;
+    }
+
+    /** Which bosses may guard a dungeon of this rank. */
+    public static int[] bossPool(AdventurerRank rank) {
+        return switch (DungeonRank.index(rank)) {
+            case 0, 1 -> new int[]{0, 1};
+            case 2 -> new int[]{1, 2, 3};
+            default -> new int[]{2, 3};
+        };
     }
 
     private DungeonManager() {}

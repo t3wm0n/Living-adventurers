@@ -1,7 +1,18 @@
 package dev.livingadventurers;
 
 import dev.livingadventurers.dungeon.DungeonBlocks;
+import dev.livingadventurers.dungeon.AbyssalCoreEntity;
+import dev.livingadventurers.dungeon.AbyssalCoreSlimeEntity;
+import dev.livingadventurers.dungeon.BabaYagaHutEntity;
 import dev.livingadventurers.dungeon.KeeperEntity;
+import dev.livingadventurers.dungeon.BoneDemonEntity;
+import dev.livingadventurers.dungeon.BoneSpikeEntity;
+import dev.livingadventurers.furnace.CoreFurnaceBlock;
+import dev.livingadventurers.furnace.CoreFurnaceBlockEntity;
+import dev.livingadventurers.furnace.CoreFurnaceMenu;
+import dev.livingadventurers.item.bone.BoneBladeItem;
+import dev.livingadventurers.item.bone.BoneShieldItem;
+import dev.livingadventurers.item.bone.BoneWingsItem;
 import dev.livingadventurers.mob.MadAdventurerEntity;
 import dev.livingadventurers.mob.MimicEntity;
 import dev.livingadventurers.mob.elemental.StormWolfEntity;
@@ -45,6 +56,7 @@ import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -72,10 +84,24 @@ public final class ModRegistry {
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, ID);
+    private static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
+    private static final DeferredRegister<net.minecraft.core.component.DataComponentType<?>> DATA_COMPONENTS =
+            DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, ID);
+    private static final DeferredRegister<net.minecraft.sounds.SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, ID);
+    private static net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent> sound(String name) {
+        return SOUNDS.register(name, () -> net.minecraft.sounds.SoundEvent.createVariableRangeEvent(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ID, name)));
+    }
+
+    public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.sounds.SoundEvent, net.minecraft.sounds.SoundEvent>
+            JOURNAL_OPEN = sound("journal.open"), JOURNAL_CLOSE = sound("journal.close"), JOURNAL_PAGE = sound("journal.page"),
+            JOURNAL_SCRATCH = sound("journal.scratch"), JOURNAL_STAMP = sound("journal.stamp"), JOURNAL_TAB = sound("journal.tab");
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, ID);
     private static final DeferredRegister<StructureType<?>> STRUCTURES = DeferredRegister.create(Registries.STRUCTURE_TYPE, ID);
     private static final DeferredRegister<net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType> PIECES =
             DeferredRegister.create(Registries.STRUCTURE_PIECE, ID);
+    private static final DeferredRegister<net.minecraft.world.effect.MobEffect> EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, ID);
     private static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, ID);
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS =
             DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, ID);
@@ -138,9 +164,106 @@ public final class ModRegistry {
             ENTITIES.register("keeper", () -> EntityType.Builder.of(KeeperEntity::new, MobCategory.MISC)
                     .sized(1.2F, 3.8F).clientTrackingRange(16).fireImmune().build(ID + ":keeper"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<BabaYagaHutEntity>> BABA_YAGA_HUT =
+            ENTITIES.register("baba_yaga_hut", () -> EntityType.Builder.of(BabaYagaHutEntity::new, MobCategory.MISC)
+                    .sized(3.6F, 6.5F).clientTrackingRange(16).fireImmune().build(ID + ":baba_yaga_hut"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<WardCrystal>> WARD_CRYSTAL =
             ENTITIES.register("ward_crystal", () -> EntityType.Builder.<WardCrystal>of(WardCrystal::new, MobCategory.MISC)
                     .sized(2.0F, 2.0F).clientTrackingRange(16).fireImmune().build(ID + ":ward_crystal"));
+
+    // ---- bone demon ----
+    public static final DeferredHolder<EntityType<?>, EntityType<BoneDemonEntity>> BONE_DEMON =
+            ENTITIES.register("bone_demon", () -> EntityType.Builder.of(BoneDemonEntity::new, MobCategory.MISC)
+                    .sized(1.6F, 3.6F).clientTrackingRange(16).fireImmune().build(ID + ":bone_demon"));
+    public static final DeferredHolder<EntityType<?>, EntityType<BoneSpikeEntity>> BONE_SPIKE =
+            ENTITIES.register("bone_spike", () -> EntityType.Builder.<BoneSpikeEntity>of(BoneSpikeEntity::new, MobCategory.MISC)
+                    .sized(1.0F, 1.0F).clientTrackingRange(10).updateInterval(20).noSave().noSummon().build(ID + ":bone_spike"));
+    public static final DeferredItem<DeferredSpawnEggItem> BONE_DEMON_EGG = ITEMS.register("bone_demon_spawn_egg",
+            () -> new DeferredSpawnEggItem(BONE_DEMON, 0x2A2830, 0xE02A1A, new Item.Properties()));
+    public static final DeferredItem<Item> DEMON_BONE = ITEMS.register("demon_bone",
+            () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final DeferredItem<Item> BONE_DEMON_HEART = ITEMS.register("bone_demon_heart",
+            () -> new Item(new Item.Properties().rarity(Rarity.EPIC)) {
+                @Override
+                public boolean isFoil(ItemStack stack) {
+                    return true;
+                }
+            });
+
+    // ---- abyssal core slime ----
+    public static final DeferredHolder<EntityType<?>, EntityType<AbyssalCoreSlimeEntity>> ABYSSAL_CORE_SLIME =
+            ENTITIES.register("abyssal_core_slime", () -> EntityType.Builder.of(AbyssalCoreSlimeEntity::new, MobCategory.MISC)
+                    .sized(3.0F, 2.6F).clientTrackingRange(16).fireImmune().build(ID + ":abyssal_core_slime"));
+    public static final DeferredHolder<EntityType<?>, EntityType<AbyssalCoreEntity>> ABYSSAL_CORE =
+            ENTITIES.register("abyssal_core", () -> EntityType.Builder.of(AbyssalCoreEntity::new, MobCategory.MISC)
+                    .sized(1.1F, 1.1F).clientTrackingRange(16).updateInterval(1).fireImmune().noSave().noSummon().build(ID + ":abyssal_core"));
+    public static final DeferredItem<DeferredSpawnEggItem> ABYSSAL_CORE_SLIME_EGG = ITEMS.register("abyssal_core_slime_spawn_egg",
+            () -> new DeferredSpawnEggItem(ABYSSAL_CORE_SLIME, 0x2A2440, 0x7AF0FF, new Item.Properties()));
+    public static final DeferredItem<Item> ABYSSAL_SHARD = ITEMS.register("abyssal_shard",
+            () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final DeferredItem<Item> ABYSSAL_HEART = ITEMS.register("abyssal_slime_heart",
+            () -> new Item(new Item.Properties().rarity(Rarity.EPIC)) {
+                @Override
+                public boolean isFoil(ItemStack stack) {
+                    return true;
+                }
+            });
+
+    public static final DeferredItem<Item> MAGEBONE = ITEMS.register("magebone",
+            () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final DeferredHolder<net.minecraft.core.component.DataComponentType<?>, net.minecraft.core.component.DataComponentType<Float>> SHIELD_ABSORB =
+            DATA_COMPONENTS.register("shield_absorb", () -> net.minecraft.core.component.DataComponentType.<Float>builder()
+                    .persistent(com.mojang.serialization.Codec.FLOAT).networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.FLOAT).build());
+    public static final DeferredItem<BoneBladeItem> BONE_BLADE = ITEMS.register("bone_blade",
+            () -> new BoneBladeItem(new Item.Properties().rarity(Rarity.EPIC).attributes(
+                    net.minecraft.world.item.component.ItemAttributeModifiers.builder()
+                            .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE,
+                                    new net.minecraft.world.entity.ai.attributes.AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 12.0,
+                                            net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
+                                    net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+                            .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED,
+                                    new net.minecraft.world.entity.ai.attributes.AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -1.6,
+                                            net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
+                                    net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+                            .add(net.minecraft.world.entity.ai.attributes.Attributes.ENTITY_INTERACTION_RANGE,
+                                    new net.minecraft.world.entity.ai.attributes.AttributeModifier(LivingAdventurers.id("bone_blade_reach"), 1.5,
+                                            net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
+                                    net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
+                            .build())));
+    public static final DeferredItem<BoneShieldItem> BONE_SHIELD = ITEMS.register("bone_shield",
+            () -> new BoneShieldItem(new Item.Properties().rarity(Rarity.EPIC).durability(900)));
+    public static final DeferredItem<BoneWingsItem> BONE_WINGS = ITEMS.register("bone_wings",
+            () -> new BoneWingsItem(new Item.Properties().rarity(Rarity.EPIC).durability(900)));
+
+    // ---- core blocks and the core furnace ----
+    private static BlockBehaviour.Properties coreBlock(int light) {
+        return BlockBehaviour.Properties.of().strength(5.0F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).lightLevel(s -> light);
+    }
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> FLAME_CORE_BLOCK = BLOCKS.registerSimpleBlock("flame_core_block", coreBlock(10));
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> FROST_CORE_BLOCK = BLOCKS.registerSimpleBlock("frost_core_block", coreBlock(5));
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> STORM_CORE_BLOCK = BLOCKS.registerSimpleBlock("storm_core_block", coreBlock(8));
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> SOUL_CORE_BLOCK = BLOCKS.registerSimpleBlock("soul_core_block", coreBlock(8));
+    public static final DeferredBlock<net.minecraft.world.level.block.Block> ARCANE_CORE_BLOCK = BLOCKS.registerSimpleBlock("arcane_core_block", coreBlock(8));
+    public static final DeferredItem<BlockItem> FLAME_CORE_BLOCK_ITEM = ITEMS.register("flame_core_block",
+            () -> new dev.livingadventurers.furnace.CoreBlockItem(FLAME_CORE_BLOCK.get(), new Item.Properties().rarity(Rarity.RARE), "flame"));
+    public static final DeferredItem<BlockItem> FROST_CORE_BLOCK_ITEM = ITEMS.register("frost_core_block",
+            () -> new dev.livingadventurers.furnace.CoreBlockItem(FROST_CORE_BLOCK.get(), new Item.Properties().rarity(Rarity.RARE), "frost"));
+    public static final DeferredItem<BlockItem> STORM_CORE_BLOCK_ITEM = ITEMS.register("storm_core_block",
+            () -> new dev.livingadventurers.furnace.CoreBlockItem(STORM_CORE_BLOCK.get(), new Item.Properties().rarity(Rarity.RARE), "storm"));
+    public static final DeferredItem<BlockItem> SOUL_CORE_BLOCK_ITEM = ITEMS.register("soul_core_block",
+            () -> new dev.livingadventurers.furnace.CoreBlockItem(SOUL_CORE_BLOCK.get(), new Item.Properties().rarity(Rarity.RARE), "soul"));
+    public static final DeferredItem<BlockItem> ARCANE_CORE_BLOCK_ITEM = ITEMS.register("arcane_core_block",
+            () -> new dev.livingadventurers.furnace.CoreBlockItem(ARCANE_CORE_BLOCK.get(), new Item.Properties().rarity(Rarity.RARE), "arcane"));
+    public static final DeferredBlock<CoreFurnaceBlock> CORE_FURNACE = BLOCKS.registerBlock("core_furnace", CoreFurnaceBlock::new,
+            BlockBehaviour.Properties.of().strength(5.0F, 8.0F).requiresCorrectToolForDrops().sound(SoundType.METAL)
+                    .lightLevel(s -> s.getValue(CoreFurnaceBlock.LIT) ? 13 : 0));
+    public static final DeferredItem<BlockItem> CORE_FURNACE_ITEM = ITEMS.registerSimpleBlockItem(CORE_FURNACE, new Item.Properties().rarity(Rarity.EPIC));
+    public static final DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>, net.minecraft.world.level.block.entity.BlockEntityType<CoreFurnaceBlockEntity>> CORE_FURNACE_BE =
+            BLOCK_ENTITIES.register("core_furnace", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
+                    .of(CoreFurnaceBlockEntity::new, CORE_FURNACE.get()).build(null));
+    public static final DeferredHolder<MenuType<?>, MenuType<CoreFurnaceMenu>> CORE_FURNACE_MENU =
+            MENUS.register("core_furnace", () -> IMenuTypeExtension.create(CoreFurnaceMenu::new));
 
     // ---- eternal metal ----
     public static final DeferredItem<Item> KEEPER_CORE = ITEMS.register("keeper_core",
@@ -149,6 +272,25 @@ public final class ModRegistry {
             () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
     public static final DeferredItem<KeeperHeadItem> KEEPER_HEAD = ITEMS.register("keeper_head",
             () -> new KeeperHeadItem(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+    public static final DeferredItem<Item> HUT_EMBER = ITEMS.register("hut_ember",
+            () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+    public static final DeferredItem<KeeperHeadItem> HUT_HEAD = ITEMS.register("hut_head",
+            () -> new KeeperHeadItem(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+    public static final DeferredItem<Item> HUT_HEARTH = ITEMS.register("hut_hearth",
+            () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
+    public static final DeferredItem<Item> OAK_ROOT = ITEMS.register("eternal_oak_root", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> SWAMP_SILT = ITEMS.register("far_swamp_silt", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> WOLF_CLAW = ITEMS.register("wolf_claw", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> WATER_TEAR = ITEMS.register("waterman_tear", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<Item> TRAVELER_DUST = ITEMS.register("traveler_dust", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<dev.livingadventurers.alchemy.GrannyElixir> GRANNY_ELIXIR = ITEMS.register("granny_elixir",
+            () -> new dev.livingadventurers.alchemy.GrannyElixir(new Item.Properties().rarity(Rarity.EPIC).stacksTo(16)));
+    public static final DeferredBlock<dev.livingadventurers.alchemy.GrannyCauldron> GRANNY_CAULDRON = BLOCKS.registerBlock("granny_cauldron",
+            dev.livingadventurers.alchemy.GrannyCauldron::new, BlockBehaviour.Properties.of().strength(2.0F).noOcclusion().sound(SoundType.METAL));
+    public static final DeferredHolder<net.minecraft.world.effect.MobEffect, dev.livingadventurers.alchemy.GrannyEffects.Marker> GRANNY_IMMUNITY =
+            EFFECTS.register("granny_immunity", () -> new dev.livingadventurers.alchemy.GrannyEffects.Marker(0x7BE0A8));
+    public static final DeferredHolder<net.minecraft.world.effect.MobEffect, dev.livingadventurers.alchemy.GrannyEffects.Marker> GRANNY_WARD =
+            EFFECTS.register("granny_ward", () -> new dev.livingadventurers.alchemy.GrannyEffects.Marker(0xE8C25A));
     public static final DeferredItem<Item> ETERNAL_NUGGET = ITEMS.register("eternal_nugget",
             () -> new Item(new Item.Properties().rarity(Rarity.RARE).fireResistant()));
     public static final DeferredItem<Item> ETERNAL_INGOT = ITEMS.register("eternal_ingot",
@@ -161,6 +303,47 @@ public final class ModRegistry {
                     ArmorItem.Type.HELMET, 3, ArmorItem.Type.BODY, 11), 20, SoundEvents.ARMOR_EQUIP_NETHERITE,
                     () -> Ingredient.of(ETERNAL_INGOT.get()),
                     java.util.List.of(new ArmorMaterial.Layer(LivingAdventurers.id("eternal"))), 4.0F, 0.15F));
+
+    public static final DeferredHolder<net.minecraft.core.component.DataComponentType<?>, net.minecraft.core.component.DataComponentType<Integer>> CHARGE_LEVEL =
+            DATA_COMPONENTS.register("charge_level", () -> net.minecraft.core.component.DataComponentType.<Integer>builder()
+                    .persistent(com.mojang.serialization.Codec.INT).networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.VAR_INT).build());
+
+    private static DeferredHolder<ArmorMaterial, ArmorMaterial> reaperMaterial(String name) {
+        return ARMOR_MATERIALS.register(name, () -> new ArmorMaterial(java.util.Map.of(ArmorItem.Type.HELMET, 3), 15,
+                SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Ingredient.EMPTY,
+                java.util.List.of(new ArmorMaterial.Layer(LivingAdventurers.id(name))), 3.0F, 0.1F));
+    }
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> REAPER_ARMOR = reaperMaterial("reaper");
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> CLEANSED_REAPER_ARMOR = reaperMaterial("cleansed_reaper");
+
+    private static Item.Properties curse(boolean cleansed) {
+        return new Item.Properties().rarity(Rarity.EPIC);
+    }
+
+    public static final DeferredItem<Item> BEASTBLADE = ITEMS.register("beastblade",
+            () -> new dev.livingadventurers.item.curse.BeastbladeItem(Tiers.NETHERITE, curse(false)
+                    .attributes(SwordItem.createAttributes(Tiers.NETHERITE, 4, -2.4F)), false));
+    public static final DeferredItem<Item> CLEANSED_BEASTBLADE = ITEMS.register("cleansed_beastblade",
+            () -> new dev.livingadventurers.item.curse.BeastbladeItem(Tiers.NETHERITE, curse(true)
+                    .attributes(SwordItem.createAttributes(Tiers.NETHERITE, 4, -2.4F)), true));
+    public static final DeferredItem<Item> SHIELD_OF_ATONEMENT = ITEMS.register("shield_of_atonement",
+            () -> new dev.livingadventurers.item.curse.CurseShieldItem(curse(false).durability(600), false));
+    public static final DeferredItem<Item> CLEANSED_SHIELD = ITEMS.register("cleansed_shield_of_atonement",
+            () -> new dev.livingadventurers.item.curse.CurseShieldItem(curse(true).durability(600), true));
+    public static final DeferredItem<Item> REAPER_HELM = ITEMS.register("reapers_greed_helm",
+            () -> new dev.livingadventurers.item.curse.ReaperHelmItem(REAPER_ARMOR, curse(false).durability(407), false));
+    public static final DeferredItem<Item> CLEANSED_REAPER_HELM = ITEMS.register("cleansed_reapers_greed_helm",
+            () -> new dev.livingadventurers.item.curse.ReaperHelmItem(CLEANSED_REAPER_ARMOR, curse(true).durability(407), true));
+    public static final DeferredItem<Item> VOID_PICKAXE = ITEMS.register("void_pickaxe",
+            () -> new dev.livingadventurers.item.curse.VoidPickaxeItem(Tiers.NETHERITE, curse(false)
+                    .attributes(PickaxeItem.createAttributes(Tiers.NETHERITE, 1, -2.8F)), false));
+    public static final DeferredItem<Item> CLEANSED_VOID_PICKAXE = ITEMS.register("cleansed_void_pickaxe",
+            () -> new dev.livingadventurers.item.curse.VoidPickaxeItem(Tiers.NETHERITE, curse(true)
+                    .attributes(PickaxeItem.createAttributes(Tiers.NETHERITE, 1, -2.8F)), true));
+    public static final DeferredItem<Item> SINFUL_TALISMAN = ITEMS.register("sinful_talisman",
+            () -> new dev.livingadventurers.item.curse.SinfulTalismanItem(curse(false).stacksTo(1), false));
+    public static final DeferredItem<Item> CLEANSED_TALISMAN = ITEMS.register("cleansed_sinful_talisman",
+            () -> new dev.livingadventurers.item.curse.SinfulTalismanItem(curse(true).stacksTo(1), true));
 
     private static Item.Properties eternal() {
         return new Item.Properties().rarity(Rarity.EPIC).fireResistant();
@@ -294,6 +477,8 @@ public final class ModRegistry {
                     return true;
                 }
             });
+    public static final DeferredItem<DeferredSpawnEggItem> HUT_EGG = ITEMS.register("baba_yaga_hut_spawn_egg",
+            () -> new DeferredSpawnEggItem(BABA_YAGA_HUT, 0x6B4A2B, 0xE8A020, new Item.Properties()));
     public static final DeferredItem<DeferredSpawnEggItem> KEEPER_EGG = ITEMS.register("keeper_spawn_egg",
             () -> new DeferredSpawnEggItem(KEEPER, 0x4A4F57, 0x9B4DE0, new Item.Properties()));
     public static final DeferredItem<DeferredSpawnEggItem> GUILDMASTER_EGG = ITEMS.register("guildmaster_spawn_egg",
@@ -336,14 +521,18 @@ public final class ModRegistry {
 
     static void register(IEventBus bus) {
         TABS.register(bus);
+        SOUNDS.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         ENTITIES.register(bus);
         MENUS.register(bus);
+        BLOCK_ENTITIES.register(bus);
         STRUCTURES.register(bus);
         PIECES.register(bus);
         ATTACHMENTS.register(bus);
         ARMOR_MATERIALS.register(bus);
+        DATA_COMPONENTS.register(bus);
+        EFFECTS.register(bus);
     }
 
     private ModRegistry() {}

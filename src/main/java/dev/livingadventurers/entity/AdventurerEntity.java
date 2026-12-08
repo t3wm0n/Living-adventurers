@@ -275,6 +275,7 @@ public class AdventurerEntity extends PathfinderMob implements RangedAttackMob, 
             int sockets = rank.isBoss() ? 2 : rank.atLeast(AdventurerRank.S) ? 1 : 0;
             stack = ApotheosisCompat.applyAffixes(stack, level().getNearestPlayer(this, 128.0D), random, sockets);
         }
+        stack = dev.livingadventurers.compat.tiers.TiersCompat.apply(stack, rank.ordinal(), random);
         setItemSlot(slot, stack);
         setDropChance(slot, rank.isBoss() ? 0.25F : 0.04F);
     }
@@ -527,6 +528,8 @@ public class AdventurerEntity extends PathfinderMob implements RangedAttackMob, 
             return super.mobInteract(player, hand);
         }
         if (player instanceof ServerPlayer serverPlayer && tradingPlayer == null && getTarget() == null) {
+            if (dev.livingadventurers.guild.JourneyManager.onSquadTalk(serverPlayer, this)) return InteractionResult.sidedSuccess(level().isClientSide);
+            dev.livingadventurers.guild.QuestManager.onTalk(serverPlayer, this);
             DialogManager.openRoot(serverPlayer, this);
         }
         return InteractionResult.sidedSuccess(level().isClientSide);

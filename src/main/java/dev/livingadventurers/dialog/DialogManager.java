@@ -139,9 +139,9 @@ public final class DialogManager {
         QuestDefinition def = active.map(a -> QuestDefinition.get(a.quest())).orElse(null);
         if (def != null) {
             int done = QuestManager.progress(player, active.get(), def);
-            boolean ready = done >= def.count();
-            speech = text(ready ? "errand.ready" : "errand.waiting", def.title(), done, def.count());
-            options.add(option("errand_turn_in", Items.CHEST, text("turn_in"), def.rewardText(), ready));
+            boolean ready = done >= def.required(active.get());
+            speech = text(ready ? "errand.ready" : "errand.waiting", def.title(), done, def.required(active.get()));
+            options.add(option("errand_turn_in", Items.CHEST, text("turn_in"), def.rewardText(active.get().seed()), ready));
             options.add(option("errand_drop", Items.BARRIER, "drop"));
         } else if (QuestManager.errandLimitReached(player)) {
             speech = text("errand.limit");
@@ -206,8 +206,9 @@ public final class DialogManager {
             tavernPage(player, guildmaster);
         } else if (action.equals("exam")) {
             examPage(player, guildmaster);
-        } else if (action.equals("exam_go")) {
-            QuestManager.examAction(player);
+        } else if (action.equals("exam_go") || action.startsWith("exam_go|")) {
+            QuestManager.examAction(player, action.contains("|") ? ResourceLocation.parse(action.substring(action.indexOf('|') + 1))
+                    : ResourceLocation.parse("livingadventurers:none"));
             examPage(player, guildmaster);
         } else if (action.equals("exam_drop")) {
             QuestManager.abandonExam(player);
@@ -250,13 +251,14 @@ public final class DialogManager {
         Component speech;
         int needed = RankSettings.get(data.rank()).xpToNext();
         Optional<PlayerQuests.Active> active = QuestManager.activeExam(player);
-        QuestDefinition def = active.map(a -> QuestDefinition.get(a.quest())).orElse(QuestDefinition.examFor(data.rank()));
+        QuestDefinition def = active.map(a -> QuestDefinition.get(a.quest())).orElse(null);
+        List<QuestDefinition> exams = QuestDefinition.examsFor(data.rank());
         if (!QuestManager.examReady(player)) {
             speech = text("exam.not_ready", data.xp(), needed);
         } else if (active.isPresent() && def != null) {
             int done = QuestManager.progress(player, active.get(), def);
-            boolean ready = done >= def.count();
-            speech = text("exam.active", def.title(), done, def.count());
+            boolean ready = done >= def.required(active.get());
+            speech = text("exam.active", def.title(), done, def.required(active.get()));
             options.add(option("exam_go", ready ? Items.CHEST : Items.COMPASS, text(ready ? "turn_in" : "hunt"), def.rewardText(),
                     ready || def.type() == QuestDefinition.Type.ELITE));
             options.add(option("exam_drop", Items.BARRIER, "drop"));
@@ -264,11 +266,21 @@ public final class DialogManager {
             QuestManager.Fee fee = QuestManager.examFee(data.rank());
             boolean paid = QuestManager.quests(player).examPaid();
             int owned = fee.stone().count(player);
-            speech = paid ? text("exam.paid", data.rank().next().name(), def == null ? Component.empty() : def.title())
-                    : text("exam.offer", data.rank().next().name(), fee.count(), fee.stone().item().getDescription(), owned,
-                            def == null ? Component.empty() : def.title());
-            options.add(option("exam_go", Items.ENCHANTED_BOOK, text(paid ? "exam.retry" : "exam.pay", fee.count(), fee.stone().item().getDescription()),
-                    def == null ? text("exam.pay.hint") : def.rewardText(), paid || owned >= fee.count()));
+            Component titles = Component.empty();
+            for (int i = 0; i < exams.size(); i++) {
+                if (i > 0) ((net.minecraft.network.chat.MutableComponent) titles).append(" / ");
+                ((net.minecraft.network.chat.MutableComponent) titles).append(exams.get(i).title());
+            }
+            speech = paid ? text("exam.paid", data.rank().next().name(), titles)
+                    : text("exam.offer", data.rank().next().name(), fee.count(), fee.stone().item().getDescription(), owned, titles);
+            boolean can = paid || owned >= fee.count();
+            if (exams.isEmpty()) {
+                options.add(option("exam_go", Items.ENCHANTED_BOOK, text(paid ? "exam.retry" : "exam.pay", fee.count(), fee.stone().item().getDescription()),
+                        text("exam.pay.hint"), can));
+            }
+            for (QuestDefinition exam : exams) {
+                options.add(option("exam_go|" + exam.id(), Items.ENCHANTED_BOOK, exam.title(), exam.rewardText(), can));
+            }
         }
         options.add(option("root", Items.ARROW, "back"));
         open(player, guildmaster, speech, options);
@@ -327,6 +339,7 @@ public final class DialogManager {
             case FETCH -> Items.CHEST;
             case ELITE -> Items.WITHER_SKELETON_SKULL;
             case JOURNEY -> Items.FILLED_MAP;
+            case CONTRACT -> Items.PAPER;
         };
     }
 

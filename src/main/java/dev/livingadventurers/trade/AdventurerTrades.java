@@ -40,7 +40,7 @@ public final class AdventurerTrades {
             TradePool.Entry e = pool.remove(random.nextInt(pool.size()));
             if (e.sell()) {
                 offers.add(new MerchantOffer(StonePrice.cost(e.price() * MARKUP),
-                        new ItemStack(e.item(), e.count()), 8, 2, 0.05F));
+                        dev.livingadventurers.compat.tiers.TiersCompat.apply(new ItemStack(e.item(), e.count()), rank.ordinal(), random), 8, 2, 0.05F));
             } else {
                 offers.add(new MerchantOffer(new ItemCost(e.item(), e.count()),
                         StonePrice.stack(e.price()), 12, 2, 0.05F));
@@ -49,7 +49,7 @@ public final class AdventurerTrades {
         // Gear from the scanned buckets, which includes items from other mods.
         GearScanner.Category[] categories = GearScanner.Category.values();
         for (int i = 0; i < 2 + rank.ordinal() / 3; i++) {
-            ItemStack gear = GearScanner.pick(categories[random.nextInt(categories.length)], rank, random);
+            ItemStack gear = dev.livingadventurers.compat.tiers.TiersCompat.apply(GearScanner.pick(categories[random.nextInt(categories.length)], rank, random), rank.ordinal(), random);
             if (gear.isEmpty()) continue;
             int price = (6 + rank.ordinal() * rank.ordinal() * 3 + random.nextInt(6)) * MARKUP;
             offers.add(new MerchantOffer(StonePrice.cost(price), Optional.empty(), gear, 1, 5, 0.05F));
