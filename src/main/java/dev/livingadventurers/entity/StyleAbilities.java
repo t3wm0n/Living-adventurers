@@ -58,6 +58,35 @@ public final class StyleAbilities {
                 self.playSound(SoundEvents.NOTE_BLOCK_HARP.value(), 1.2F, 0.8F + song * 0.3F);
                 return 10;
             }
+            case BERSERKER -> {
+                if (self.getTarget() == null || self.getHealth() > self.getMaxHealth() * 0.6F) return 0;
+                self.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 140, rank.atLeast(AdventurerRank.A) ? 1 : 0));
+                self.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 140, 0));
+                level.sendParticles(ParticleTypes.ANGRY_VILLAGER, self.getX(), self.getY() + 2.0, self.getZ(), 6, 0.5, 0.3, 0.5, 0.0);
+                self.playSound(SoundEvents.RAVAGER_ROAR, 0.6F, 1.4F);
+                return 15;
+            }
+            case WITCHER -> {
+                LivingEntity target = self.getTarget();
+                if (target == null || self.distanceTo(target) > 7.0D) return 0;
+                switch (self.getRandom().nextInt(3)) {
+                    case 0 -> {
+                        target.knockback(1.2D, self.getX() - target.getX(), self.getZ() - target.getZ());
+                        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+                        level.sendParticles(ParticleTypes.CLOUD, target.getX(), target.getY() + 1.0, target.getZ(), 14, 0.5, 0.5, 0.5, 0.1);
+                    }
+                    case 1 -> {
+                        target.igniteForSeconds(5.0F);
+                        level.sendParticles(ParticleTypes.FLAME, target.getX(), target.getY() + 1.0, target.getZ(), 20, 0.4, 0.6, 0.4, 0.05);
+                    }
+                    default -> {
+                        self.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 200, 1));
+                        level.sendParticles(ParticleTypes.ENCHANT, self.getX(), self.getY() + 1.0, self.getZ(), 20, 0.5, 0.8, 0.5, 0.5);
+                    }
+                }
+                self.playSound(SoundEvents.EVOKER_CAST_SPELL, 1.0F, 1.0F);
+                return 8;
+            }
             default -> {
                 return 0;
             }

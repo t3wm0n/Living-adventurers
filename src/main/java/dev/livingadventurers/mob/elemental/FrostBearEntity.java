@@ -60,6 +60,16 @@ public class FrostBearEntity extends ElementalBeast {
     }
 
     @Override
+    protected String[] spells() {
+        return new String[]{"wizards:frostbolt", "wizards:frost_lance", "wizards:frost_nova", "wizards:frost_blizzard", "wizards:frost_spikes", "mrpg_lib:glacial_splitter"};
+    }
+
+    @Override
+    protected boolean replacedBySpells(int id) {
+        return id == 1;
+    }
+
+    @Override
     protected boolean abilityUsable(int id, LivingEntity target, double distance) {
         return id == 0 ? distance <= 6.5 : distance >= 4 && distance <= 18;
     }

@@ -144,7 +144,7 @@ final class DungeonGenerator {
         for (int cx = x0 >> 4; cx <= x1 >> 4; cx++) {
             for (int cz = z0 >> 4; cz <= z1 >> 4; cz++) {
                 for (BlockPos pos : new ArrayList<>(level.getChunk(cx, cz).getBlockEntitiesPos())) {
-                    if (pos.getX() >= x0 && pos.getX() <= x1 && pos.getZ() >= z0 && pos.getZ() <= z1 && pos.getY() >= FLOOR - 1) level.removeBlockEntity(pos);
+                    if (pos.getX() >= x0 && pos.getX() <= x1 && pos.getZ() >= z0 && pos.getZ() <= z1 && pos.getY() >= FLOOR - 7) level.removeBlockEntity(pos);
                 }
             }
         }
@@ -152,7 +152,7 @@ final class DungeonGenerator {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         for (int x = x0; x <= x1; x++) {
             for (int z = z0; z <= z1; z++) {
-                for (int y = FLOOR - 1; y <= MAX_Y; y++) {
+                for (int y = FLOOR - 7; y <= MAX_Y; y++) {
                     cursor.set(x, y, z);
                     if (!level.getBlockState(cursor).isAir()) set(cursor.immutable(), air);
                 }
@@ -296,40 +296,7 @@ final class DungeonGenerator {
     // ---- arena ----
 
     private void arena() {
-        int ax = ox + DungeonLayout.ARENA_X;
-        int az = oz + DungeonLayout.ARENA_Z;
-        int size = DungeonLayout.ARENA_SIZE;
-        int base = DungeonLayout.arenaFloor(plot);
-        int top = base + DungeonLayout.ARENA_HEIGHT;
-        for (int x = ax - 1; x <= ax + size; x++) {
-            for (int z = az - 1; z <= az + size; z++) {
-                for (int y = FLOOR; y <= top + 1; y++) set(x, y, z, arenaBrick());
-            }
-        }
-        BlockState air = Blocks.AIR.defaultBlockState();
-        fill(ax, base + 1, az, ax + size - 1, top, az + size - 1, air);
-        for (int x = ax; x < ax + size; x++) {
-            for (int z = az; z < az + size; z++) {
-                set(x, base, z, ((x + z) % 2 == 0 ? Blocks.DEEPSLATE_BRICKS : Blocks.DEEPSLATE_TILES).defaultBlockState());
-            }
-        }
-        // doorway back into the maze
-        fill(ox + 17, base + 1, az - 1, ox + 19, base + HEIGHT, az - 1, air);
-        BlockPos c = DungeonLayout.arenaCenter(plot);
-        for (int dx : new int[] {-6, 6}) {
-            for (int dz : new int[] {-6, 6}) {
-                for (int y = 1; y <= 8; y++) set(c.offset(dx, y, dz), (y == 8 ? Blocks.CHISELED_STONE_BRICKS : Blocks.STONE_BRICKS).defaultBlockState());
-            }
-        }
-        for (BlockPos top1 : DungeonLayout.pillars(plot)) {
-            for (int y = c.getY() + 1; y < top1.getY(); y++) set(top1.getX(), y, top1.getZ(), Blocks.DEEPSLATE_BRICKS.defaultBlockState());
-            set(top1, Blocks.CHISELED_DEEPSLATE.defaultBlockState());
-        }
-        for (int i = 0; i < 8; i++) {
-            double angle = i * Math.PI / 4.0;
-            set(c.offset((int) Math.round(Math.cos(angle) * 5), 0, (int) Math.round(Math.sin(angle) * 5)),
-                    ModRegistry.TRAP_TILE.get().defaultBlockState());
-        }
+        ArenaBuilder.build(level, plot, random);
     }
 
     private static void scale(Mob mob, double health, double damage) {
@@ -346,7 +313,8 @@ final class DungeonGenerator {
         BlockPos c = DungeonLayout.arenaCenter(plot);
         Mob boss = (plot.boss() == 3 ? ModRegistry.ABYSSAL_CORE_SLIME.get() : plot.boss() == 2 ? ModRegistry.BONE_DEMON.get() : plot.boss() == 1 ? ModRegistry.BABA_YAGA_HUT.get() : ModRegistry.KEEPER.get()).create(level);
         if (boss == null) return;
-        scale(boss, 1.0 + 0.35 * tier, 1.0 + 0.12 * tier);
+        double hard = tier >= 2 ? 1.5 : 1.0;
+        scale(boss, (1.0 + 0.35 * tier) * hard, (1.0 + 0.12 * tier) * hard);
         boss.moveTo(c.getX() + 0.5, c.getY() + 1, c.getZ() + 0.5, 0.0F, 0.0F);
         DungeonManager.stamp(boss, plot);
         level.addFreshEntity(boss);
@@ -433,7 +401,8 @@ final class DungeonGenerator {
                 ModRegistry.SOUL_STAG.get(), ModRegistry.ARCANE_FOX.get()};
         boolean magic = dev.livingadventurers.compat.spellengine.SpellEngineCompat.hasMagicMods();
         List<int[]> cells = cells(2, 1);
-        for (int i = 0; i < (6 + 2 * tier) * L && !cells.isEmpty(); i++) {
+        double hard = tier >= 2 ? 1.5 : 1.0;
+        for (int i = 0; i < (int) ((6 + 2 * tier) * L * hard) && !cells.isEmpty(); i++) {
             int[] cell = cells.remove(random.nextInt(cells.size()));
             BlockPos pos = DungeonLayout.cellCenter(plot, cell[0], cell[1], cell[2]).above();
             int upper = cell[0];
@@ -450,7 +419,7 @@ final class DungeonGenerator {
             mob.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
             mob.setPersistenceRequired();
             mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null);
-            scale(mob, 1.0 + 0.2 * tier, 1.0 + 0.1 * tier);
+            scale(mob, (1.0 + 0.2 * tier) * hard, (1.0 + 0.1 * tier) * hard);
             DungeonManager.stamp(mob, plot);
             level.addFreshEntity(mob);
         }

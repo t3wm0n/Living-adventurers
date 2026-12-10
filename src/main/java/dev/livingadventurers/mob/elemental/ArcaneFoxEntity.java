@@ -5,6 +5,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -21,6 +22,8 @@ import java.util.List;
 /** Blinks behind its prey, calls rune bursts, and fires arcane missiles. */
 public class ArcaneFoxEntity extends ElementalBeast {
     private final List<Vec3> marks = new ArrayList<>();
+    private int reveal;
+    private int blinkCooldown;
 
     public ArcaneFoxEntity(EntityType<? extends ArcaneFoxEntity> type, Level level) {
         super(type, level, 12.0D);
@@ -29,6 +32,53 @@ public class ArcaneFoxEntity extends ElementalBeast {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 100.0D).add(Attributes.ATTACK_DAMAGE, 12.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.34D).add(Attributes.FOLLOW_RANGE, 32.0D).add(Attributes.ARMOR, 3.0D);
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        boolean hurt = super.hurt(source, amount);
+        if (hurt && !level().isClientSide && blinkCooldown <= 0 && isAlive() && source.getEntity() instanceof LivingEntity attacker
+                && attacker.isAlive() && !(attacker instanceof ElementalBeast)) {
+            blinkBehind(attacker);
+        }
+        return hurt;
+    }
+
+    private void blinkBehind(LivingEntity attacker) {
+        Vec3 back = attacker.getLookAngle().multiply(1, 0, 1);
+        back = back.lengthSqr() < 1.0E-4 ? new Vec3(0, 0, 1) : back.normalize().scale(-2.5);
+        for (int i = 0; i < 4; i++) {
+            Vec3 spot = attacker.position().add(i == 0 ? back : back.yRot((float) (i * Math.PI / 2.0)));
+            if (!level().noCollision(this, getBoundingBox().move(spot.subtract(position())))) continue;
+            ((ServerLevel) level()).sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 0.8, getZ(), 25, 0.4, 0.6, 0.4, 0.2);
+            moveTo(spot.x, spot.y, spot.z, attacker.getYRot() + 180.0F, 0.0F);
+            getNavigation().stop();
+            setTarget(attacker);
+            blinkCooldown = 30;
+            playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.4F);
+            ((ServerLevel) level()).sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 0.8, getZ(), 25, 0.4, 0.6, 0.4, 0.2);
+            return;
+        }
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (level().isClientSide) return;
+        if (blinkCooldown > 0) blinkCooldown--;
+        if (reveal > 0) reveal--;
+        if (getHealth() < getMaxHealth() * 0.5F && reveal <= 0) {
+            if (tickCount % 10 == 0 || !hasEffect(MobEffects.INVISIBILITY)) {
+                addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 30, 0, false, false));
+            }
+        } else if (reveal > 0 && hasEffect(MobEffects.INVISIBILITY)) {
+            removeEffect(MobEffects.INVISIBILITY);
+        }
+    }
+
+    @Override
+    protected void onBite(LivingEntity target) {
+        reveal = 30;
     }
 
     @Override
@@ -61,6 +111,16 @@ public class ArcaneFoxEntity extends ElementalBeast {
     }
 
     @Override
+    protected String[] spells() {
+        return new String[]{"wizards:arcane_missile", "wizards:arcane_blast", "wizards:arcane_beam", "wizards:arcane_barrage", "wizards:arcane_explosion"};
+    }
+
+    @Override
+    protected boolean replacedBySpells(int id) {
+        return id == 2;
+    }
+
+    @Override
     protected boolean abilityUsable(int id, LivingEntity target, double distance) {
         return switch (id) {
             case 0 -> distance >= 4;
@@ -72,6 +132,7 @@ public class ArcaneFoxEntity extends ElementalBeast {
     @Override
     protected void abilityTick(ServerLevel level, LivingEntity target, int id, int t) {
         getLookControl().setLookAt(target, 40.0F, 40.0F);
+        reveal = 30;
         if (id == 0) {
             if (t == 1) level.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 0.8, getZ(), 40, 0.4, 0.6, 0.4, 0.2);
             if (t == 10) {

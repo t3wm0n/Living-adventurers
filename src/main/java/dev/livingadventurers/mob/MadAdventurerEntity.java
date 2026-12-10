@@ -1,6 +1,9 @@
 package dev.livingadventurers.mob;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -35,9 +38,11 @@ public class MadAdventurerEntity extends Monster implements GeoEntity {
     private static final RawAnimation WALK = RawAnimation.begin().thenLoop("animation.mad_adventurer.walk");
     private static final RawAnimation SWIPE = RawAnimation.begin().thenPlay("animation.mad_adventurer.swipe");
     private static final RawAnimation LEAP = RawAnimation.begin().thenPlay("animation.mad_adventurer.leap");
+    private static final RawAnimation HEADBUTT = RawAnimation.begin().thenPlay("animation.mad_adventurer.headbutt");
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
     private int leapCooldown = 40;
     private boolean leaping;
+    private int headCooldown = 30;
 
     public MadAdventurerEntity(EntityType<? extends MadAdventurerEntity> type, Level level) {
         super(type, level);
@@ -58,6 +63,7 @@ public class MadAdventurerEntity extends Monster implements GeoEntity {
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(1, new LeapGoal(this));
+        goalSelector.addGoal(1, new HeadbuttGoal(this));
         goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.0D, false));
         goalSelector.addGoal(3, new WaterAvoidingRandomStrollGoal(this, 0.5D));
         goalSelector.addGoal(4, new LookAtPlayerGoal(this, Player.class, 10.0F));
@@ -69,6 +75,13 @@ public class MadAdventurerEntity extends Monster implements GeoEntity {
     public void aiStep() {
         super.aiStep();
         if (leapCooldown > 0) leapCooldown--;
+        if (headCooldown > 0) headCooldown--;
+        if (!level().isClientSide && tickCount % 10 == 0) {
+            for (ServerPlayer p : level().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(8.0D, 3.0D, 8.0D),
+                    pl -> !pl.isCreative() && !pl.isSpectator())) {
+                p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1, true, true), this);
+            }
+        }
     }
 
     @Override
@@ -101,7 +114,7 @@ public class MadAdventurerEntity extends Monster implements GeoEntity {
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         controllers.add(new AnimationController<>(this, "move", 5, state -> state.setAndContinue(state.isMoving() ? WALK : IDLE)));
         controllers.add(new AnimationController<>(this, "act", 2, state -> PlayState.STOP)
-                .triggerableAnim("swipe", SWIPE).triggerableAnim("leap", LEAP));
+                .triggerableAnim("swipe", SWIPE).triggerableAnim("leap", LEAP).triggerableAnim("headbutt", HEADBUTT));
     }
 
     @Override
@@ -157,7 +170,7 @@ public class MadAdventurerEntity extends Monster implements GeoEntity {
             mob.getLookControl().setLookAt(target, 30.0F, 30.0F);
             if (!airborne) {
                 mob.getNavigation().stop();
-                if (++windup >= 15) {
+                if (++windup >= 11) {
                     Vec3 flat = new Vec3(target.getX() - mob.getX(), 0.0D, target.getZ() - mob.getZ());
                     double distance = flat.length();
                     Vec3 dir = flat.normalize();
@@ -180,6 +193,52 @@ public class MadAdventurerEntity extends Monster implements GeoEntity {
         public void stop() {
             mob.leaping = false;
             mob.leapCooldown = 60 + mob.random.nextInt(40);
+        }
+    }
+
+    private static final class HeadbuttGoal extends Goal {
+        private final MadAdventurerEntity mob;
+        private int tick;
+
+        HeadbuttGoal(MadAdventurerEntity mob) {
+            this.mob = mob;
+            setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+        }
+
+        @Override
+        public boolean canUse() {
+            LivingEntity target = mob.getTarget();
+            return target != null && target.isAlive() && !mob.leaping && mob.headCooldown <= 0
+                    && mob.distanceToSqr(target) <= 6.25D && mob.hasLineOfSight(target);
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return tick < 14 && mob.getTarget() != null && mob.getTarget().isAlive();
+        }
+
+        @Override
+        public void start() {
+            tick = 0;
+            mob.getNavigation().stop();
+            mob.triggerAnim("act", "headbutt");
+        }
+
+        @Override
+        public void tick() {
+            LivingEntity target = mob.getTarget();
+            if (target == null) return;
+            mob.getLookControl().setLookAt(target, 40.0F, 40.0F);
+            if (++tick == 6 && mob.distanceToSqr(target) <= 9.0D) {
+                target.hurt(mob.damageSources().mobAttack(mob), (float) mob.getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.4F);
+                target.knockback(0.9D, mob.getX() - target.getX(), mob.getZ() - target.getZ());
+                mob.playSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK, 1.0F, 0.7F);
+            }
+        }
+
+        @Override
+        public void stop() {
+            mob.headCooldown = 50 + mob.random.nextInt(40);
         }
     }
 }

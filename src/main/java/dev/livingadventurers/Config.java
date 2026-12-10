@@ -65,7 +65,7 @@ public final class Config {
                             "apotheosis:epic_material", "apotheosis:mythic_material"), () -> "", o -> o instanceof String);
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> RELIC_MODS =
             B.comment("Mod ids whose single-stack, non-block items join the relic pools (tier by item rarity; relic_tiers data files can override)")
-                    .defineListAllowEmpty("relics.sourceMods", java.util.List.of("artifacts", "relics"), () -> "", o -> o instanceof String);
+                    .defineListAllowEmpty("relics.sourceMods", java.util.List.of("artifacts", "relics", "jewelry", "additional_jewelry", "additionaljewelry", "additional_rpg_jewelry"), () -> "", o -> o instanceof String);
     public static final ModConfigSpec.DoubleValue RELIC_ELITE_CHANCE = B.comment("Chance of a relic from an elite hunt")
             .defineInRange("relics.eliteChance", 0.4D, 0.0D, 1.0D);
     public static final ModConfigSpec.IntValue RUMOR_MAX = B.comment("Rumors a player can carry at once")

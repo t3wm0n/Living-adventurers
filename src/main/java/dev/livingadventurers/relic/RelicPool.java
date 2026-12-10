@@ -54,6 +54,20 @@ public final class RelicPool {
         cache = null;
     }
 
+    private static boolean isJewelry(ResourceLocation id) {
+        return id.getNamespace().contains("jewelry");
+    }
+
+    /** Rarity decides the tier; jewelry mostly shares one rarity, so its metal and gem count too. */
+    private static int tierOf(Item item, ResourceLocation id) {
+        int tier = tierOf(item.getDefaultInstance().getRarity());
+        if (!isJewelry(id)) return tier;
+        String p = id.getPath();
+        int by = p.contains("netherite") || p.contains("diamond") || p.contains("dragon") ? 3
+                : p.contains("gold") || p.contains("emerald") || p.contains("ruby") || p.contains("sapphire") || p.contains("amethyst") ? 2 : 1;
+        return Math.max(tier, by);
+    }
+
     private static int tierOf(Rarity rarity) {
         return rarity == Rarity.COMMON || rarity == Rarity.UNCOMMON ? 1 : rarity == Rarity.RARE ? 2 : 3;
     }
@@ -70,9 +84,9 @@ public final class RelicPool {
             Integer forced = FORCED.get(id);
             if (forced != null) {
                 pools.get(forced - 1).add(item);
-            } else if (mods.contains(id.getNamespace()) && item.getDefaultMaxStackSize() == 1
+            } else if ((mods.contains(id.getNamespace()) || isJewelry(id)) && item.getDefaultMaxStackSize() == 1
                     && !(item instanceof BlockItem) && !(item instanceof SpawnEggItem)) {
-                pools.get(tierOf(item.getDefaultInstance().getRarity()) - 1).add(item);
+                pools.get(tierOf(item, id) - 1).add(item);
             }
         }
         cache = pools;

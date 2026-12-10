@@ -391,6 +391,14 @@ public final class QuestManager {
                 o -> o.dungeonRankOk(rank) && (o.bosses().isEmpty() || o.bosses().contains(boss)), boss);
     }
 
+    public static void onTrade(ServerPlayer player) {
+        bump(player, QuestDefinition.ObjType.TRADE, d -> true, o -> true, "");
+    }
+
+    public static void onCache(ServerPlayer player) {
+        bump(player, QuestDefinition.ObjType.CACHE, d -> true, o -> true, "");
+    }
+
     public static void onTalk(ServerPlayer player, AdventurerEntity adventurer) {
         int r = adventurer.rank().ordinal();
         bump(player, QuestDefinition.ObjType.TALK, d -> true, o -> r >= Math.max(0, o.rankMin()) && r <= o.rankMax(), "");
@@ -463,7 +471,7 @@ public final class QuestManager {
         AdventurerRank rank = AdventurerRank.byIndex(low + level.random.nextInt(Math.max(1, high - low + 1)));
         BlockPos ground = JourneyManager.ground(level, site.getX(), site.getZ());
         AdventurerEntity target = AdventurerSpawner.spawn(level, ground, rank,
-                dev.livingadventurers.core.CombatStyle.random(level.random), Optional.empty(), Optional.empty());
+                dev.livingadventurers.core.CombatStyle.random(level.random, rank), Optional.empty(), Optional.empty());
         if (target == null) return;
         target.getPersistentData().putUUID(ELITE_OWNER, player.getUUID());
         PlayerQuests.Active updated = active.withElite(target.getUUID())

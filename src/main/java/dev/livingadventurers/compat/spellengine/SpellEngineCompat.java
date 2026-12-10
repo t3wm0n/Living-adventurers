@@ -45,6 +45,9 @@ public final class SpellEngineCompat {
             case "lightning" -> ParticleTypes.ELECTRIC_SPARK;
             case "soul", "blood" -> ParticleTypes.SOUL_FIRE_FLAME;
             case "arcane" -> ParticleTypes.REVERSE_PORTAL;
+            case "air", "wind" -> ParticleTypes.CLOUD;
+            case "water" -> ParticleTypes.SPLASH;
+            case "earth" -> new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState());
             default -> ParticleTypes.WITCH;
         };
         Vec3 from = caster.getEyePosition();
@@ -61,6 +64,12 @@ public final class SpellEngineCompat {
                 case "lightning" -> target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0), caster);
                 case "soul", "blood" -> target.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0), caster);
                 case "arcane" -> target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0), caster);
+                case "air", "wind" -> {
+                    target.knockback(0.8, caster.getX() - target.getX(), caster.getZ() - target.getZ());
+                    target.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 20, 0), caster);
+                }
+                case "water" -> target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), caster);
+                case "earth" -> target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2), caster);
                 default -> {}
             }
         }

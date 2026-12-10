@@ -58,7 +58,7 @@ import java.util.UUID;
  * drops for a few seconds, then returns with a fresh wave. Every attack is telegraphed with particles.
  */
 public class KeeperEntity extends Monster implements GeoEntity {
-    private enum Attack { NONE, SLAM, CHARGE, RUNES, WALLS }
+    private enum Attack { NONE, SLAM, CHARGE, RUNES, WALLS, SHOCKWAVE, PULL, BARRAGE }
 
     private record Wall(BlockPos pos, int expires) {}
 
@@ -80,12 +80,17 @@ public class KeeperEntity extends Monster implements GeoEntity {
     private static final RawAnimation WALLS_ANIM = RawAnimation.begin().thenPlay("animation.keeper.walls");
     private static final RawAnimation ROAR = RawAnimation.begin().thenPlay("animation.keeper.roar");
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
+    private record Crumble(net.minecraft.core.BlockPos pos, int due) {}
+
+    private final java.util.ArrayDeque<Crumble> crumbles = new java.util.ArrayDeque<>();
+    private DungeonData.Plot arena;
     private int phase = 1;
     private Attack attack = Attack.NONE;
     private int attackTick;
     private int cooldown = 80;
     private int stunned;
     private Vec3 chargeDir = Vec3.ZERO;
+    private boolean again;
 
     public KeeperEntity(EntityType<? extends KeeperEntity> type, Level level) {
         super(type, level);
@@ -274,10 +279,16 @@ public class KeeperEntity extends Monster implements GeoEntity {
         bar.setProgress(Math.max(0.0F, getHealth() / getMaxHealth()));
         bar.setColor(isShielded() ? BossEvent.BossBarColor.WHITE : phase == 3 ? BossEvent.BossBarColor.RED : BossEvent.BossBarColor.PURPLE);
         expireWalls(level, false);
+        if (arena == null) arena = DungeonManager.plotOf(this);
+        tickCrumbles(level);
         float ratio = getHealth() / getMaxHealth();
         int now = ratio > 0.66F ? 1 : ratio > 0.33F ? 2 : 3;
         if (now > phase) {
             phase = now;
+            if (arena != null && phase >= 2) {
+                ArenaFx.keeperPhase(level, arena, phase);
+                bar.getPlayers().forEach(p -> p.displayClientMessage(Component.translatable("boss.livingadventurers.arena_keeper"), true));
+            }
             raiseShield(level);
             triggerAnim("attack", "roar");
             stunned = 40;
@@ -300,20 +311,44 @@ public class KeeperEntity extends Monster implements GeoEntity {
         if (target == null || --cooldown > 0) return;
         double distance = distanceTo(target);
         List<Attack> options = new ArrayList<>();
-        if (distance < 6.0D) options.add(Attack.SLAM);
-        else options.add(Attack.CHARGE);
+        if (distance < 6.0D) {
+            options.add(Attack.SLAM);
+            options.add(Attack.SHOCKWAVE);
+        } else {
+            options.add(Attack.CHARGE);
+        }
+        if (phase >= 2) options.add(Attack.SHOCKWAVE);
         if (phase >= 2 && distance >= 4.0D) options.add(Attack.RUNES);
+        if (phase >= 2 && distance >= 5.0D) options.add(Attack.BARRAGE);
+        if (phase >= 2 && distance >= 6.0D) options.add(Attack.PULL);
         if (phase >= 3) options.add(Attack.WALLS);
         attack = options.get(random.nextInt(options.size()));
         attackTick = 0;
-        triggerAnim("attack", attack.name().toLowerCase());
+        again = false;
+        triggerAnim("attack", switch (attack) {
+            case SHOCKWAVE -> "slam";
+            case PULL -> "roar";
+            case BARRAGE -> "runes";
+            default -> attack.name().toLowerCase();
+        });
         setAggressive(true);
+    }
+
+    private void tickCrumbles(ServerLevel level) {
+        int n = crumbles.size();
+        for (int i = 0; i < n; i++) {
+            Crumble c = crumbles.poll();
+            if (c == null) return;
+            if (tickCount < c.due() || !ArenaFx.crumble(level, c.pos(), this)) {
+                crumbles.add(tickCount < c.due() ? c : new Crumble(c.pos(), tickCount + 20));
+            }
+        }
     }
 
     private void finish() {
         attack = Attack.NONE;
         attackTick = 0;
-        cooldown = Math.max(40, 110 - phase * 15);
+        cooldown = Math.max(30, 100 - phase * 20);
         setAggressive(false);
         marks.clear();
         hit.clear();
@@ -371,9 +406,78 @@ public class KeeperEntity extends Monster implements GeoEntity {
                         p.push(chargeDir.x * 1.2, 0.5, chargeDir.z * 1.2);
                         p.hurtMarked = true;
                     }
+                } else if (phase >= 2 && !again) {
+                    again = true;
+                    attackTick = 0;
+                    hit.clear();
                 } else {
                     finish();
                 }
+            }
+            case SHOCKWAVE -> {
+                if (attackTick < 20) {
+                    if (attackTick % 4 == 0) ring(level, getX(), getY() + 0.1, getZ(), 3.0);
+                } else if (attackTick <= 42) {
+                    double radius = (attackTick - 19) * 0.65;
+                    if (phase >= 2 && arena != null) {
+                        for (net.minecraft.core.BlockPos pos : ArenaFx.crackRing(level, arena, position(), radius, phase == 2 ? 0.25F : 0.4F)) {
+                            crumbles.add(new Crumble(pos, tickCount + 30 + random.nextInt(25)));
+                        }
+                    }
+                    for (int i = 0; i < 40; i++) {
+                        double a = i * Math.PI / 20.0;
+                        level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, getX() + Math.cos(a) * radius, getY() + 0.2, getZ() + Math.sin(a) * radius, 1, 0.05, 0.05, 0.05, 0);
+                    }
+                    for (ServerPlayer p : players(level, radius + 2.0)) {
+                        double d = Math.hypot(p.getX() - getX(), p.getZ() - getZ());
+                        if (Math.abs(d - radius) > 1.4 || p.getY() > getY() + 1.2 || !hit.add(p.getUUID())) continue;
+                        p.hurt(damageSources().mobAttack(this), 11.0F + 3 * phase);
+                        p.push((p.getX() - getX()) / Math.max(d, 0.1) * 0.8, 0.6, (p.getZ() - getZ()) / Math.max(d, 0.1) * 0.8);
+                        p.hurtMarked = true;
+                    }
+                    if (attackTick == 20) playSound(SoundEvents.IRON_GOLEM_ATTACK, 2.0F, 0.5F);
+                } else {
+                    finish();
+                }
+            }
+            case PULL -> {
+                if (attackTick <= 36) {
+                    if (attackTick % 4 == 0) ring(level, getX(), getY() + 0.1, getZ(), Math.max(1.5, 14.0 - attackTick * 0.33));
+                    for (ServerPlayer p : players(level, 16.0)) {
+                        Vec3 to = position().subtract(p.position()).multiply(1, 0, 1);
+                        if (to.length() < 3.0) continue;
+                        Vec3 pull = to.normalize().scale(0.22);
+                        p.setDeltaMovement(p.getDeltaMovement().add(pull.x, 0.0, pull.z));
+                        p.hurtMarked = true;
+                    }
+                } else {
+                    for (ServerPlayer p : players(level, 4.5)) {
+                        p.hurt(damageSources().mobAttack(this), 14.0F + 3 * phase);
+                        p.push(0.0, 0.8, 0.0);
+                        p.hurtMarked = true;
+                    }
+                    level.sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + 0.5, getZ(), 8, 2.0, 0.2, 2.0, 0);
+                    playSound(SoundEvents.GENERIC_EXPLODE.value(), 1.5F, 0.6F);
+                    finish();
+                }
+            }
+            case BARRAGE -> {
+                if (target != null) getLookControl().setLookAt(target, 40.0F, 40.0F);
+                if (attackTick >= 20 && attackTick <= 44 && attackTick % 6 == 2) {
+                    Vec3 from = position().add(0.0, 2.2, 0.0);
+                    for (ServerPlayer p : players(level, 26.0)) {
+                        Vec3 to = p.position().add(0.0, 1.0, 0.0);
+                        if (level.clip(new net.minecraft.world.level.ClipContext(from, to, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                                net.minecraft.world.level.ClipContext.Fluid.NONE, this)).getType() != net.minecraft.world.phys.HitResult.Type.MISS) continue;
+                        for (int i = 0; i <= 14; i++) {
+                            Vec3 q = from.lerp(to, i / 14.0);
+                            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, q.x, q.y, q.z, 1, 0, 0, 0, 0);
+                        }
+                        p.hurt(damageSources().mobAttack(this), 6.0F + 2 * phase);
+                    }
+                    playSound(SoundEvents.EVOKER_CAST_SPELL, 1.5F, 1.2F);
+                }
+                if (attackTick >= 50) finish();
             }
             case RUNES -> {
                 if (attackTick == 1) {

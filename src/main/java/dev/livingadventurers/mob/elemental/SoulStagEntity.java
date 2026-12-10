@@ -63,6 +63,16 @@ public class SoulStagEntity extends ElementalBeast {
     }
 
     @Override
+    protected String[] spells() {
+        return new String[]{"mrpg_lib:cursed_wither_bolt", "archers:spirit_wolf", "mrpg_lib:wither_pulse_melee", "mrpg_lib:wither_shield"};
+    }
+
+    @Override
+    protected boolean replacedBySpells(int id) {
+        return id == 0;
+    }
+
+    @Override
     protected boolean abilityUsable(int id, LivingEntity target, double distance) {
         return switch (id) {
             case 0 -> distance >= 4 && distance <= 14 && hasLineOfSight(target);

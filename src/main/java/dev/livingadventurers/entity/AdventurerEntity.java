@@ -4,6 +4,7 @@ import dev.livingadventurers.Config;
 import dev.livingadventurers.LivingAdventurers;
 import dev.livingadventurers.ModRegistry;
 import dev.livingadventurers.compat.apotheosis.ApotheosisCompat;
+import dev.livingadventurers.compat.mrpg.MobSpells;
 import dev.livingadventurers.compat.spellengine.SpellEngineCompat;
 import dev.livingadventurers.core.AdventurerData;
 import dev.livingadventurers.core.AdventurerRank;
@@ -93,6 +94,8 @@ public class AdventurerEntity extends PathfinderMob implements RangedAttackMob, 
 
     private boolean initialized;
     private boolean synced;
+    private boolean spellsReady;
+    private int realSpells;
     private boolean drinking;
     private int potionCharges = 3;
     private int potionCooldown;
@@ -286,7 +289,8 @@ public class AdventurerEntity extends PathfinderMob implements RangedAttackMob, 
                                         MobSpawnType reason, @Nullable SpawnGroupData groupData) {
         SpawnGroupData result = super.finalizeSpawn(level, difficulty, reason, groupData);
         if (!initialized) {
-            initialize(RankSettings.roll(random), CombatStyle.random(random), Optional.of(UUID.randomUUID()), Optional.empty());
+            AdventurerRank rolled = RankSettings.roll(random);
+            initialize(rolled, CombatStyle.random(random, rolled), Optional.of(UUID.randomUUID()), Optional.empty());
         }
         return result;
     }
@@ -300,6 +304,7 @@ public class AdventurerEntity extends PathfinderMob implements RangedAttackMob, 
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (!synced) syncFromData();
+        if (!spellsReady) installSpells();
         if (potionCooldown > 0) potionCooldown--;
 
         LivingEntity target = getTarget();
@@ -360,17 +365,58 @@ public class AdventurerEntity extends PathfinderMob implements RangedAttackMob, 
         heal(getMaxHealth() * (rank().isBoss() ? 0.12F : 0.35F));
     }
 
+    private static final java.util.Map<String, String[]> SPELLS = java.util.Map.ofEntries(
+            java.util.Map.entry("mage_fire", new String[]{"wizards:fireball", "wizards:fire_scorch", "wizards:fire_blast", "wizards:fire_breath", "wizards:fire_meteor", "wizards:fire_wall", "wizards:fire_storm"}),
+            java.util.Map.entry("mage_frost", new String[]{"wizards:frostbolt", "wizards:frost_shard", "wizards:frost_nova", "wizards:frost_lance", "wizards:frost_shield", "wizards:frost_spikes", "wizards:frost_blizzard"}),
+            java.util.Map.entry("mage_arcane", new String[]{"wizards:arcane_bolt", "wizards:arcane_missile", "wizards:arcane_blast", "wizards:arcane_explosion", "wizards:arcane_beam", "wizards:arcane_barrage", "wizards:arcane_blink"}),
+            java.util.Map.entry("priest", new String[]{"paladins:holy_shock", "paladins:flash_heal", "paladins:heal", "paladins:holy_beam", "paladins:circle_of_healing", "paladins:penance", "paladins:judgement"}),
+            java.util.Map.entry("paladin", new String[]{"paladins:holy_shock", "paladins:judgement", "paladins:divine_protection", "paladins:battle_banner", "paladins:barrier", "paladins:holy_beam"}),
+            java.util.Map.entry("archer", new String[]{"archers:magic_arrow", "archers:power_shot", "archers_expansion:dual_shot", "archers:entangling_roots", "archers:barrage", "archers:rain_of_arrows", "archers_expansion:smoldering_arrow", "archers_expansion:frozen_shot", "archers:spirit_wolf"}),
+            java.util.Map.entry("warrior", new String[]{"rogues:mortal_strike", "rogues:charge", "rogues:shout", "rogues:throw", "rogues:last_stand"}),
+            java.util.Map.entry("assassin", new String[]{"rogues:mutilate", "rogues:shadow_step", "rogues:slice_and_dice", "rogues:shock_powder", "rogues:throw", "rogues:vanish"}),
+            java.util.Map.entry("berserker", new String[]{"berserker_rpg:bloody_strike", "berserker_rpg:apprehend", "berserker_rpg:wild_rage", "berserker_rpg:outrage", "berserker_rpg:northerners_guillotine", "berserker_rpg:blood_reckoning"}),
+            java.util.Map.entry("witcher", new String[]{"witcher_rpg:aard", "witcher_rpg:igni", "witcher_rpg:quen", "witcher_rpg:rend", "witcher_rpg:whirl", "witcher_rpg:axii", "witcher_rpg:yrden", "witcher_rpg:strong_attack"}),
+            java.util.Map.entry("air_mage", new String[]{"elemental_wizards_rpg:wind_gust", "elemental_wizards_rpg:wind_air_cutter", "elemental_wizards_rpg:wind_aeroblast", "elemental_wizards_rpg:wind_twister", "elemental_wizards_rpg:wind_tornado", "elemental_wizards_rpg:wind_stormdraft", "elemental_wizards_rpg:wind_windfield"}),
+            java.util.Map.entry("water_mage", new String[]{"elemental_wizards_rpg:aqua_waterball", "elemental_wizards_rpg:aqua_splash", "elemental_wizards_rpg:aqua_water_whip", "elemental_wizards_rpg:aqua_bubble_beam", "elemental_wizards_rpg:aqua_hydro_beam", "elemental_wizards_rpg:aqua_tidal_wave", "elemental_wizards_rpg:aqua_springwater"}),
+            java.util.Map.entry("earth_mage", new String[]{"elemental_wizards_rpg:terra_stone_throw", "elemental_wizards_rpg:terra_stone_spear", "elemental_wizards_rpg:terra_impale", "elemental_wizards_rpg:terra_shattering_stone", "elemental_wizards_rpg:terra_earthquake", "elemental_wizards_rpg:terra_drip_circle", "elemental_wizards_rpg:terra_earth_golem"}),
+            java.util.Map.entry("dark_mage", new String[]{"mrpg_lib:cursed_wither_bolt", "mrpg_lib:obsidian_shards", "mrpg_lib:wither_shield", "mrpg_lib:wither_pulse_melee"}),
+            java.util.Map.entry("bard", new String[]{"mrpg_lib:sirens_tears", "mrpg_lib:zephyrs_speed", "mrpg_lib:duelists_focus", "mrpg_lib:arcane_precision", "paladins:heal"}));
+
+    private void installSpells() {
+        spellsReady = true;
+        if (level().isClientSide || !MobSpells.available()) return;
+        String key = style().name().toLowerCase(java.util.Locale.ROOT);
+        if (style() == CombatStyle.MAGE) {
+            String item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(getMainHandItem().getItem()).getPath();
+            key = item.contains("fire") ? "mage_fire" : item.contains("frost") ? "mage_frost" : "mage_arcane";
+        }
+        String[] list = SPELLS.get(key);
+        if (list == null) return;
+        int count = Math.min(list.length, 2 + rank().ordinal());
+        double power = (3.0D + rank().ordinal() * 2.2D) * RankSettings.get(rank()).damage();
+        realSpells = MobSpells.install(this, goalSelector, 1, java.util.Arrays.asList(list).subList(0, count), power);
+    }
+
     // ---- combat ----
 
     @Override
     public void performRangedAttack(LivingEntity target, float power) {
+        if (realSpells > 0 && style() != CombatStyle.ARCHER) return;
         switch (style()) {
             case ARCHER -> shootArrow(target);
             case PRIEST -> bolt(target, ParticleTypes.END_ROD, 3.0F + rank().ordinal() * 1.4F, true, false);
             case DARK_MAGE -> bolt(target, ParticleTypes.SOUL_FIRE_FLAME, 3.5F + rank().ordinal() * 1.5F, false, true);
             case BARD -> bolt(target, ParticleTypes.NOTE, 2.0F + rank().ordinal() * 1.0F, false, false);
+            case AIR_MAGE -> elementBolt(target, "air");
+            case WATER_MAGE -> elementBolt(target, "water");
+            case EARTH_MAGE -> elementBolt(target, "earth");
             default -> castSpell(target);
         }
+    }
+
+    private void elementBolt(LivingEntity target, String school) {
+        swing(InteractionHand.MAIN_HAND);
+        dev.livingadventurers.compat.spellengine.SpellEngineCompat.bolt(this, target, school, 3.5F + rank().ordinal() * 1.5F);
     }
 
     /** Priests burn the undead, dark mages drain life, bards mock their target. */
@@ -600,6 +646,7 @@ public class AdventurerEntity extends PathfinderMob implements RangedAttackMob, 
     public void notifyTrade(MerchantOffer offer) {
         offer.increaseUses();
         playSound(getNotifyTradeSound(), 1.0F, 1.0F);
+        if (tradingPlayer instanceof ServerPlayer trader) dev.livingadventurers.guild.QuestManager.onTrade(trader);
     }
 
     @Override

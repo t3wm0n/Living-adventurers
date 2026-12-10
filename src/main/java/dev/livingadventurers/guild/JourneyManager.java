@@ -95,6 +95,16 @@ public final class JourneyManager {
                     escort(player, level, journey);
                     continue;
                 }
+                if (stage.type() == QuestDefinition.StageType.DEFEND) {
+                    defend(player, level, journey, def, stage);
+                    continue;
+                }
+                if (stage.type() == QuestDefinition.StageType.SQUAD && distance <= 6
+                        && squad(level, journey.site(), journey.id(), 48).isEmpty()) {
+                    player.sendSystemMessage(stageText(def, active.progress()));
+                    advance(player, journey.id(), QuestDefinition.StageType.SQUAD);
+                    continue;
+                }
                 if (stage.type() == QuestDefinition.StageType.REACH && distance <= REACH_RANGE) {
                     advance(player, journey.id(), QuestDefinition.StageType.REACH);
                 } else if (stage.type() == QuestDefinition.StageType.DEFEAT && distance <= GUARD_RANGE) {
@@ -111,39 +121,10 @@ public final class JourneyManager {
         BlockPos column = journey.site();
         if (!level.hasChunkAt(column)) return;
         BlockPos ground = ground(level, column.getX(), column.getZ());
-        BlockPos stone = null;
-        for (int dy = 0; dy <= 3 && stone == null; dy++) {
-            if (level.getBlockState(ground.below(dy)).is(ModRegistry.INSCRIBED_STONE.get())) stone = ground.below(dy);
-        }
-        if (stone == null) {
-            stone = ground;
-            RandomSource random = RandomSource.create(journey.id().getLeastSignificantBits());
-            BlockState[] bricks = {Blocks.STONE_BRICKS.defaultBlockState(), Blocks.MOSSY_STONE_BRICKS.defaultBlockState(),
-                    Blocks.CRACKED_STONE_BRICKS.defaultBlockState()};
-            for (int dx = -2; dx <= 2; dx++) {
-                for (int dz = -2; dz <= 2; dz++) {
-                    level.setBlock(ground.offset(dx, -1, dz), bricks[random.nextInt(bricks.length)], 3);
-                    boolean pillar = Math.abs(dx) == 2 && Math.abs(dz) == 2;
-                    for (int dy = 0; dy <= 3; dy++) {
-                        BlockPos pos = ground.offset(dx, dy, dz);
-                        level.setBlock(pos, pillar && dy < 3 ? Blocks.MOSSY_STONE_BRICKS.defaultBlockState()
-                                : Blocks.AIR.defaultBlockState(), 3);
-                    }
-                }
-            }
-            level.setBlock(ground, ModRegistry.INSCRIBED_STONE.get().defaultBlockState(), 3);
-            def.stages().stream().filter(st -> st.type() == QuestDefinition.StageType.SQUAD).findFirst()
-                    .ifPresent(st -> placeSquad(level, ground, journey, def, st));
-            if (def.stages().stream().anyMatch(s -> s.type() == QuestDefinition.StageType.CLUE)) {
-                double angle = random.nextDouble() * Math.PI * 2;
-                int distance = 9 + random.nextInt(5);
-                int cx = ground.getX() + (int) (Math.cos(angle) * distance);
-                int cz = ground.getZ() + (int) (Math.sin(angle) * distance);
-                if (level.hasChunkAt(new BlockPos(cx, ground.getY(), cz))) {
-                    BlockPos cache = ground(level, cx, cz).below();
-                    level.setBlock(cache, ModRegistry.HIDDEN_CACHE.get().defaultBlockState(), 3);
-                }
-            }
+        BlockPos stone = ground;
+        if (!hasCrew(level, ground, journey.id())) {
+            def.stages().stream().filter(st -> st.type() == QuestDefinition.StageType.SQUAD || st.type() == QuestDefinition.StageType.DEFEND)
+                    .findFirst().ifPresent(st -> placeSquad(level, ground, journey, def, st));
         }
         BlockPos built = new BlockPos(stone.getX(), Math.max(1, stone.getY()), stone.getZ());
         List<ServerPlayer> receivers = new ArrayList<>(PartyManager.nearbyMembers(player));
@@ -163,25 +144,34 @@ public final class JourneyManager {
     static final String SQUAD = "LivingAdventurersSquad";
 
     private static boolean alwaysAlive(QuestDefinition def) {
-        return def.stages().stream().anyMatch(s -> s.type() == QuestDefinition.StageType.ESCORT);
+        return def.stages().stream().anyMatch(s -> s.type() == QuestDefinition.StageType.ESCORT || s.type() == QuestDefinition.StageType.DEFEND);
+    }
+
+    private static boolean hasCrew(ServerLevel level, BlockPos center, UUID id) {
+        return !squad(level, center, id, 24).isEmpty();
+    }
+
+    private static int members(QuestDefinition def, QuestDefinition.Stage stage) {
+        if (stage.type() == QuestDefinition.StageType.SQUAD) return Math.min(6, stage.count());
+        return Math.min(4, 1 + def.rank().ordinal() / 3);
     }
 
     private static void placeSquad(ServerLevel level, BlockPos center, PlayerQuests.Journey journey, QuestDefinition def, QuestDefinition.Stage stage) {
-        boolean fallen = !alwaysAlive(def) && (stage.target().equals("fallen")
+        boolean fallen = !alwaysAlive(def) && stage.type() == QuestDefinition.StageType.SQUAD && (stage.target().equals("fallen")
                 || (!stage.target().equals("alive") && (journey.id().getMostSignificantBits() & 1L) == 1L));
-        for (int i = 0; i < Math.min(6, stage.count()); i++) {
-            double angle = i * Math.PI * 2 / Math.max(1, stage.count()) + 0.6;
+        int crew = members(def, stage);
+        for (int i = 0; i < crew; i++) {
+            double angle = i * Math.PI * 2 / Math.max(1, crew) + 0.6;
             int x = center.getX() + (int) Math.round(Math.cos(angle) * 4);
             int z = center.getZ() + (int) Math.round(Math.sin(angle) * 4);
             BlockPos pos = AdventurerSpawner.surface(level, x, z);
             if (pos == null) pos = center.above();
             if (fallen) {
-                level.setBlock(pos.below(), Blocks.BONE_BLOCK.defaultBlockState(), 3);
                 level.setBlock(pos, Blocks.SKELETON_SKULL.defaultBlockState()
                         .setValue(net.minecraft.world.level.block.SkullBlock.ROTATION, level.random.nextInt(16)), 3);
             } else {
                 AdventurerRank rank = AdventurerRank.byIndex(Math.max(0, def.rank().ordinal() - level.random.nextInt(2)));
-                var member = AdventurerSpawner.spawn(level, pos, rank, dev.livingadventurers.core.CombatStyle.random(level.random),
+                var member = AdventurerSpawner.spawn(level, pos, rank, dev.livingadventurers.core.CombatStyle.random(level.random, rank),
                         Optional.of(journey.id()), Optional.empty());
                 if (member != null) member.getPersistentData().putUUID(SQUAD, journey.id());
             }
@@ -231,14 +221,13 @@ public final class JourneyManager {
         return false;
     }
 
-    private static void failIfSquadGone(ServerLevel level, LivingEntity victim, UUID id) {
-        if (!squad(level, victim.blockPosition(), id, 160).stream().allMatch(a -> a == victim)) return;
+    /** A protected party member dying fails every journey that needs them alive. */
+    private static void failIfProtectedDied(ServerLevel level, UUID id) {
         for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
             for (PlayerQuests.Active active : List.copyOf(QuestManager.quests(player).active())) {
                 QuestDefinition def = QuestDefinition.get(active.quest());
                 if (def == null || def.type() != QuestDefinition.Type.JOURNEY || active.journey().filter(j -> j.id().equals(id)).isEmpty()
-                        || active.progress() >= def.count()
-                        || def.stages().get(active.progress()).type() != QuestDefinition.StageType.ESCORT) continue;
+                        || active.progress() >= def.count() || !alwaysAlive(def)) continue;
                 QuestManager.save(player, QuestManager.quests(player).remove(active, false));
                 player.sendSystemMessage(Component.translatable("journey.livingadventurers.failed", def.title())
                         .withStyle(net.minecraft.ChatFormatting.RED));
@@ -246,13 +235,58 @@ public final class JourneyManager {
         }
     }
 
+    private static final String WAVE = "LivingAdventurersWave";
+    private static final String WAVE_AT = "LivingAdventurersWaveAt";
+
+    /** Waves of enemies attack a protected adventurer; all waves cleared with them alive completes the stage. */
+    private static void defend(ServerPlayer player, ServerLevel level, PlayerQuests.Journey journey, QuestDefinition def, QuestDefinition.Stage stage) {
+        double distance = Math.sqrt(horizontalSq(player.blockPosition(), journey.site()));
+        if (distance > GUARD_RANGE) return;
+        var crew = squad(level, journey.site(), journey.id(), 64);
+        if (crew.isEmpty()) return;
+        CompoundTag data = crew.get(0).getPersistentData();
+        int wave = data.getInt(WAVE);
+        long now = level.getGameTime();
+        if (!guards(level, journey.site(), journey.id(), null).isEmpty()) return;
+        if (wave >= stage.count()) {
+            crew.forEach(a -> {
+                a.getPersistentData().remove(WAVE);
+                a.getPersistentData().remove(WAVE_AT);
+            });
+            advance(player, journey.id(), QuestDefinition.StageType.DEFEND);
+            return;
+        }
+        if (wave > 0) {
+            long at = data.getLong(WAVE_AT);
+            if (at == 0L) {
+                data.putLong(WAVE_AT, now + 100L);
+                player.displayClientMessage(Component.translatable("journey.livingadventurers.wave_cleared", wave, stage.count()), true);
+                return;
+            }
+            if (now < at) return;
+        }
+        data.putInt(WAVE, wave + 1);
+        data.putLong(WAVE_AT, 0L);
+        int size = 3 + def.rank().ordinal() / 2 + wave;
+        spawnGuards(level, journey, stage.target(), size, def.rank(), crew.get(0), 12, 16);
+        player.displayClientMessage(Component.translatable("journey.livingadventurers.wave", wave + 1, stage.count()), true);
+        player.playNotifySound(SoundEvents.RAID_HORN.value(), player.getSoundSource(), 0.6F, 1.0F);
+    }
+
     private static void ensureGuards(ServerLevel level, PlayerQuests.Journey journey, QuestDefinition.Stage stage, AdventurerRank rank) {
         if (!guards(level, journey.site(), journey.id(), null).isEmpty()) return;
-        Optional<EntityType<?>> type = BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.parse(stage.target()));
+        spawnGuards(level, journey, stage.target(), Math.min(stage.count(), 8), rank, null, 0, 5);
+    }
+
+    private static void spawnGuards(ServerLevel level, PlayerQuests.Journey journey, String target, int count, AdventurerRank rank,
+                                    @Nullable LivingEntity victim, int minRadius, int maxRadius) {
+        Optional<EntityType<?>> type = BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.parse(target));
         if (type.isEmpty()) return;
-        for (int i = 0; i < Math.min(stage.count(), 8); i++) {
-            BlockPos pos = AdventurerSpawner.surface(level, journey.site().getX() + level.random.nextInt(11) - 5,
-                    journey.site().getZ() + level.random.nextInt(11) - 5);
+        for (int i = 0; i < count; i++) {
+            double angle = level.random.nextDouble() * Math.PI * 2;
+            double radius = minRadius + level.random.nextDouble() * (maxRadius - minRadius + 1);
+            BlockPos pos = AdventurerSpawner.surface(level, journey.site().getX() + (int) (Math.cos(angle) * radius),
+                    journey.site().getZ() + (int) (Math.sin(angle) * radius));
             if (pos == null) pos = journey.site().above();
             Entity entity = type.get().create(level);
             if (!(entity instanceof Mob mob)) return;
@@ -260,6 +294,7 @@ public final class JourneyManager {
             mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null);
             QuestManager.empower(level, mob, rank);
             mob.getPersistentData().putUUID(GUARD, journey.id());
+            if (victim != null) mob.setTarget(victim);
             level.addFreshEntity(mob);
         }
     }
@@ -271,7 +306,7 @@ public final class JourneyManager {
 
     public static void onDeath(LivingEntity victim, @Nullable Entity attacker) {
         CompoundTag data = victim.getPersistentData();
-        if (data.hasUUID(SQUAD) && victim.level() instanceof ServerLevel squadLevel) failIfSquadGone(squadLevel, victim, data.getUUID(SQUAD));
+        if (data.hasUUID(SQUAD) && victim.level() instanceof ServerLevel squadLevel) failIfProtectedDied(squadLevel, data.getUUID(SQUAD));
         if (!data.hasUUID(GUARD) || !(victim.level() instanceof ServerLevel level)) return;
         UUID id = data.getUUID(GUARD);
         if (!guards(level, victim.blockPosition(), id, victim).isEmpty()) return;

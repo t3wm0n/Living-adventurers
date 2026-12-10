@@ -8,12 +8,11 @@ public final class DungeonLayout {
     public static final int PITCH = 4;
     public static final int FLOOR = 64;
     public static final int MAZE = N * PITCH + 1;
-    public static final int ARENA_X = 6;
-    public static final int ARENA_SIZE = 25;
+    public static final int ARENA_CX = 18;
+    public static final int ARENA_SIZE = 37;
     public static final int ARENA_Z = MAZE;
     public static final int WIDTH = MAZE;
     public static final int DEPTH = MAZE + ARENA_SIZE + 1;
-    public static final int ARENA_HEIGHT = 9;
     public static final int LEVEL_H = 5;
 
     public static int levelY(int level) {
@@ -32,8 +31,21 @@ public final class DungeonLayout {
         return new BlockPos(plot.ox() + cx * PITCH + 2, FLOOR, plot.oz() + cz * PITCH + 2);
     }
 
+    /** Side of the square arena: the keeper fights on the widest one. */
+    public static int arenaSize(DungeonData.Plot plot) {
+        return switch (plot.boss()) {
+            case 1 -> 29;
+            case 2, 3 -> 31;
+            default -> ARENA_SIZE;
+        };
+    }
+
+    public static int arenaHeight(DungeonData.Plot plot) {
+        return plot.boss() == 0 ? 12 : 11;
+    }
+
     public static BlockPos arenaCenter(DungeonData.Plot plot) {
-        return new BlockPos(plot.ox() + ARENA_X + ARENA_SIZE / 2, arenaFloor(plot), plot.oz() + ARENA_Z + ARENA_SIZE / 2);
+        return new BlockPos(plot.ox() + ARENA_CX, arenaFloor(plot), plot.oz() + ARENA_Z + arenaSize(plot) / 2);
     }
 
     /** Tops of the five ward pillars; a crystal floats one block above each. */

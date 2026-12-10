@@ -41,7 +41,7 @@ public final class AdventurerSpawner {
             BlockPos pos = surface(level, center.getX() + level.random.nextInt(5) - 2, center.getZ() + level.random.nextInt(5) - 2);
             if (pos == null) pos = center;
             AdventurerRank own = i == 0 || level.random.nextBoolean() ? rank : AdventurerRank.byIndex(rank.ordinal() - 1);
-            if (spawn(level, pos, own, CombatStyle.random(level.random), group, base) != null) spawned++;
+            if (spawn(level, pos, own, CombatStyle.random(level.random, own), group, base) != null) spawned++;
         }
         return spawned;
     }

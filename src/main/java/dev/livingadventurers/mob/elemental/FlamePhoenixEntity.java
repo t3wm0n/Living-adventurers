@@ -117,6 +117,16 @@ public class FlamePhoenixEntity extends ElementalBeast {
     }
 
     @Override
+    protected String[] spells() {
+        return new String[]{"wizards:fireball", "wizards:fire_breath", "wizards:fire_meteor", "wizards:fire_wall", "wizards:fire_blast", "mrpg_lib:dragon_breath"};
+    }
+
+    @Override
+    protected boolean replacedBySpells(int id) {
+        return id == 1;
+    }
+
+    @Override
     protected boolean abilityUsable(int id, LivingEntity target, double distance) {
         return id == 0 ? distance >= 3 : distance <= 26 && hasLineOfSight(target);
     }

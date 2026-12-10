@@ -208,6 +208,7 @@ public final class ExploreManager {
         }
         for (ItemStack stack : loot) QuestManager.give(player, stack);
         player.sendSystemMessage(Component.translatable("rumor.livingadventurers.found"));
+        QuestManager.onCache(player);
         player.playNotifySound(SoundEvents.AMETHYST_BLOCK_CHIME, player.getSoundSource(), 1.0F, 1.0F);
     }
 

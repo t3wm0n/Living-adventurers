@@ -10,7 +10,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.DyedItemColor;
 
+import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -25,7 +27,15 @@ public final class Loadout {
         boolean magic = SpellEngineCompat.hasMagicMods();
         ItemStack weapon = switch (style) {
             case WARRIOR, PALADIN -> GearScanner.pick(GearScanner.Category.MELEE, rank, random);
-            case ARCHER -> GearScanner.pick(GearScanner.Category.RANGED, rank, random);
+            case ARCHER -> first(GearScanner.pickRule(List.of(GearScanner.Category.RANGED), rank, random, MOD_ARCHERS),
+                    GearScanner.pick(GearScanner.Category.RANGED, rank, random));
+            case BERSERKER -> first(GearScanner.pickRule(List.of(GearScanner.Category.MELEE), rank, random, MOD_BERSERKER),
+                    first(GearScanner.pickNamed(GearScanner.Category.MELEE, rank, random, "axe"),
+                            GearScanner.pick(GearScanner.Category.MELEE, rank, random)));
+            case WITCHER -> first(GearScanner.pickRule(List.of(GearScanner.Category.MELEE), rank, random, MOD_WITCHER),
+                    GearScanner.pick(GearScanner.Category.MELEE, rank, random));
+            case AIR_MAGE, WATER_MAGE, EARTH_MAGE -> first(GearScanner.pickRule(List.of(GearScanner.Category.CASTER_WEAPON), rank, random, rule(style, null)),
+                    magic ? GearScanner.pick(GearScanner.Category.CASTER_WEAPON, rank, random) : ItemStack.EMPTY);
             case ASSASSIN -> {
                 ItemStack blade = GearScanner.pickNamed(GearScanner.Category.MELEE, rank, random, "dagger", "knife", "sickle", "claw");
                 yield blade.isEmpty() ? GearScanner.pick(GearScanner.Category.MELEE, rank, random) : blade;
@@ -35,7 +45,8 @@ public final class Loadout {
         };
         if (weapon.isEmpty()) {
             weapon = new ItemStack(switch (style) {
-                case WARRIOR, ASSASSIN -> Items.IRON_SWORD;
+                case WARRIOR, ASSASSIN, WITCHER -> Items.IRON_SWORD;
+                case BERSERKER -> Items.IRON_AXE;
                 case PALADIN -> rank.atLeast(AdventurerRank.A) ? Items.MACE : Items.IRON_SWORD;
                 case ARCHER -> Items.BOW;
                 case BARD -> Items.GOAT_HORN;
@@ -48,19 +59,119 @@ public final class Loadout {
         if (style == CombatStyle.ASSASSIN) {
             ItemStack second = GearScanner.pickNamed(GearScanner.Category.MELEE, rank, random, "dagger", "knife", "sickle", "claw");
             result.put(EquipmentSlot.OFFHAND, second.isEmpty() ? weapon.copy() : second);
+        } else if (style == CombatStyle.WITCHER) {
+            ItemStack second = GearScanner.pickRule(List.of(GearScanner.Category.MELEE), rank, random, MOD_WITCHER);
+            result.put(EquipmentSlot.OFFHAND, second.isEmpty() ? weapon.copy() : second);
+        } else if (style == CombatStyle.BERSERKER && random.nextBoolean()) {
+            result.put(EquipmentSlot.OFFHAND, weapon.copy());
         } else if (style == CombatStyle.PALADIN || (style == CombatStyle.WARRIOR && random.nextFloat() < 0.5F + rank.ordinal() * 0.1F)) {
             result.put(EquipmentSlot.OFFHAND, GearScanner.pick(GearScanner.Category.SHIELD, rank, random));
         }
-        if (style.caster()) {
-            addRobes(result, rank, random, schools(style), style == CombatStyle.DARK_MAGE ? 0x1B1326 : style == CombatStyle.PRIEST ? 0xEDE6D0 : -1);
-        } else if (style == CombatStyle.PALADIN) {
-            addHeavyArmor(result, rank, random);
-        } else if (style == CombatStyle.ASSASSIN) {
-            addLightArmor(result, rank, random);
-        } else {
-            addArmor(result, rank, random);
+        GearScanner.Rule rule = rule(style, weapon);
+        Map<EquipmentSlot, ItemStack> armor = new EnumMap<>(EquipmentSlot.class);
+        if (rule != null) {
+            if (rank.atLeast(AdventurerRank.A)) themedSet(armor, style, rank, random, rule);
+            else mixedSet(armor, style, rank, random, rule);
         }
+        if (armor.size() < SLOTS.length) {
+            Map<EquipmentSlot, ItemStack> old = new EnumMap<>(EquipmentSlot.class);
+            if (style.caster()) {
+                addRobes(old, rank, random, schools(style), style == CombatStyle.DARK_MAGE ? 0x1B1326 : style == CombatStyle.PRIEST ? 0xEDE6D0 : -1);
+            } else if (style == CombatStyle.PALADIN) {
+                addHeavyArmor(old, rank, random);
+            } else if (style == CombatStyle.ASSASSIN) {
+                addLightArmor(old, rank, random);
+            } else {
+                addArmor(old, rank, random);
+            }
+            old.forEach(armor::putIfAbsent);
+        }
+        result.putAll(armor);
         return result;
+    }
+
+    private static final GearScanner.Rule MOD_ARCHERS = GearScanner.Rule.of(new String[] {"archers"}, new String[] {});
+    private static final GearScanner.Rule MOD_BERSERKER = GearScanner.Rule.of(new String[] {"berserker"}, new String[] {});
+    private static final GearScanner.Rule MOD_WITCHER = GearScanner.Rule.of(new String[] {"witcher"}, new String[] {});
+    private static final String[] MAGE_SCHOOLS = {"fire", "frost", "arcane"};
+
+    private static ItemStack first(ItemStack a, ItemStack b) {
+        return a.isEmpty() ? b : a;
+    }
+
+    /** The armor family a style wears; null if it has no dedicated set. A mage follows the school of its staff. */
+    private static GearScanner.Rule rule(CombatStyle style, ItemStack weapon) {
+        return switch (style) {
+            case WARRIOR -> GearScanner.Rule.of(new String[] {"rogues"}, new String[] {"warrior"});
+            case ASSASSIN -> GearScanner.Rule.of(new String[] {"rogues"}, new String[] {"rogue", "assassin"});
+            case ARCHER -> MOD_ARCHERS;
+            case PALADIN -> GearScanner.Rule.of(new String[] {"paladins"}, new String[] {"paladin", "crusader"});
+            case PRIEST -> GearScanner.Rule.of(new String[] {"paladins"}, new String[] {"priest", "prior", "monk"});
+            case BERSERKER -> MOD_BERSERKER;
+            case WITCHER -> MOD_WITCHER;
+            case DARK_MAGE -> GearScanner.Rule.of(new String[] {}, new String[] {"dark", "necro", "lich"}, "soul");
+            case AIR_MAGE -> GearScanner.Rule.of(new String[] {"elemental"}, new String[] {"wind", "air", "hurricane", "storm", "gale"}, "air", "wind");
+            case WATER_MAGE -> GearScanner.Rule.of(new String[] {"elemental"}, new String[] {"aqua", "water", "ocean", "tide"}, "water");
+            case EARTH_MAGE -> GearScanner.Rule.of(new String[] {"elemental"}, new String[] {"terra", "earth", "mountain"}, "earth");
+            case MAGE -> {
+                String school = null;
+                if (weapon != null) {
+                    for (String s : GearScanner.schoolsOf(weapon)) {
+                        if (List.of(MAGE_SCHOOLS).contains(s)) {
+                            school = s;
+                            break;
+                        }
+                    }
+                }
+                if (school == null) school = MAGE_SCHOOLS[Math.floorMod(weapon == null ? 0 : weapon.getItem().hashCode(), MAGE_SCHOOLS.length)];
+                yield GearScanner.Rule.of(new String[] {"wizards"}, new String[] {school}, school);
+            }
+            default -> null;
+        };
+    }
+
+    private static List<GearScanner.Category> categories(EquipmentSlot slot) {
+        return List.of(category(slot, false), category(slot, true));
+    }
+
+    /** From A up: one full set of the style (same material), as close to the rank as the installed mods allow. */
+    private static void themedSet(Map<EquipmentSlot, ItemStack> out, CombatStyle style, AdventurerRank rank, RandomSource random,
+                                  GearScanner.Rule rule) {
+        ItemStack anchor = GearScanner.pickRule(categories(EquipmentSlot.CHEST), rank, random, rule);
+        if (anchor.isEmpty()) return;
+        out.put(EquipmentSlot.CHEST, anchor);
+        for (EquipmentSlot slot : SLOTS) {
+            if (slot == EquipmentSlot.CHEST) continue;
+            ItemStack piece = ItemStack.EMPTY;
+            for (GearScanner.Category category : categories(slot)) {
+                piece = GearScanner.matchingPiece(category, anchor, rank);
+                if (!piece.isEmpty()) break;
+            }
+            if (piece.isEmpty()) piece = GearScanner.pickRule(categories(slot), rank, random, rule);
+            if (!piece.isEmpty()) out.put(slot, piece);
+        }
+    }
+
+    /** Below A: random pieces, mostly of the style, sometimes plain or from another class. */
+    private static void mixedSet(Map<EquipmentSlot, ItemStack> out, CombatStyle style, AdventurerRank rank, RandomSource random,
+                                 GearScanner.Rule rule) {
+        List<GearScanner.Rule> others = new ArrayList<>();
+        for (CombatStyle other : CombatStyle.values()) {
+            GearScanner.Rule r = other == style ? null : rule(other, null);
+            if (r != null && other != CombatStyle.WITCHER) others.add(r);
+        }
+        for (EquipmentSlot slot : SLOTS) {
+            float roll = random.nextFloat();
+            ItemStack piece = ItemStack.EMPTY;
+            if (roll < 0.55F) {
+                piece = GearScanner.pickRule(categories(slot), rank, random, rule);
+            } else if (roll >= 0.8F && !others.isEmpty()) {
+                piece = GearScanner.pickRule(categories(slot), rank, random, others.get(random.nextInt(others.size())));
+            }
+            if (piece.isEmpty()) piece = GearScanner.pick(category(slot, false), rank, random);
+            if (piece.isEmpty()) piece = GearScanner.pickRule(categories(slot), rank, random, rule);
+            if (!piece.isEmpty()) out.put(slot, piece);
+        }
     }
 
     private static Set<String> schools(CombatStyle style) {

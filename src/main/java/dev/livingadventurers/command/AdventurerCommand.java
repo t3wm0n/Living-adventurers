@@ -152,7 +152,7 @@ public final class AdventurerCommand {
         ServerLevel level = context.getSource().getLevel();
         AdventurerRank rank = rank(context);
         AdventurerSpawner.spawn(level, BlockPos.containing(context.getSource().getPosition()), rank,
-                style != null ? style : CombatStyle.random(level.random), Optional.of(UUID.randomUUID()), Optional.empty());
+                style != null ? style : CombatStyle.random(level.random, rank), Optional.of(UUID.randomUUID()), Optional.empty());
         return reply(context, "Spawned rank " + rank + " adventurer");
     }
 

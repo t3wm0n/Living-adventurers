@@ -1,6 +1,7 @@
 package dev.livingadventurers.mob.elemental;
 
 import dev.livingadventurers.Config;
+import dev.livingadventurers.compat.mrpg.MobSpells;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -60,6 +61,8 @@ public abstract class ElementalBeast extends Monster implements GeoEntity {
     private int ability = -1;
     private int abilityTime;
     private int cooldown = 60;
+    private boolean spellsReady;
+    private int spellCount;
 
     protected ElementalBeast(EntityType<? extends ElementalBeast> type, Level level, double damage) {
         super(type, level);
@@ -85,6 +88,16 @@ public abstract class ElementalBeast extends Monster implements GeoEntity {
     protected abstract void abilityTick(ServerLevel level, LivingEntity target, int id, int t);
 
     protected void abilityEnd(int id) {}
+
+    /** Spell Engine spell ids this beast casts through More RPG Library. */
+    protected String[] spells() {
+        return new String[0];
+    }
+
+    /** Custom ability that is superseded by real spells when they are available. */
+    protected boolean replacedBySpells(int id) {
+        return false;
+    }
 
     protected void onBite(LivingEntity target) {}
 
@@ -175,6 +188,10 @@ public abstract class ElementalBeast extends Monster implements GeoEntity {
         super.customServerAiStep();
         if (!(level() instanceof ServerLevel level)) return;
         bar.setProgress(Math.max(0.0F, getHealth() / getMaxHealth()));
+        if (!spellsReady) {
+            spellsReady = true;
+            spellCount = MobSpells.install(this, goalSelector, 1, java.util.Arrays.asList(spells()), 14.0D * Config.ELEMENTAL_DAMAGE.get());
+        }
         LivingEntity target = getTarget();
         if (ability >= 0) {
             abilityTime++;
@@ -186,12 +203,13 @@ public abstract class ElementalBeast extends Monster implements GeoEntity {
             if (abilityTime >= abilityLength(ability)) endAbility();
             return;
         }
-        if (target == null || --cooldown > 0) return;
+        if (target == null || --cooldown > 0 || MobSpells.isCasting(this)) return;
         double distance = distanceTo(target);
         int count = abilityCount();
         int first = random.nextInt(count);
         for (int i = 0; i < count; i++) {
             int id = (first + i) % count;
+            if (spellCount > 0 && replacedBySpells(id)) continue;
             if (!abilityUsable(id, target, distance)) continue;
             ability = id;
             abilityTime = 0;

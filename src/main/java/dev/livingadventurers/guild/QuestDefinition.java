@@ -36,7 +36,7 @@ public record QuestDefinition(ResourceLocation id, Type type, AdventurerRank ran
                               List<Objective> objectives, Conditions conditions, List<List<Objective>> variants) {
     public enum Type { KILL, FETCH, ELITE, JOURNEY, CONTRACT }
 
-    public enum ObjType { KILL, FETCH, DUNGEON, EXPLORE, TALK, DUEL, ERRAND }
+    public enum ObjType { KILL, FETCH, DUNGEON, EXPLORE, TALK, DUEL, ERRAND, TRADE, CACHE }
 
     public record Conditions(boolean resetOnDeath, boolean noTotem, boolean solo, boolean oneNight, int timeLimit) {
         public static final Conditions NONE = new Conditions(false, false, false, false, 0);
@@ -171,10 +171,10 @@ public record QuestDefinition(ResourceLocation id, Type type, AdventurerRank ran
     public boolean simple() {
         return type != Type.CONTRACT || (conditions == Conditions.NONE
                 && objectives.stream().noneMatch(o -> o.type() == ObjType.DUNGEON || o.type() == ObjType.EXPLORE
-                || o.type() == ObjType.TALK || o.type() == ObjType.DUEL || o.type() == ObjType.ERRAND || o.dungeonMin() >= 0 || o.dungeonMax() != Integer.MAX_VALUE));
+                || o.type() == ObjType.TALK || o.type() == ObjType.DUEL || o.type() == ObjType.ERRAND || o.type() == ObjType.TRADE || o.type() == ObjType.CACHE || o.dungeonMin() >= 0 || o.dungeonMax() != Integer.MAX_VALUE));
     }
 
-    public enum StageType { REACH, INSPECT, CLUE, RIDDLE, DEFEAT, SQUAD, ESCORT }
+    public enum StageType { REACH, INSPECT, CLUE, RIDDLE, DEFEAT, SQUAD, ESCORT, DEFEND }
 
     /** One step of a journey. answers are item ids for riddles; target and count are for defeat stages. */
     public record Stage(StageType type, List<String> answers, String target, int count, String riddle) {
@@ -319,7 +319,7 @@ public record QuestDefinition(ResourceLocation id, Type type, AdventurerRank ran
                 }
             }
             String target = GsonHelper.getAsString(o, "target", "");
-            if (stageType == StageType.DEFEAT && !BuiltInRegistries.ENTITY_TYPE.containsKey(ResourceLocation.parse(target))) {
+            if ((stageType == StageType.DEFEAT || stageType == StageType.DEFEND) && !BuiltInRegistries.ENTITY_TYPE.containsKey(ResourceLocation.parse(target))) {
                 return List.of();
             }
             if (stageType == StageType.RIDDLE && answers.isEmpty()) return List.of();
@@ -383,6 +383,7 @@ public record QuestDefinition(ResourceLocation id, Type type, AdventurerRank ran
     public Component rewardText() {
         MutableComponent text = rewardTextBase();
         if (type == Type.CONTRACT && variants.isEmpty()) text.append(" — ").append(Component.translatable("quest.livingadventurers.contract." + id.getPath() + ".desc"));
+        if (type == Type.JOURNEY) text.append(" — ").append(Component.translatable("quest.livingadventurers.journey." + id.getPath() + ".desc"));
         return text;
     }
 

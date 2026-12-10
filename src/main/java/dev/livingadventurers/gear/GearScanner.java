@@ -49,6 +49,30 @@ public final class GearScanner {
 
     private record Scored(Item item, double score, Set<String> schools) {}
 
+    /** Picks a themed set: items of a mod (namespace part) whose id has a word, or that grant one of the schools. */
+    public record Rule(List<String> mods, List<String> words, Set<String> schools) {
+        public static Rule of(String[] mods, String[] words, String... schools) {
+            return new Rule(List.of(mods), List.of(words), Set.of(schools));
+        }
+
+        boolean matches(ResourceLocation key, Set<String> itemSchools) {
+            String ns = key.getNamespace();
+            String path = key.getPath();
+            boolean named = !(mods.isEmpty() && words.isEmpty())
+                    && (mods.isEmpty() || mods.stream().anyMatch(ns::contains))
+                    && (words.isEmpty() || words.stream().anyMatch(path::contains));
+            return named || !schools.isEmpty() && !Collections.disjoint(schools, itemSchools);
+        }
+    }
+
+    private static final Set<String> NON_SCHOOLS = Set.of("haste", "critical_chance", "critical_damage");
+
+    /** Rings, necklaces and other trinkets are loot, never weapons or armor. */
+    private static boolean isTrinket(ResourceLocation key) {
+        String path = key.getPath();
+        return key.getNamespace().contains("jewelry") || path.matches(".*(^|_)(ring|necklace|amulet|pendant|talisman)(s)?(_.*|$)");
+    }
+
     private static final Map<Category, List<List<Scored>>> BUCKETS = new EnumMap<>(Category.class);
     private static final Set<String> SPELL_POWER_SCHOOLS =
             Set.of("generic", "arcane", "fire", "frost", "healing", "lightning", "soul");
@@ -74,7 +98,7 @@ public final class GearScanner {
         for (Item item : BuiltInRegistries.ITEM) {
             if (item == Items.AIR) continue;
             ResourceLocation key = BuiltInRegistries.ITEM.getKey(item);
-            if (excludedMods.contains(key.getNamespace())) continue;
+            if (excludedMods.contains(key.getNamespace()) || isTrinket(key)) continue;
             try {
                 ItemStack stack = item.getDefaultInstance();
                 if (stack.isEmpty() || stack.is(BLACKLIST)) continue;
@@ -116,7 +140,7 @@ public final class GearScanner {
                 ResourceLocation id = key.location();
                 String path = id.getPath();
                 if (id.getNamespace().equals("spell_power")) {
-                    if (SPELL_POWER_SCHOOLS.contains(path)) schools.add(path);
+                    if (SPELL_POWER_SCHOOLS.contains(path) || !NON_SCHOOLS.contains(path)) schools.add(path);
                 } else if (path.endsWith("spell_power") || path.endsWith("max_mana")) {
                     // Other magic mods, e.g. "<school>_spell_power".
                     String school = path.replace("_spell_power", "").replace("spell_power", "").replace("max_mana", "");
@@ -257,6 +281,25 @@ public final class GearScanner {
             return false;
         }).toList();
         return matching.isEmpty() ? ItemStack.EMPTY : choose(matching, random);
+    }
+
+    /** Best match of the rule in any of the categories, from the rank's bucket outwards. */
+    public static ItemStack pickRule(List<Category> categories, AdventurerRank rank, RandomSource random, Rule rule) {
+        for (int offset = 0; offset < AdventurerRank.values().length; offset++) {
+            List<Scored> found = new ArrayList<>();
+            for (Category category : categories) {
+                List<List<Scored>> buckets = BUCKETS.get(category);
+                if (buckets == null) continue;
+                for (int index : new int[]{rank.ordinal() - offset, rank.ordinal() + offset}) {
+                    if (index < 0 || index >= buckets.size() || offset > 0 && index == rank.ordinal()) continue;
+                    for (Scored s : buckets.get(index)) {
+                        if (rule.matches(BuiltInRegistries.ITEM.getKey(s.item()), s.schools())) found.add(s);
+                    }
+                }
+            }
+            if (!found.isEmpty()) return choose(found, random);
+        }
+        return ItemStack.EMPTY;
     }
 
     /** A piece of the same set (same mod and armor material) as the anchor, or empty. */
