@@ -1,0 +1,51 @@
+{
+  "type": "contract",
+  "rank": "S",
+  "exam": true,
+  "reward_xp": 0,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 2
+    }
+  ],
+  "conditions": {
+    "reset_on_death": true
+  },
+  "objectives": [
+    {
+      "type": "duel",
+      "rank_min": "S",
+      "rank_max": "SS",
+      "count": 1
+    },
+    {
+      "type": "dungeon",
+      "dungeon_min": "S",
+      "dungeon_max": "S",
+      "count": 3
+    },
+    {
+      "type": "dungeon",
+      "dungeon_min": "S",
+      "dungeon_max": "S",
+      "count": 2,
+      "distinct": true,
+      "bosses": [
+        "livingadventurers:baba_yaga_hut",
+        "livingadventurers:bone_demon",
+        "livingadventurers:abyssal_core_slime"
+      ]
+    },
+    {
+      "type": "dungeon",
+      "dungeon_min": "S",
+      "dungeon_max": "S",
+      "count": 1,
+      "bosses": [
+        "livingadventurers:bone_demon",
+        "livingadventurers:abyssal_core_slime"
+      ]
+    }
+  ]
+}

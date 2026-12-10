@@ -1,0 +1,26 @@
+{
+  "rank": "B",
+  "reward_xp": 400,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 6
+    }
+  ],
+  "type": "journey",
+  "stages": [
+    {
+      "type": "reach"
+    },
+    {
+      "type": "defeat",
+      "target": "livingadventurers:skeleton_warrior",
+      "count": 6
+    },
+    {
+      "type": "squad",
+      "target": "random",
+      "count": 3
+    }
+  ]
+}

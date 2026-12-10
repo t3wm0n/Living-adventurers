@@ -1,0 +1,17 @@
+{
+  "type": "livingadventurers:vacuum_press",
+  "center_block": "livingadventurers:storm_core_block",
+  "reagents": [
+    {
+      "item": "livingadventurers:eternal_ingot"
+    },
+    {
+      "item": "livingadventurers:eternal_ingot"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:storm_eternal_metal",
+    "count": 2
+  },
+  "processing_ticks": 120
+}

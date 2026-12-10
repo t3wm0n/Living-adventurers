@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "livingadventurers:keeper_mineral"
+  },
+  "result": {
+    "id": "livingadventurers:eternal_nugget"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

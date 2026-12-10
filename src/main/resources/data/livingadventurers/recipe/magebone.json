@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " D ",
+    " K ",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "livingadventurers:demon_bone"
+    },
+    "K": {
+      "item": "livingadventurers:black_magestone"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:magebone",
+    "count": 2
+  }
+}

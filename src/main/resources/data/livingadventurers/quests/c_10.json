@@ -1,0 +1,51 @@
+{
+  "rank": "C",
+  "reward_xp": 170,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 4
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:diamond_helmet"
+      ],
+      "count": 1
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:diamond_chestplate"
+      ],
+      "count": 1
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:diamond_leggings"
+      ],
+      "count": 1
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:diamond_boots"
+      ],
+      "count": 1
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:shield"
+      ],
+      "count": 2,
+      "enchants": {
+        "minecraft:unbreaking": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "rank": "SSS",
+  "reward_xp": 6455,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 10
+    },
+    {
+      "item": "livingadventurers:guild_seal",
+      "count": 3
+    },
+    {
+      "item": "livingadventurers:black_magestone",
+      "count": 4
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:netherite_helmet"
+      ],
+      "count": 1,
+      "enchants": {
+        "minecraft:protection": 4,
+        "minecraft:unbreaking": 3,
+        "minecraft:mending": 1
+      }
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:netherite_chestplate"
+      ],
+      "count": 1,
+      "enchants": {
+        "minecraft:protection": 4,
+        "minecraft:unbreaking": 3,
+        "minecraft:mending": 1
+      }
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:netherite_leggings"
+      ],
+      "count": 1,
+      "enchants": {
+        "minecraft:protection": 4,
+        "minecraft:unbreaking": 3,
+        "minecraft:mending": 1
+      }
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:netherite_boots"
+      ],
+      "count": 1,
+      "enchants": {
+        "minecraft:protection": 4,
+        "minecraft:unbreaking": 3,
+        "minecraft:mending": 1
+      }
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:beacon"
+      ],
+      "count": 1
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:golden_apple"
+      ],
+      "count": 16
+    }
+  ]
+}

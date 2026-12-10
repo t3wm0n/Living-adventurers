@@ -1,0 +1,29 @@
+{
+  "rank": "D",
+  "reward_xp": 80,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 8
+    }
+  ],
+  "type": "journey",
+  "stages": [
+    {
+      "type": "reach"
+    },
+    {
+      "type": "defeat",
+      "target": "livingadventurers:skeleton_warrior",
+      "count": 4
+    },
+    {
+      "type": "squad",
+      "target": "alive",
+      "count": 2
+    },
+    {
+      "type": "escort"
+    }
+  ]
+}

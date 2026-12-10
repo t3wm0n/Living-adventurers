@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "livingadventurers:block/press_casing",
+    "top": "livingadventurers:block/press_pedestal_top",
+    "side": "livingadventurers:block/press_pedestal_side"
+  }
+}

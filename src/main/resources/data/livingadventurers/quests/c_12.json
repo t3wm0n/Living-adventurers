@@ -1,0 +1,21 @@
+{
+  "rank": "C",
+  "reward_xp": 190,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 4
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "errand",
+      "count": 2
+    },
+    {
+      "type": "trade",
+      "count": 3
+    }
+  ]
+}

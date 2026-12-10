@@ -1,0 +1,94 @@
+{
+  "rank": "E",
+  "reward_xp": 10,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 3
+    }
+  ],
+  "type": "contract",
+  "objectives": [],
+  "fetch_variants": [
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:bread"
+        ],
+        "count": 32
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:baked_potato"
+        ],
+        "count": 16
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:carrot"
+        ],
+        "count": 24
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:apple"
+        ],
+        "count": 12
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:cooked_porkchop"
+        ],
+        "count": 24
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:baked_potato"
+        ],
+        "count": 16
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:cooked_cod"
+        ],
+        "count": 20
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:bread"
+        ],
+        "count": 20
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:cooked_chicken"
+        ],
+        "count": 20
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:pumpkin_pie"
+        ],
+        "count": 8
+      }
+    ]
+  ]
+}

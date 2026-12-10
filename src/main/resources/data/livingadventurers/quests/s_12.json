@@ -1,0 +1,25 @@
+{
+  "rank": "S",
+  "reward_xp": 1800,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 4
+    },
+    {
+      "item": "livingadventurers:guild_seal",
+      "count": 1
+    }
+  ],
+  "type": "journey",
+  "stages": [
+    {
+      "type": "reach"
+    },
+    {
+      "type": "defend",
+      "target": "livingadventurers:skeleton_mage",
+      "count": 5
+    }
+  ]
+}

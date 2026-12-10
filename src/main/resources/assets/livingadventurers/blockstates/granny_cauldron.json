@@ -1,0 +1,28 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "shake": "0"
+   },
+   "apply": {
+    "model": "livingadventurers:block/granny_cauldron_ready"
+   }
+  },
+  {
+   "when": {
+    "shake": "1"
+   },
+   "apply": {
+    "model": "livingadventurers:block/granny_cauldron_a"
+   }
+  },
+  {
+   "when": {
+    "shake": "2"
+   },
+   "apply": {
+    "model": "livingadventurers:block/granny_cauldron_b"
+   }
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+  "rank": "C",
+  "reward_xp": 165,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 4
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:potion"
+      ],
+      "count": 6,
+      "potions": [
+        "minecraft:long_fire_resistance"
+      ]
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:potion"
+      ],
+      "count": 6,
+      "potions": [
+        "minecraft:strong_strength"
+      ]
+    }
+  ]
+}

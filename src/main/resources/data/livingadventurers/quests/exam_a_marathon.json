@@ -1,0 +1,48 @@
+{
+  "type": "contract",
+  "rank": "A",
+  "exam": true,
+  "reward_xp": 0,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 1
+    }
+  ],
+  "conditions": {
+    "reset_on_death": true
+  },
+  "objectives": [
+    {
+      "type": "dungeon",
+      "dungeon_min": "A",
+      "dungeon_max": "A",
+      "count": 3
+    },
+    {
+      "type": "dungeon",
+      "dungeon_min": "A",
+      "dungeon_max": "A",
+      "count": 2,
+      "distinct": true,
+      "bosses": [
+        "livingadventurers:keeper",
+        "livingadventurers:baba_yaga_hut"
+      ]
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "livingadventurers:granny_elixir"
+      ],
+      "count": 1
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "livingadventurers:black_magestone"
+      ],
+      "count": 4
+    }
+  ]
+}

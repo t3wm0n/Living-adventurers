@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "livingadventurers:shield_of_atonement"
+    },
+    {
+      "item": "livingadventurers:true_magestone"
+    },
+    {
+      "item": "livingadventurers:true_magestone"
+    },
+    {
+      "item": "livingadventurers:true_magestone"
+    },
+    {
+      "item": "livingadventurers:true_magestone"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:cleansed_shield_of_atonement",
+    "count": 1
+  }
+}

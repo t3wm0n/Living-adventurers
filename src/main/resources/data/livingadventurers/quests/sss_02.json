@@ -1,0 +1,27 @@
+{
+  "rank": "SSS",
+  "reward_xp": 4275,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 8
+    },
+    {
+      "item": "livingadventurers:guild_seal",
+      "count": 3
+    },
+    {
+      "item": "livingadventurers:black_magestone",
+      "count": 4
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "dungeon",
+      "dungeon_min": "SSS",
+      "dungeon_max": "SSS",
+      "count": 1
+    }
+  ]
+}

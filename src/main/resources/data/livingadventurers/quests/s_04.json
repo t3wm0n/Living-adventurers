@@ -1,0 +1,24 @@
+{
+  "rank": "S",
+  "reward_xp": 1180,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 2
+    },
+    {
+      "item": "livingadventurers:guild_seal",
+      "count": 1
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "kill",
+      "targets": [
+        "minecraft:warden"
+      ],
+      "count": 2
+    }
+  ]
+}

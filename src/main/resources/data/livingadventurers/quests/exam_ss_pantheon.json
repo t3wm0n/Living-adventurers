@@ -1,0 +1,46 @@
+{
+  "type": "contract",
+  "rank": "SS",
+  "exam": true,
+  "reward_xp": 0,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 3
+    }
+  ],
+  "conditions": {
+    "reset_on_death": true
+  },
+  "objectives": [
+    {
+      "type": "dungeon",
+      "dungeon_min": "SS",
+      "dungeon_max": "SSS",
+      "count": 3
+    },
+    {
+      "type": "dungeon",
+      "dungeon_min": "SS",
+      "dungeon_max": "SSS",
+      "count": 3,
+      "distinct": true,
+      "bosses": [
+        "livingadventurers:abyssal_core_slime",
+        "livingadventurers:cosmic_hunter",
+        "livingadventurers:third_boss"
+      ]
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "livingadventurers:cleansed_beastblade",
+        "livingadventurers:cleansed_shield_of_atonement",
+        "livingadventurers:cleansed_reapers_greed_helm",
+        "livingadventurers:cleansed_void_pickaxe",
+        "livingadventurers:cleansed_sinful_talisman"
+      ],
+      "count": 1
+    }
+  ]
+}

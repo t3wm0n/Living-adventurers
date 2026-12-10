@@ -1,0 +1,42 @@
+{
+  "rank": "SS",
+  "reward_xp": 3635,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 6
+    },
+    {
+      "item": "livingadventurers:guild_seal",
+      "count": 2
+    },
+    {
+      "item": "livingadventurers:black_magestone",
+      "count": 2
+    }
+  ],
+  "type": "journey",
+  "stages": [
+    {
+      "type": "reach"
+    },
+    {
+      "type": "defeat",
+      "target": "livingadventurers:mad_adventurer",
+      "count": 8
+    },
+    {
+      "type": "squad",
+      "target": "alive",
+      "count": 4
+    },
+    {
+      "type": "defend",
+      "target": "minecraft:wither_skeleton",
+      "count": 4
+    },
+    {
+      "type": "escort"
+    }
+  ]
+}

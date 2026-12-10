@@ -1,0 +1,35 @@
+{
+  "rank": "S",
+  "reward_xp": 1415,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 3
+    },
+    {
+      "item": "livingadventurers:guild_seal",
+      "count": 1
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:mad_adventurer"
+      ],
+      "count": 6,
+      "dungeon_min": "A",
+      "dungeon_max": "S"
+    },
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:mimic"
+      ],
+      "count": 10,
+      "dungeon_min": "A",
+      "dungeon_max": "S"
+    }
+  ]
+}

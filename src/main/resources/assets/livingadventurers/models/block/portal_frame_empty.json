@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "livingadventurers:block/portal_frame_top_empty",
+    "side": "livingadventurers:block/portal_frame_side",
+    "bottom": "livingadventurers:block/portal_frame_side"
+  }
+}

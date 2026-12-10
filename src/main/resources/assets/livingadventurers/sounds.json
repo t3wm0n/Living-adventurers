@@ -1,0 +1,72 @@
+{
+  "journal.open": {
+    "sounds": [
+      {
+        "name": "livingadventurers:journal/open",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.livingadventurers.journal_open"
+  },
+  "journal.close": {
+    "sounds": [
+      {
+        "name": "livingadventurers:journal/close",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.livingadventurers.journal_close"
+  },
+  "journal.page": {
+    "sounds": [
+      {
+        "name": "livingadventurers:journal/page1",
+        "volume": 0.9,
+        "pitch": 1.0
+      },
+      {
+        "name": "livingadventurers:journal/page2",
+        "volume": 0.9,
+        "pitch": 1.0
+      },
+      {
+        "name": "livingadventurers:journal/page3",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.livingadventurers.journal_page"
+  },
+  "journal.scratch": {
+    "sounds": [
+      {
+        "name": "livingadventurers:journal/scratch",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.livingadventurers.journal_scratch"
+  },
+  "journal.stamp": {
+    "sounds": [
+      {
+        "name": "livingadventurers:journal/stamp",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.livingadventurers.journal_stamp"
+  },
+  "journal.tab": {
+    "sounds": [
+      {
+        "name": "livingadventurers:journal/tab",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ],
+    "subtitle": "subtitles.livingadventurers.journal_tab"
+  }
+}

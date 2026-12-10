@@ -1,0 +1,97 @@
+{
+  "rank": "SSS",
+  "reward_xp": 6180,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 10
+    },
+    {
+      "item": "livingadventurers:guild_seal",
+      "count": 3
+    },
+    {
+      "item": "livingadventurers:black_magestone",
+      "count": 4
+    }
+  ],
+  "type": "contract",
+  "objectives": [],
+  "fetch_variants": [
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "livingadventurers:magestone",
+          "livingadventurers:pure_magestone",
+          "livingadventurers:true_magestone"
+        ],
+        "count": 300
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:nether_star"
+        ],
+        "count": 4
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:netherite_ingot"
+        ],
+        "count": 8
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "livingadventurers:magestone",
+          "livingadventurers:pure_magestone",
+          "livingadventurers:true_magestone"
+        ],
+        "count": 260
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:nether_star"
+        ],
+        "count": 3
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:netherite_ingot"
+        ],
+        "count": 12
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "livingadventurers:magestone",
+          "livingadventurers:pure_magestone",
+          "livingadventurers:true_magestone"
+        ],
+        "count": 340
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:nether_star"
+        ],
+        "count": 5
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:netherite_ingot"
+        ],
+        "count": 6
+      }
+    ]
+  ]
+}

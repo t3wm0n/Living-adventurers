@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "livingadventurers:void_pickaxe",
+    "livingadventurers:cleansed_void_pickaxe",
+    "livingadventurers:eternal_pickaxe",
+    "livingadventurers:eternal_hoe",
+    "livingadventurers:eternal_shovel",
+    "livingadventurers:eternal_axe"
+  ]
+}

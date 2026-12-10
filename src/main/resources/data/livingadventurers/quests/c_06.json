@@ -1,0 +1,92 @@
+{
+  "rank": "C",
+  "reward_xp": 135,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 3
+    }
+  ],
+  "type": "contract",
+  "objectives": [],
+  "fetch_variants": [
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:diamond"
+        ],
+        "count": 12
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:gold_ingot"
+        ],
+        "count": 16
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:potion"
+        ],
+        "count": 8,
+        "potions": [
+          "minecraft:healing"
+        ]
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:diamond"
+        ],
+        "count": 8
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:emerald"
+        ],
+        "count": 16
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:potion"
+        ],
+        "count": 6,
+        "potions": [
+          "minecraft:strong_healing"
+        ]
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:diamond"
+        ],
+        "count": 10
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:iron_ingot"
+        ],
+        "count": 32
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:potion"
+        ],
+        "count": 8,
+        "potions": [
+          "minecraft:healing"
+        ]
+      }
+    ]
+  ]
+}

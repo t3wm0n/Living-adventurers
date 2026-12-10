@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "livingadventurers:deepslate_chromite_ore"
+  },
+  "result": {
+    "id": "livingadventurers:chrome_ingot"
+  },
+  "experience": 0.8,
+  "cookingtime": 200
+}

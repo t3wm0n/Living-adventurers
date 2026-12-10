@@ -1,0 +1,48 @@
+{
+  "rank": "E",
+  "reward_xp": 25,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 5
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:iron_helmet"
+      ],
+      "count": 1
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:iron_chestplate"
+      ],
+      "count": 1
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:iron_leggings"
+      ],
+      "count": 1
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:iron_boots"
+      ],
+      "count": 1
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:iron_sword"
+      ],
+      "count": 2
+    }
+  ]
+}

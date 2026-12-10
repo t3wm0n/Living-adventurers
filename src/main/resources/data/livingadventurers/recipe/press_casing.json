@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HEH",
+    "EHE",
+    "HEH"
+  ],
+  "key": {
+    "H": {
+      "item": "livingadventurers:chrome_ingot"
+    },
+    "E": {
+      "item": "livingadventurers:eternal_nugget"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:press_casing",
+    "count": 8
+  }
+}

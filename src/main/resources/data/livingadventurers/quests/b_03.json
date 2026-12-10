@@ -1,0 +1,31 @@
+{
+  "rank": "B",
+  "reward_xp": 255,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 4
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:mimic"
+      ],
+      "count": 5,
+      "dungeon_min": "B",
+      "dungeon_max": "B"
+    },
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:skeleton_warrior"
+      ],
+      "count": 10,
+      "dungeon_min": "B",
+      "dungeon_max": "B"
+    }
+  ]
+}

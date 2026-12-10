@@ -1,0 +1,23 @@
+{
+  "type": "livingadventurers:vacuum_press",
+  "center_block": "livingadventurers:soul_core_block",
+  "reagents": [
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:leather"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:soul_elemental_leather",
+    "count": 6
+  },
+  "processing_ticks": 120
+}

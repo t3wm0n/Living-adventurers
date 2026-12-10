@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KKK",
+    "P P",
+    "KKK"
+  ],
+  "key": {
+    "K": {
+      "item": "livingadventurers:press_casing"
+    },
+    "P": {
+      "item": "livingadventurers:abyssal_power_cell"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:press_battery",
+    "count": 1
+  }
+}

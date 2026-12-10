@@ -1,0 +1,20 @@
+{
+  "type": "livingadventurers:vacuum_press",
+  "center_block": "livingadventurers:storm_core_block",
+  "reagents": [
+    {
+      "item": "livingadventurers:true_magestone"
+    },
+    {
+      "item": "livingadventurers:true_magestone"
+    },
+    {
+      "item": "livingadventurers:true_magestone"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:storm_elemental_prism",
+    "count": 4
+  },
+  "processing_ticks": 120
+}

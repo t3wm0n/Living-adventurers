@@ -1,0 +1,57 @@
+{
+  "rank": "D",
+  "reward_xp": 55,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 7
+    }
+  ],
+  "type": "contract",
+  "objectives": [],
+  "fetch_variants": [
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:ghast_tear",
+          "minecraft:blaze_powder",
+          "minecraft:nether_wart"
+        ],
+        "count": 16
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:lapis_lazuli"
+        ],
+        "count": 32
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:redstone"
+        ],
+        "count": 16
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:gunpowder"
+        ],
+        "count": 20
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:spider_eye"
+        ],
+        "count": 12
+      }
+    ]
+  ]
+}

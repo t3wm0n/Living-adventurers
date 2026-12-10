@@ -516,11 +516,15 @@ public final class ModRegistry {
             TABS.register("main", () -> net.minecraft.world.item.CreativeModeTab.builder()
                     .title(net.minecraft.network.chat.Component.translatable("itemGroup." + ID))
                     .icon(() -> new net.minecraft.world.item.ItemStack(MAGESTONE.get()))
-                    .displayItems((parameters, output) -> ITEMS.getEntries().forEach(entry -> output.accept(entry.get())))
+                    .displayItems((parameters, output) -> {
+                        ITEMS.getEntries().forEach(entry -> output.accept(entry.get()));
+                        dev.livingadventurers.abyss.AbyssRegistry.ITEMS.getEntries().forEach(entry -> output.accept(entry.get()));
+                    })
                     .build());
 
     static void register(IEventBus bus) {
         TABS.register(bus);
+        dev.livingadventurers.abyss.AbyssRegistry.register(bus);
         SOUNDS.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);

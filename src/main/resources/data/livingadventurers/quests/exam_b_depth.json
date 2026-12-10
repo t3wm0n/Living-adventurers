@@ -1,0 +1,24 @@
+{
+  "type": "contract",
+  "rank": "B",
+  "exam": true,
+  "reward_xp": 0,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 8
+    }
+  ],
+  "conditions": {
+    "reset_on_death": true,
+    "no_totem": true
+  },
+  "objectives": [
+    {
+      "type": "dungeon",
+      "dungeon_min": "A",
+      "dungeon_max": "A",
+      "count": 1
+    }
+  ]
+}

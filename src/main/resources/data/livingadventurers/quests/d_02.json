@@ -1,0 +1,21 @@
+{
+  "rank": "D",
+  "reward_xp": 40,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 6
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:skeleton_warrior"
+      ],
+      "count": 8,
+      "below_y": 30
+    }
+  ]
+}

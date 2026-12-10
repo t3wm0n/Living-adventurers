@@ -1,0 +1,48 @@
+{
+  "type": "contract",
+  "rank": "E",
+  "exam": true,
+  "reward_xp": 0,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 10
+    }
+  ],
+  "conditions": {
+    "reset_on_death": true
+  },
+  "objectives": [
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:skeleton_warrior"
+      ],
+      "count": 12,
+      "if_magic": true
+    },
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:skeleton_warrior"
+      ],
+      "count": 16,
+      "if_magic": false
+    },
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:skeleton_mage"
+      ],
+      "count": 4,
+      "if_magic": true
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "livingadventurers:magestone"
+      ],
+      "count": 20
+    }
+  ]
+}

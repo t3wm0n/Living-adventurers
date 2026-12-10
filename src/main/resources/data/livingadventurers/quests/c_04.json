@@ -1,0 +1,27 @@
+{
+  "rank": "C",
+  "reward_xp": 115,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 2
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "kill",
+      "targets": [
+        "minecraft:blaze"
+      ],
+      "count": 10
+    },
+    {
+      "type": "kill",
+      "targets": [
+        "minecraft:wither_skeleton"
+      ],
+      "count": 10
+    }
+  ]
+}

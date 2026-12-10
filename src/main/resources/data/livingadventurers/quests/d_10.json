@@ -1,0 +1,104 @@
+{
+  "rank": "D",
+  "reward_xp": 70,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 8
+    }
+  ],
+  "type": "contract",
+  "objectives": [],
+  "fetch_variants": [
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:campfire"
+        ],
+        "count": 2
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:red_bed"
+        ],
+        "count": 2
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:chest"
+        ],
+        "count": 2
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:cooked_mutton"
+        ],
+        "count": 8
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:campfire"
+        ],
+        "count": 3
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:red_bed"
+        ],
+        "count": 1
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:barrel"
+        ],
+        "count": 2
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:cooked_beef"
+        ],
+        "count": 10
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:campfire"
+        ],
+        "count": 1
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:white_bed"
+        ],
+        "count": 2
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:chest"
+        ],
+        "count": 3
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:cooked_porkchop"
+        ],
+        "count": 12
+      }
+    ]
+  ]
+}

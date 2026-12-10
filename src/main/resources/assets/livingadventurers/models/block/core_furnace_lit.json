@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "livingadventurers:block/core_furnace_side",
+    "down": "livingadventurers:block/core_furnace_bottom",
+    "up": "livingadventurers:block/core_furnace_top",
+    "north": "livingadventurers:block/core_furnace_front_lit",
+    "east": "livingadventurers:block/core_furnace_side",
+    "south": "livingadventurers:block/core_furnace_side",
+    "west": "livingadventurers:block/core_furnace_side"
+  }
+}

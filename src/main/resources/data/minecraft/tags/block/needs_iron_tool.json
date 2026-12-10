@@ -1,0 +1,16 @@
+{
+  "values": [
+    "livingadventurers:flame_core_block",
+    "livingadventurers:frost_core_block",
+    "livingadventurers:storm_core_block",
+    "livingadventurers:soul_core_block",
+    "livingadventurers:arcane_core_block",
+    "livingadventurers:core_furnace",
+    "livingadventurers:chrome_block",
+    "livingadventurers:eternal_cauldron",
+    "livingadventurers:press_casing",
+    "livingadventurers:press_pedestal",
+    "livingadventurers:press_battery",
+    "livingadventurers:press_controller"
+  ]
+}

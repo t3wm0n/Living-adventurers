@@ -1,0 +1,48 @@
+{
+  "rank": "D",
+  "reward_xp": 65,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 7
+    }
+  ],
+  "type": "contract",
+  "objectives": [],
+  "fetch_variants": [
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "livingadventurers:magestone"
+        ],
+        "count": 5
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "livingadventurers:magestone"
+        ],
+        "count": 8
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "livingadventurers:magestone"
+        ],
+        "count": 4
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:bone"
+        ],
+        "count": 24
+      }
+    ]
+  ]
+}

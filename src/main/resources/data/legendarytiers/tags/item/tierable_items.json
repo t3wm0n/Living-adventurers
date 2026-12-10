@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "livingadventurers:bone_blade",
+      "required": false
+    },
+    {
+      "id": "livingadventurers:bone_shield",
+      "required": false
+    },
+    {
+      "id": "livingadventurers:bone_wings",
+      "required": false
+    }
+  ]
+}

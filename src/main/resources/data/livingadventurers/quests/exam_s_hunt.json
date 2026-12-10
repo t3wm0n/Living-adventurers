@@ -1,0 +1,27 @@
+{
+  "type": "contract",
+  "rank": "S",
+  "exam": true,
+  "reward_xp": 0,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 2
+    }
+  ],
+  "conditions": {
+    "reset_on_death": true,
+    "no_totem": true
+  },
+  "objectives": [
+    {
+      "type": "dungeon",
+      "dungeon_min": "SS",
+      "dungeon_max": "SS",
+      "count": 1,
+      "bosses": [
+        "livingadventurers:cosmic_hunter"
+      ]
+    }
+  ]
+}

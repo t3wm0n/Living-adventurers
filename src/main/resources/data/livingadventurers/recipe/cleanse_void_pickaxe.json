@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "livingadventurers:void_pickaxe"
+    },
+    {
+      "item": "livingadventurers:true_magestone"
+    },
+    {
+      "item": "livingadventurers:true_magestone"
+    },
+    {
+      "item": "livingadventurers:true_magestone"
+    },
+    {
+      "item": "livingadventurers:true_magestone"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:cleansed_void_pickaxe",
+    "count": 1
+  }
+}

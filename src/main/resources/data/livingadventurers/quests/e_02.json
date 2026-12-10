@@ -1,0 +1,22 @@
+{
+  "rank": "E",
+  "reward_xp": 10,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 3
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "kill",
+      "targets": [
+        "minecraft:zombie",
+        "minecraft:skeleton"
+      ],
+      "count": 12,
+      "night": true
+    }
+  ]
+}

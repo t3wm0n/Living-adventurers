@@ -1,0 +1,67 @@
+{
+  "rank": "E",
+  "reward_xp": 15,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 3
+    }
+  ],
+  "type": "contract",
+  "objectives": [],
+  "fetch_variants": [
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:oak_log",
+          "minecraft:spruce_log"
+        ],
+        "count": 48
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:birch_log",
+          "minecraft:jungle_log"
+        ],
+        "count": 40
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:stick"
+        ],
+        "count": 32
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:acacia_log",
+          "minecraft:dark_oak_log"
+        ],
+        "count": 40
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:cobblestone"
+        ],
+        "count": 32
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:oak_planks"
+        ],
+        "count": 64
+      }
+    ]
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "rank": "E",
+  "reward_xp": 15,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 4
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "kill",
+      "targets": [
+        "minecraft:spider"
+      ],
+      "count": 10,
+      "surface": true
+    },
+    {
+      "type": "kill",
+      "targets": [
+        "minecraft:creeper"
+      ],
+      "count": 6,
+      "surface": true
+    }
+  ]
+}

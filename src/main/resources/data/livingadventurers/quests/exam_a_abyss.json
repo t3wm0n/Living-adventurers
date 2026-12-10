@@ -1,0 +1,27 @@
+{
+  "type": "contract",
+  "rank": "A",
+  "exam": true,
+  "reward_xp": 0,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 1
+    }
+  ],
+  "conditions": {
+    "reset_on_death": true,
+    "no_totem": true
+  },
+  "objectives": [
+    {
+      "type": "dungeon",
+      "dungeon_min": "S",
+      "dungeon_max": "S",
+      "count": 1,
+      "bosses": [
+        "livingadventurers:abyssal_core_slime"
+      ]
+    }
+  ]
+}

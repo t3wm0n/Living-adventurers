@@ -1,0 +1,22 @@
+{
+  "rank": "D",
+  "reward_xp": 70,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 8
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:diamond_sword",
+        "minecraft:bow"
+      ],
+      "count": 1,
+      "min_enchants": 2
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CC",
+    "CC"
+  ],
+  "key": {
+    "C": {
+      "item": "livingadventurers:arcane_core"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:arcane_core_block",
+    "count": 1
+  }
+}

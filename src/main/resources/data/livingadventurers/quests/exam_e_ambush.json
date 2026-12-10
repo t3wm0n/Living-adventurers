@@ -1,0 +1,31 @@
+{
+  "type": "contract",
+  "rank": "E",
+  "exam": true,
+  "reward_xp": 0,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 10
+    }
+  ],
+  "conditions": {
+    "reset_on_death": true
+  },
+  "objectives": [
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:mimic"
+      ],
+      "count": 3
+    },
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:mad_adventurer"
+      ],
+      "count": 3
+    }
+  ]
+}

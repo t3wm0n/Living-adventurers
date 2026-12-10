@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "II",
+    "IS",
+    " S"
+  ],
+  "key": {
+    "I": {
+      "item": "livingadventurers:eternal_ingot"
+    },
+    "S": {
+      "item": "livingadventurers:mineral_stick"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:eternal_axe",
+    "count": 1
+  }
+}

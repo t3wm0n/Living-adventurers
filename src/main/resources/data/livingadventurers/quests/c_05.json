@@ -1,0 +1,25 @@
+{
+  "rank": "C",
+  "reward_xp": 125,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 3
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "kill",
+      "targets": [
+        "@hostile"
+      ],
+      "count": 30,
+      "night": true
+    }
+  ],
+  "conditions": {
+    "reset_on_death": true,
+    "one_night": true
+  }
+}

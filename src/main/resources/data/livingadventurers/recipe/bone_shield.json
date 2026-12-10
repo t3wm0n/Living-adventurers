@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MHM",
+    "MMM",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "item": "livingadventurers:magebone"
+    },
+    "H": {
+      "item": "livingadventurers:bone_demon_heart"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:bone_shield",
+    "count": 1
+  }
+}

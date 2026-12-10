@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "stone=empty": {
+      "model": "livingadventurers:block/portal_frame_empty"
+    },
+    "stone=common": {
+      "model": "livingadventurers:block/portal_frame_common"
+    },
+    "stone=pure": {
+      "model": "livingadventurers:block/portal_frame_pure"
+    },
+    "stone=true": {
+      "model": "livingadventurers:block/portal_frame_true"
+    }
+  }
+}

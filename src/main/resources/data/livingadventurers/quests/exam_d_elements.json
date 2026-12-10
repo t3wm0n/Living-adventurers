@@ -1,0 +1,41 @@
+{
+  "type": "contract",
+  "rank": "D",
+  "exam": true,
+  "reward_xp": 0,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 16
+    }
+  ],
+  "conditions": {
+    "reset_on_death": true
+  },
+  "objectives": [
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:storm_wolf",
+        "livingadventurers:flame_phoenix",
+        "livingadventurers:frost_bear",
+        "livingadventurers:soul_stag",
+        "livingadventurers:arcane_fox"
+      ],
+      "count": 2,
+      "distinct": true
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "livingadventurers:storm_core",
+        "livingadventurers:flame_core",
+        "livingadventurers:frost_core",
+        "livingadventurers:soul_core",
+        "livingadventurers:arcane_core"
+      ],
+      "count": 2,
+      "distinct": true
+    }
+  ]
+}

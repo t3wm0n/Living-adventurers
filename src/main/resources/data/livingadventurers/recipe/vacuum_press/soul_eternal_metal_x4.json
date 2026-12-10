@@ -1,0 +1,23 @@
+{
+  "type": "livingadventurers:vacuum_press",
+  "center_block": "livingadventurers:soul_core_block",
+  "reagents": [
+    {
+      "item": "livingadventurers:eternal_ingot"
+    },
+    {
+      "item": "livingadventurers:eternal_ingot"
+    },
+    {
+      "item": "livingadventurers:eternal_ingot"
+    },
+    {
+      "item": "livingadventurers:eternal_ingot"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:soul_eternal_metal",
+    "count": 4
+  },
+  "processing_ticks": 120
+}

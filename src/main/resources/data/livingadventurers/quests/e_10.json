@@ -1,0 +1,30 @@
+{
+  "rank": "E",
+  "reward_xp": 25,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 5
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:potion"
+      ],
+      "count": 6,
+      "potions": [
+        "minecraft:healing"
+      ]
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:arrow"
+      ],
+      "count": 16
+    }
+  ]
+}

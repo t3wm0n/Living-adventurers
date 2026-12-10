@@ -1,0 +1,62 @@
+{
+  "rank": "E",
+  "reward_xp": 20,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 4
+    }
+  ],
+  "type": "contract",
+  "objectives": [],
+  "fetch_variants": [
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:torch"
+        ],
+        "count": 64
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:glowstone_dust"
+        ],
+        "count": 16
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:lantern"
+        ],
+        "count": 10
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:glowstone_dust"
+        ],
+        "count": 8
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:torch"
+        ],
+        "count": 48
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:redstone"
+        ],
+        "count": 24
+      }
+    ]
+  ]
+}

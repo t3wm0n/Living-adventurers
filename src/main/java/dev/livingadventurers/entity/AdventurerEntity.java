@@ -5,6 +5,7 @@ import dev.livingadventurers.LivingAdventurers;
 import dev.livingadventurers.ModRegistry;
 import dev.livingadventurers.compat.apotheosis.ApotheosisCompat;
 import dev.livingadventurers.compat.mrpg.MobSpells;
+import dev.livingadventurers.compat.mrpg.SpellBooks;
 import dev.livingadventurers.compat.spellengine.SpellEngineCompat;
 import dev.livingadventurers.core.AdventurerData;
 import dev.livingadventurers.core.AdventurerRank;
@@ -96,6 +97,7 @@ public class AdventurerEntity extends PathfinderMob implements RangedAttackMob, 
     private boolean synced;
     private boolean spellsReady;
     private int realSpells;
+    private ItemStack spellBook = ItemStack.EMPTY;
     private boolean drinking;
     private int potionCharges = 3;
     private int potionCooldown;
@@ -264,6 +266,33 @@ public class AdventurerEntity extends PathfinderMob implements RangedAttackMob, 
         AdventurerRank rank = rank();
         for (EquipmentSlot slot : EquipmentSlot.values()) setItemSlot(slot, ItemStack.EMPTY);
         Loadout.create(style(), rank, random).forEach((slot, stack) -> equipSlot(slot, stack, rank));
+        spellBook = ItemStack.EMPTY;
+        ensureBook();
+    }
+
+    private String spellKey() {
+        String key = style().name().toLowerCase(java.util.Locale.ROOT);
+        if (style() == CombatStyle.MAGE) {
+            String item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(getMainHandItem().getItem()).getPath();
+            key = item.contains("fire") ? "mage_fire" : item.contains("frost") ? "mage_frost" : "mage_arcane";
+        }
+        return key;
+    }
+
+    /** Every adventurer owns a spell book; it shows in the off hand when that is free. */
+    private void ensureBook() {
+        if (!(level() instanceof ServerLevel server)) return;
+        if (spellBook.isEmpty() && SpellBooks.isBook(getOffhandItem())) spellBook = getOffhandItem().copy();
+        if (spellBook.isEmpty()) {
+            String staff = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(getMainHandItem().getItem()).getPath();
+            String[] table = SPELLS.get(spellKey());
+            spellBook = SpellBooks.create(server, style(), staff, 2 + rank().ordinal(), random,
+                    table == null ? java.util.List.of() : java.util.Arrays.asList(table));
+        }
+        if (!spellBook.isEmpty() && getOffhandItem().isEmpty()) {
+            setItemSlot(EquipmentSlot.OFFHAND, spellBook.copy());
+            setDropChance(EquipmentSlot.OFFHAND, 0.05F);
+        }
     }
 
     private void equipSlot(EquipmentSlot slot, ItemStack stack, AdventurerRank rank) {
@@ -385,16 +414,15 @@ public class AdventurerEntity extends PathfinderMob implements RangedAttackMob, 
     private void installSpells() {
         spellsReady = true;
         if (level().isClientSide || !MobSpells.available()) return;
-        String key = style().name().toLowerCase(java.util.Locale.ROOT);
-        if (style() == CombatStyle.MAGE) {
-            String item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(getMainHandItem().getItem()).getPath();
-            key = item.contains("fire") ? "mage_fire" : item.contains("frost") ? "mage_frost" : "mage_arcane";
+        ensureBook();
+        java.util.List<String> spells = SpellBooks.spells(spellBook);
+        if (spells.isEmpty()) {
+            String[] list = SPELLS.get(spellKey());
+            if (list == null) return;
+            spells = java.util.Arrays.asList(list).subList(0, Math.min(list.length, 2 + rank().ordinal()));
         }
-        String[] list = SPELLS.get(key);
-        if (list == null) return;
-        int count = Math.min(list.length, 2 + rank().ordinal());
         double power = (3.0D + rank().ordinal() * 2.2D) * RankSettings.get(rank()).damage();
-        realSpells = MobSpells.install(this, goalSelector, 1, java.util.Arrays.asList(list).subList(0, count), power);
+        realSpells = MobSpells.install(this, goalSelector, 1, spells, power);
     }
 
     // ---- combat ----
@@ -683,6 +711,7 @@ public class AdventurerEntity extends PathfinderMob implements RangedAttackMob, 
         tag.putBoolean("Initialized", initialized);
         tag.putInt("Skin", skin());
         tag.putInt("PotionCharges", potionCharges);
+        if (!spellBook.isEmpty()) tag.put("SpellBook", spellBook.save(registryAccess()));
         if (hasRestriction()) tag.putLong("Home", getRestrictCenter().asLong());
         if (offers != null) {
             MerchantOffers.CODEC.encodeStart(registryAccess().createSerializationContext(NbtOps.INSTANCE), offers)
@@ -697,6 +726,7 @@ public class AdventurerEntity extends PathfinderMob implements RangedAttackMob, 
         initialized = tag.getBoolean("Initialized");
         entityData.set(SKIN, tag.getInt("Skin"));
         if (tag.contains("PotionCharges")) potionCharges = tag.getInt("PotionCharges");
+        if (tag.contains("SpellBook")) spellBook = ItemStack.parse(registryAccess(), tag.get("SpellBook")).orElse(ItemStack.EMPTY);
         if (tag.contains("Home")) restrictTo(BlockPos.of(tag.getLong("Home")), 14);
         if (tag.contains("Offers")) {
             MerchantOffers.CODEC.parse(registryAccess().createSerializationContext(NbtOps.INSTANCE), tag.get("Offers"))

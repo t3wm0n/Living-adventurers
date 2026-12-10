@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KKK",
+    " K ",
+    "KKK"
+  ],
+  "key": {
+    "K": {
+      "item": "livingadventurers:press_casing"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:press_pedestal",
+    "count": 1
+  }
+}

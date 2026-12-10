@@ -1,0 +1,26 @@
+{
+  "rank": "S",
+  "reward_xp": 1260,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 3
+    },
+    {
+      "item": "livingadventurers:guild_seal",
+      "count": 1
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "dungeon",
+      "dungeon_min": "S",
+      "dungeon_max": "S",
+      "count": 1
+    }
+  ],
+  "conditions": {
+    "reset_on_death": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "rank": "D",
+  "reward_xp": 50,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 7
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "talk",
+      "rank_min": "D",
+      "rank_max": "C",
+      "count": 1
+    }
+  ]
+}

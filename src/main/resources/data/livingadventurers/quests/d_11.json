@@ -1,0 +1,26 @@
+{
+  "rank": "D",
+  "reward_xp": 75,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 8
+    }
+  ],
+  "type": "journey",
+  "stages": [
+    {
+      "type": "reach"
+    },
+    {
+      "type": "defeat",
+      "target": "minecraft:stray",
+      "count": 4
+    },
+    {
+      "type": "squad",
+      "target": "random",
+      "count": 2
+    }
+  ]
+}

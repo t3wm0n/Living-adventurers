@@ -1,0 +1,34 @@
+{
+  "rank": "B",
+  "reward_xp": 385,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 6
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:netherite_pickaxe"
+      ],
+      "count": 1
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:netherite_axe"
+      ],
+      "count": 1
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:shield"
+      ],
+      "count": 1
+    }
+  ]
+}

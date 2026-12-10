@@ -1,0 +1,72 @@
+{
+  "rank": "S",
+  "reward_xp": 1490,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 3
+    },
+    {
+      "item": "livingadventurers:guild_seal",
+      "count": 1
+    }
+  ],
+  "type": "contract",
+  "objectives": [],
+  "fetch_variants": [
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "livingadventurers:magestone",
+          "livingadventurers:pure_magestone",
+          "livingadventurers:true_magestone"
+        ],
+        "count": 80
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:netherite_ingot"
+        ],
+        "count": 4
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "livingadventurers:magestone",
+          "livingadventurers:pure_magestone",
+          "livingadventurers:true_magestone"
+        ],
+        "count": 70
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:netherite_scrap"
+        ],
+        "count": 8
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "livingadventurers:magestone",
+          "livingadventurers:pure_magestone",
+          "livingadventurers:true_magestone"
+        ],
+        "count": 90
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:diamond_block"
+        ],
+        "count": 3
+      }
+    ]
+  ]
+}

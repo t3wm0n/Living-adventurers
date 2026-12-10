@@ -1,0 +1,78 @@
+{
+  "rank": "E",
+  "reward_xp": 15,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 3
+    }
+  ],
+  "type": "contract",
+  "objectives": [],
+  "fetch_variants": [
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:raw_iron"
+        ],
+        "count": 24
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:coal"
+        ],
+        "count": 32
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:raw_copper"
+        ],
+        "count": 32
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:coal"
+        ],
+        "count": 24
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:raw_gold"
+        ],
+        "count": 12
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:coal"
+        ],
+        "count": 16
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:raw_iron"
+        ],
+        "count": 16
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:redstone"
+        ],
+        "count": 24
+      }
+    ]
+  ]
+}

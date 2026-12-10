@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FTF",
+    "HHH",
+    "F F"
+  ],
+  "key": {
+    "F": {
+      "item": "livingadventurers:flame_core_block"
+    },
+    "T": {
+      "item": "livingadventurers:hut_head"
+    },
+    "H": {
+      "item": "livingadventurers:hut_hearth"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:core_furnace",
+    "count": 1
+  }
+}

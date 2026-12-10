@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "livingadventurers:eternal_ingot"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:eternal_nugget",
+    "count": 9
+  }
+}

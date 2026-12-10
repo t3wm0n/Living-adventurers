@@ -1,0 +1,26 @@
+{
+  "rank": "A",
+  "reward_xp": 575,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 6
+    },
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 1
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:skeleton_mage"
+      ],
+      "count": 15,
+      "dungeon_min": "A",
+      "dungeon_max": "A"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "livingadventurers:block/press_controller"
+    },
+    "active=true": {
+      "model": "livingadventurers:block/press_controller_active"
+    }
+  }
+}

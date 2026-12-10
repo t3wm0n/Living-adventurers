@@ -1,0 +1,31 @@
+{
+  "rank": "A",
+  "reward_xp": 820,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 8
+    },
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 3
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:netherite_helmet",
+        "minecraft:netherite_chestplate",
+        "minecraft:netherite_leggings",
+        "minecraft:netherite_boots"
+      ],
+      "count": 2,
+      "trim": true,
+      "enchants": {
+        "minecraft:protection": 4
+      }
+    }
+  ]
+}

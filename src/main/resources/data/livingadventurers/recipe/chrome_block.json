@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CCC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "livingadventurers:chrome_ingot"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:chrome_block",
+    "count": 1
+  }
+}

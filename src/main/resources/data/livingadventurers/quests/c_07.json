@@ -1,0 +1,27 @@
+{
+  "rank": "C",
+  "reward_xp": 145,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 3
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "kill",
+      "targets": [
+        "minecraft:pillager"
+      ],
+      "count": 15
+    },
+    {
+      "type": "kill",
+      "targets": [
+        "minecraft:vindicator"
+      ],
+      "count": 3
+    }
+  ]
+}

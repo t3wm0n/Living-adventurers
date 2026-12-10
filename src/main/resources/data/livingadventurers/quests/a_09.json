@@ -1,0 +1,72 @@
+{
+  "rank": "A",
+  "reward_xp": 775,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 8
+    },
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 3
+    }
+  ],
+  "type": "contract",
+  "objectives": [],
+  "fetch_variants": [
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "livingadventurers:magestone",
+          "livingadventurers:pure_magestone",
+          "livingadventurers:true_magestone"
+        ],
+        "count": 45
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:ender_pearl"
+        ],
+        "count": 16
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "livingadventurers:magestone",
+          "livingadventurers:pure_magestone",
+          "livingadventurers:true_magestone"
+        ],
+        "count": 40
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:blaze_rod"
+        ],
+        "count": 24
+      }
+    ],
+    [
+      {
+        "type": "fetch",
+        "targets": [
+          "livingadventurers:magestone",
+          "livingadventurers:pure_magestone",
+          "livingadventurers:true_magestone"
+        ],
+        "count": 50
+      },
+      {
+        "type": "fetch",
+        "targets": [
+          "minecraft:ghast_tear"
+        ],
+        "count": 12
+      }
+    ]
+  ]
+}

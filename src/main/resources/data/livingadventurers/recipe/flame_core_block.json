@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CC",
+    "CC"
+  ],
+  "key": {
+    "C": {
+      "item": "livingadventurers:flame_core"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:flame_core_block",
+    "count": 1
+  }
+}

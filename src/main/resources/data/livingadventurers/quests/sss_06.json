@@ -1,0 +1,48 @@
+{
+  "rank": "SSS",
+  "reward_xp": 5365,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 9
+    },
+    {
+      "item": "livingadventurers:guild_seal",
+      "count": 3
+    },
+    {
+      "item": "livingadventurers:black_magestone",
+      "count": 4
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:flame_phoenix"
+      ],
+      "count": 5,
+      "dungeon_min": "SS",
+      "dungeon_max": "SSS"
+    },
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:mad_adventurer"
+      ],
+      "count": 10,
+      "dungeon_min": "SS",
+      "dungeon_max": "SSS"
+    },
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:skeleton_mage"
+      ],
+      "count": 25,
+      "dungeon_min": "SS",
+      "dungeon_max": "SSS"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "type": "contract",
+  "rank": "B",
+  "exam": true,
+  "reward_xp": 0,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 8
+    }
+  ],
+  "conditions": {
+    "reset_on_death": true
+  },
+  "objectives": [
+    {
+      "type": "dungeon",
+      "dungeon_min": "B",
+      "dungeon_max": "B",
+      "count": 2
+    },
+    {
+      "type": "dungeon",
+      "dungeon_min": "B",
+      "dungeon_max": "B",
+      "count": 2,
+      "distinct": true,
+      "bosses": [
+        "livingadventurers:keeper",
+        "livingadventurers:baba_yaga_hut"
+      ]
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "livingadventurers:core_furnace"
+      ],
+      "count": 1
+    },
+    {
+      "type": "fetch",
+      "targets": [
+        "livingadventurers:flame_core_block",
+        "livingadventurers:frost_core_block",
+        "livingadventurers:storm_core_block",
+        "livingadventurers:soul_core_block",
+        "livingadventurers:arcane_core_block"
+      ],
+      "count": 2
+    }
+  ]
+}

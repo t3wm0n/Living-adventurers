@@ -1,0 +1,18 @@
+{
+  "rank": "E",
+  "reward_xp": 20,
+  "rewards": [
+    {
+      "item": "livingadventurers:magestone",
+      "count": 4
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "explore",
+      "count": 3,
+      "surface": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "livingadventurers:bone_wings",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "M M",
+    "M M",
+    "MBM"
+  ],
+  "key": {
+    "M": {
+      "item": "livingadventurers:eternal_ingot"
+    },
+    "B": {
+      "item": "livingadventurers:abyssal_shard"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:eternal_cauldron",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KKK",
+    "KSK",
+    "KKK"
+  ],
+  "key": {
+    "K": {
+      "item": "livingadventurers:press_casing"
+    },
+    "S": {
+      "item": "livingadventurers:abyssal_slime_heart"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:press_controller",
+    "count": 1
+  }
+}

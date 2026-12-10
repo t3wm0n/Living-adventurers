@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "livingadventurers:reapers_greed_helm"
+    },
+    {
+      "item": "livingadventurers:true_magestone"
+    },
+    {
+      "item": "livingadventurers:true_magestone"
+    },
+    {
+      "item": "livingadventurers:true_magestone"
+    },
+    {
+      "item": "livingadventurers:true_magestone"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:cleansed_reapers_greed_helm",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "rank": "A",
+  "reward_xp": 450,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 6
+    },
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 1
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "dungeon",
+      "dungeon_min": "A",
+      "dungeon_max": "A",
+      "count": 1
+    }
+  ]
+}

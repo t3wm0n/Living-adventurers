@@ -1,0 +1,19 @@
+{
+  "rank": "B",
+  "reward_xp": 420,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 6
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "duel",
+      "rank_min": "B",
+      "rank_max": "A",
+      "count": 1
+    }
+  ]
+}

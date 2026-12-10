@@ -1,0 +1,45 @@
+{
+  "rank": "S",
+  "reward_xp": 1105,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 2
+    },
+    {
+      "item": "livingadventurers:guild_seal",
+      "count": 1
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:frost_bear"
+      ],
+      "count": 1
+    },
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:storm_wolf"
+      ],
+      "count": 1
+    },
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:soul_stag"
+      ],
+      "count": 1
+    },
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:flame_phoenix"
+      ],
+      "count": 1
+    }
+  ]
+}

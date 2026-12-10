@@ -1,0 +1,24 @@
+{
+  "rank": "S",
+  "reward_xp": 1645,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 4
+    },
+    {
+      "item": "livingadventurers:guild_seal",
+      "count": 1
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "fetch",
+      "targets": [
+        "minecraft:beacon"
+      ],
+      "count": 1
+    }
+  ]
+}

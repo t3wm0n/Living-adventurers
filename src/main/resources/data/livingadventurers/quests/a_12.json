@@ -1,0 +1,33 @@
+{
+  "rank": "A",
+  "reward_xp": 900,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 8
+    },
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 3
+    }
+  ],
+  "type": "journey",
+  "stages": [
+    {
+      "type": "reach"
+    },
+    {
+      "type": "squad",
+      "target": "alive",
+      "count": 3
+    },
+    {
+      "type": "defend",
+      "target": "minecraft:vindicator",
+      "count": 4
+    },
+    {
+      "type": "escort"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "rank": "C",
+  "reward_xp": 110,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 2
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "kill",
+      "targets": [
+        "livingadventurers:mad_adventurer"
+      ],
+      "count": 1
+    }
+  ]
+}

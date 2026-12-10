@@ -1,0 +1,39 @@
+{
+  "rank": "SSS",
+  "reward_xp": 7000,
+  "rewards": [
+    {
+      "item": "livingadventurers:true_magestone",
+      "count": 10
+    },
+    {
+      "item": "livingadventurers:guild_seal",
+      "count": 3
+    },
+    {
+      "item": "livingadventurers:black_magestone",
+      "count": 4
+    }
+  ],
+  "type": "contract",
+  "objectives": [
+    {
+      "type": "talk",
+      "rank_min": "S",
+      "rank_max": "SSS",
+      "count": 1
+    },
+    {
+      "type": "trade",
+      "count": 8
+    },
+    {
+      "type": "cache",
+      "count": 4
+    },
+    {
+      "type": "errand",
+      "count": 4
+    }
+  ]
+}

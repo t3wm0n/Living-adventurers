@@ -1,0 +1,21 @@
+{
+  "rank": "C",
+  "reward_xp": 180,
+  "rewards": [
+    {
+      "item": "livingadventurers:pure_magestone",
+      "count": 4
+    }
+  ],
+  "type": "journey",
+  "stages": [
+    {
+      "type": "reach"
+    },
+    {
+      "type": "defend",
+      "target": "minecraft:pillager",
+      "count": 3
+    }
+  ]
+}
