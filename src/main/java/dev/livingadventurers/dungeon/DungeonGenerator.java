@@ -136,15 +136,17 @@ final class DungeonGenerator {
     }
 
     private void clear() {
-        AABB box = new AABB(ox - 2, FLOOR - 4, oz - 2, ox + DungeonLayout.WIDTH + 2, MAX_Y + 1, oz + DungeonLayout.DEPTH + 2);
-        for (Entity entity : level.getEntitiesOfClass(Entity.class, box,
-                e -> !(e instanceof Player) && !(e instanceof net.minecraft.world.entity.item.ItemEntity))) entity.discard();
+        AABB box = new AABB(ox - 2, FLOOR - 8, oz - 2, ox + DungeonLayout.WIDTH + 2, MAX_Y + 2, oz + DungeonLayout.DEPTH + 2);
+        for (Entity entity : level.getEntitiesOfClass(Entity.class, box, e -> !(e instanceof Player))) entity.discard();
         int x0 = ox - 1, x1 = ox + DungeonLayout.WIDTH, z0 = oz - 1, z1 = oz + DungeonLayout.DEPTH;
-        // Block entities go first, otherwise breaking chests drops their contents on the floor.
+        // Empty and remove block entities first so chests never spill contents onto the floor.
         for (int cx = x0 >> 4; cx <= x1 >> 4; cx++) {
             for (int cz = z0 >> 4; cz <= z1 >> 4; cz++) {
                 for (BlockPos pos : new ArrayList<>(level.getChunk(cx, cz).getBlockEntitiesPos())) {
-                    if (pos.getX() >= x0 && pos.getX() <= x1 && pos.getZ() >= z0 && pos.getZ() <= z1 && pos.getY() >= FLOOR - 7) level.removeBlockEntity(pos);
+                    if (pos.getX() >= x0 && pos.getX() <= x1 && pos.getZ() >= z0 && pos.getZ() <= z1 && pos.getY() >= FLOOR - 7) {
+                        net.minecraft.world.Clearable.tryClear(level.getBlockEntity(pos));
+                        level.removeBlockEntity(pos);
+                    }
                 }
             }
         }
@@ -157,6 +159,11 @@ final class DungeonGenerator {
                     if (!level.getBlockState(cursor).isAir()) set(cursor.immutable(), air);
                 }
             }
+        }
+        // Second sweep catches any item drops popped off by block removal.
+        for (Entity entity : level.getEntitiesOfClass(Entity.class, box,
+                e -> e instanceof net.minecraft.world.entity.item.ItemEntity || e instanceof net.minecraft.world.entity.ExperienceOrb)) {
+            entity.discard();
         }
     }
 
@@ -311,7 +318,7 @@ final class DungeonGenerator {
 
     private void spawnBoss() {
         BlockPos c = DungeonLayout.arenaCenter(plot);
-        Mob boss = (plot.boss() == 3 ? ModRegistry.ABYSSAL_CORE_SLIME.get() : plot.boss() == 2 ? ModRegistry.BONE_DEMON.get() : plot.boss() == 1 ? ModRegistry.BABA_YAGA_HUT.get() : ModRegistry.KEEPER.get()).create(level);
+        Mob boss = (plot.boss() == 4 ? ModRegistry.COSMIC_HUNTER.get() : plot.boss() == 3 ? ModRegistry.ABYSSAL_CORE_SLIME.get() : plot.boss() == 2 ? ModRegistry.BONE_DEMON.get() : plot.boss() == 1 ? ModRegistry.BABA_YAGA_HUT.get() : ModRegistry.KEEPER.get()).create(level);
         if (boss == null) return;
         double hard = tier >= 2 ? 1.5 : 1.0;
         scale(boss, (1.0 + 0.35 * tier) * hard, (1.0 + 0.12 * tier) * hard);

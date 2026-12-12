@@ -35,7 +35,8 @@
       "targets": [
         "livingadventurers:core_furnace"
       ],
-      "count": 1
+      "count": 1,
+      "consume": false
     },
     {
       "type": "fetch",
@@ -46,7 +47,8 @@
         "livingadventurers:soul_core_block",
         "livingadventurers:arcane_core_block"
       ],
-      "count": 2
+      "count": 2,
+      "consume": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HIH",
+    "IHI",
+    "HIH"
+  ],
+  "key": {
+    "H": {
+      "item": "livingadventurers:chrome_ingot"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:core_furnace_casing",
+    "count": 8
+  }
+}

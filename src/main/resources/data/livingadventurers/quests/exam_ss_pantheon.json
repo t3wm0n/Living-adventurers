@@ -40,7 +40,8 @@
         "livingadventurers:cleansed_void_pickaxe",
         "livingadventurers:cleansed_sinful_talisman"
       ],
-      "count": 1
+      "count": 1,
+      "consume": false
     }
   ]
 }

@@ -29,7 +29,8 @@ public class RangedCombatGoal extends Goal {
     @Override
     public boolean canUse() {
         LivingEntity target = self.getTarget();
-        return self.style() == style && !self.isDrinking() && target != null && target.isAlive();
+        return self.style() == style && !self.isDrinking() && !dev.livingadventurers.compat.mrpg.MobSpells.isCasting(self)
+                && target != null && target.isAlive();
     }
 
     @Override

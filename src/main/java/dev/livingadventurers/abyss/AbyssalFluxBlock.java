@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -34,11 +35,12 @@ import org.jetbrains.annotations.Nullable;
 public class AbyssalFluxBlock extends BaseEntityBlock {
     public static final MapCodec<AbyssalFluxBlock> CODEC = simpleCodec(AbyssalFluxBlock::new);
     public static final IntegerProperty CHARGES = IntegerProperty.create("charges", 0, 5);
+    public static final BooleanProperty ANIMATING = BooleanProperty.create("animating");
     public static final int MAX_CHARGES = 5;
 
     public AbyssalFluxBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(CHARGES, MAX_CHARGES));
+        registerDefaultState(stateDefinition.any().setValue(CHARGES, MAX_CHARGES).setValue(ANIMATING, false));
     }
 
     @Override
@@ -48,17 +50,17 @@ public class AbyssalFluxBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
-        builder.add(CHARGES);
+        builder.add(CHARGES, ANIMATING);
     }
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
+        return state.getValue(ANIMATING) ? RenderShape.INVISIBLE : RenderShape.MODEL;
     }
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return Shapes.block();
+        return state.getValue(ANIMATING) ? Shapes.empty() : Shapes.block();
     }
 
     @Override
@@ -78,6 +80,7 @@ public class AbyssalFluxBlock extends BaseEntityBlock {
 
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+        if (state.getValue(ANIMATING)) return;
         double slow = state.getValue(CHARGES) > 0 ? 0.7 : 0.85;
         entity.makeStuckInBlock(state, new Vec3(slow, slow, slow));
     }
@@ -97,7 +100,7 @@ public class AbyssalFluxBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof AbyssalFluxBlockEntity be)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (state.getValue(ANIMATING) || !(level.getBlockEntity(pos) instanceof AbyssalFluxBlockEntity be)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         int charges = state.getValue(CHARGES);
         if (stack.is(AbyssRegistry.ICHOR.get())) {
             if (charges >= MAX_CHARGES) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -131,7 +134,7 @@ public class AbyssalFluxBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(level.getBlockEntity(pos) instanceof AbyssalFluxBlockEntity be) || be.stored().isEmpty() || be.locked()) return InteractionResult.PASS;
+        if (state.getValue(ANIMATING) || !(level.getBlockEntity(pos) instanceof AbyssalFluxBlockEntity be) || be.stored().isEmpty() || be.locked()) return InteractionResult.PASS;
         if (!level.isClientSide) {
             ItemStack out = be.take();
             if (!player.getInventory().add(out)) player.drop(out, false);

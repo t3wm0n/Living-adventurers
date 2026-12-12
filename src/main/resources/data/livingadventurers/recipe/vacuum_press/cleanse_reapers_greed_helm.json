@@ -1,0 +1,17 @@
+{
+  "type": "livingadventurers:vacuum_press",
+  "center_block": "livingadventurers:eternal_block",
+  "reagents": [
+    {
+      "item": "livingadventurers:reapers_greed_helm"
+    },
+    {
+      "item": "livingadventurers:bone_demon_heart"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:cleansed_reapers_greed_helm",
+    "count": 1
+  },
+  "processing_ticks": 200
+}

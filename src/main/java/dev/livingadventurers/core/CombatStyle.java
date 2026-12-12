@@ -10,8 +10,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public enum CombatStyle implements StringRepresentable {
-    WARRIOR(40), ARCHER(22), MAGE(12), PALADIN(8), PRIEST(6), ASSASSIN(7), BARD(3), DARK_MAGE(4),
-    BERSERKER(8), WITCHER(2), AIR_MAGE(5), WATER_MAGE(5), EARTH_MAGE(5);
+    WARRIOR(40), ARCHER(22), MAGE(0), PALADIN(8), PRIEST(6), ASSASSIN(7), BARD(3), DARK_MAGE(4),
+    BERSERKER(8), WITCHER(2), AIR_MAGE(4), WATER_MAGE(4), EARTH_MAGE(4),
+    FIRE_MAGE(5), FROST_MAGE(5), ARCANE_MAGE(5), LIGHTNING_MAGE(4);
 
     public static final Codec<CombatStyle> CODEC = StringRepresentable.fromEnum(CombatStyle::values);
 
@@ -31,11 +32,33 @@ public enum CombatStyle implements StringRepresentable {
     }
 
     public boolean caster() {
-        return this == MAGE || this == PRIEST || this == BARD || this == DARK_MAGE || elemental();
+        return mage() || this == PRIEST || this == BARD;
+    }
+
+    public boolean mage() {
+        return this == MAGE || this == FIRE_MAGE || this == FROST_MAGE || this == ARCANE_MAGE
+                || this == LIGHTNING_MAGE || this == DARK_MAGE || elemental();
     }
 
     public boolean elemental() {
         return this == AIR_MAGE || this == WATER_MAGE || this == EARTH_MAGE;
+    }
+
+    /** The single fixed magic school of this style (empty for non-casters). */
+    public String school() {
+        return switch (this) {
+            case FIRE_MAGE -> "fire";
+            case FROST_MAGE -> "frost";
+            case ARCANE_MAGE, MAGE -> "arcane";
+            case LIGHTNING_MAGE -> "lightning";
+            case AIR_MAGE -> "air";
+            case WATER_MAGE -> "water";
+            case EARTH_MAGE -> "earth";
+            case DARK_MAGE -> "soul";
+            case PRIEST -> "healing";
+            case BARD -> "arcane";
+            default -> "";
+        };
     }
 
     private static boolean hasMod(String part) {
@@ -44,12 +67,14 @@ public enum CombatStyle implements StringRepresentable {
 
     /** The RPG Series classes only appear naturally when their mod is installed. */
     public boolean available() {
+        if (this == MAGE) return false;
         if (Config.STYLES_WITHOUT_MODS.get()) return true;
         ModList mods = ModList.get();
         return switch (this) {
             case PALADIN, PRIEST -> mods.isLoaded("paladins");
             case ASSASSIN -> mods.isLoaded("rogues");
             case BARD, DARK_MAGE -> mods.isLoaded("spell_engine");
+            case LIGHTNING_MAGE -> mods.isLoaded("spell_engine") || mods.isLoaded("mrpg_lib") || hasMod("elemental");
             case BERSERKER -> hasMod("berserker");
             case WITCHER -> hasMod("witcher");
             case AIR_MAGE, WATER_MAGE, EARTH_MAGE -> hasMod("elemental");
@@ -66,11 +91,12 @@ public enum CombatStyle implements StringRepresentable {
         List<CombatStyle> pool = new ArrayList<>();
         int total = 0;
         for (CombatStyle style : values()) {
-            if (style.available() && (style != WITCHER || rank.atLeast(AdventurerRank.SS))) {
+            if (style.weight > 0 && style.available() && (style != WITCHER || rank.atLeast(AdventurerRank.SS))) {
                 pool.add(style);
                 total += style.weight;
             }
         }
+        if (total <= 0) return WARRIOR;
         int roll = random.nextInt(total);
         for (CombatStyle style : pool) {
             roll -= style.weight;

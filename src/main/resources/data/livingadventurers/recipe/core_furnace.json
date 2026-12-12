@@ -4,7 +4,7 @@
   "pattern": [
     "FTF",
     "HHH",
-    "F F"
+    "FCF"
   ],
   "key": {
     "F": {
@@ -15,6 +15,9 @@
     },
     "H": {
       "item": "livingadventurers:hut_hearth"
+    },
+    "C": {
+      "item": "livingadventurers:core_furnace_casing"
     }
   },
   "result": {

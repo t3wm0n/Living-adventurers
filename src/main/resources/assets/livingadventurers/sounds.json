@@ -2,9 +2,9 @@
   "journal.open": {
     "sounds": [
       {
-        "name": "livingadventurers:journal/open",
+        "name": "livingadventurers:journal/close",
         "volume": 0.9,
-        "pitch": 1.0
+        "pitch": 1.15
       }
     ],
     "subtitle": "subtitles.livingadventurers.journal_open"

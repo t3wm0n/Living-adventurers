@@ -35,13 +35,17 @@ public final class DungeonLayout {
     public static int arenaSize(DungeonData.Plot plot) {
         return switch (plot.boss()) {
             case 1 -> 29;
-            case 2, 3 -> 31;
+            case 2, 3, 4 -> 31;
             default -> ARENA_SIZE;
         };
     }
 
     public static int arenaHeight(DungeonData.Plot plot) {
-        return plot.boss() == 0 ? 12 : 11;
+        return switch (plot.boss()) {
+            case 0 -> 12;
+            case 4 -> 13;
+            default -> 11;
+        };
     }
 
     public static BlockPos arenaCenter(DungeonData.Plot plot) {

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FCF",
+    "CHC",
+    "FCF"
+  ],
+  "key": {
+    "F": {
+      "item": "livingadventurers:flame_core_block"
+    },
+    "C": {
+      "item": "livingadventurers:core_furnace_casing"
+    },
+    "H": {
+      "item": "livingadventurers:hut_hearth"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:furnace_volcano",
+    "count": 1
+  }
+}

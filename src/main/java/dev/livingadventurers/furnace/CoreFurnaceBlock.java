@@ -3,8 +3,7 @@ package dev.livingadventurers.furnace;
 import com.mojang.serialization.MapCodec;
 import dev.livingadventurers.ModRegistry;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.util.RandomSource;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -30,10 +29,11 @@ public class CoreFurnaceBlock extends BaseEntityBlock {
     public static final MapCodec<CoreFurnaceBlock> CODEC = simpleCodec(CoreFurnaceBlock::new);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
+    public static final BooleanProperty FORMED = FurnacePartBlock.FORMED;
 
     public CoreFurnaceBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, net.minecraft.core.Direction.NORTH).setValue(LIT, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, net.minecraft.core.Direction.NORTH).setValue(LIT, false).setValue(FORMED, false));
     }
 
     @Override
@@ -43,17 +43,17 @@ public class CoreFurnaceBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, LIT);
+        builder.add(FACING, LIT, FORMED);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite()).setValue(LIT, false);
+        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite()).setValue(LIT, false).setValue(FORMED, false);
     }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
+        return state.getValue(FORMED) ? RenderShape.INVISIBLE : RenderShape.MODEL;
     }
 
     @Nullable
@@ -69,8 +69,20 @@ public class CoreFurnaceBlock extends BaseEntityBlock {
     }
 
     @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (!level.isClientSide() && !state.is(oldState.getBlock()) && level.getBlockEntity(pos) instanceof CoreFurnaceBlockEntity be) {
+            be.recount(level);
+        }
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof CoreFurnaceBlockEntity be) player.openMenu(be);
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof CoreFurnaceBlockEntity be) {
+            be.recount(level);
+            if (be.formed()) player.openMenu(be);
+            else player.displayClientMessage(Component.translatable("msg.livingadventurers.furnace.incomplete"), true);
+        }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }
 
@@ -78,20 +90,8 @@ public class CoreFurnaceBlock extends BaseEntityBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof CoreFurnaceBlockEntity be) {
             Containers.dropContents(level, pos, be.container());
+            be.setPartsFormed(level, false);
         }
         super.onRemove(state, level, pos, newState, moved);
-    }
-
-    @Override
-    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (!state.getValue(LIT)) return;
-        if (random.nextInt(3) == 0) {
-            level.addParticle(ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.6,
-                    pos.getY() + 1.05, pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.6, 0, 0.04, 0);
-        }
-        if (random.nextInt(4) == 0) {
-            level.addParticle(ParticleTypes.FLAME, pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.8,
-                    pos.getY() + 1.0, pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.8, 0, 0.03, 0);
-        }
     }
 }

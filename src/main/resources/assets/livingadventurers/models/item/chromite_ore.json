@@ -1,3 +1,6 @@
 {
-  "parent": "livingadventurers:block/chromite_ore"
+ "parent": "minecraft:block/cube_all",
+ "textures": {
+  "all": "livingadventurers:block/chromite_ore"
+ }
 }

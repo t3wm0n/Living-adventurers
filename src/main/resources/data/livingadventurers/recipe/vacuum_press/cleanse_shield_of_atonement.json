@@ -1,0 +1,17 @@
+{
+  "type": "livingadventurers:vacuum_press",
+  "center_block": "livingadventurers:eternal_block",
+  "reagents": [
+    {
+      "item": "livingadventurers:shield_of_atonement"
+    },
+    {
+      "item": "livingadventurers:bone_demon_heart"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:cleansed_shield_of_atonement",
+    "count": 1
+  },
+  "processing_ticks": 200
+}

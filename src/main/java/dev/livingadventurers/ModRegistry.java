@@ -172,6 +172,40 @@ public final class ModRegistry {
             ENTITIES.register("ward_crystal", () -> EntityType.Builder.<WardCrystal>of(WardCrystal::new, MobCategory.MISC)
                     .sized(2.0F, 2.0F).clientTrackingRange(16).fireImmune().build(ID + ":ward_crystal"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<dev.livingadventurers.mob.CosmicHunterEntity>> COSMIC_HUNTER =
+            ENTITIES.register("cosmic_hunter", () -> EntityType.Builder.of(dev.livingadventurers.mob.CosmicHunterEntity::new, MobCategory.MONSTER)
+                    .sized(0.9F, 2.6F).clientTrackingRange(16).fireImmune().build(ID + ":cosmic_hunter"));
+    public static final DeferredItem<DeferredSpawnEggItem> COSMIC_HUNTER_EGG = ITEMS.register("cosmic_hunter_spawn_egg",
+            () -> new DeferredSpawnEggItem(COSMIC_HUNTER, 0x1A1030, 0x8A3CFF, new Item.Properties()));
+
+    public static final DeferredItem<Item> SINGULARITY_CORE = ITEMS.register("singularity_core",
+            () -> new Item(new Item.Properties().rarity(Rarity.EPIC).fireResistant()) {
+                @Override
+                public boolean isFoil(ItemStack stack) {
+                    return true;
+                }
+            });
+    public static final DeferredItem<Item> VOID_ALLOY_PLATE = ITEMS.register("void_alloy_plate",
+            () -> new Item(new Item.Properties().rarity(Rarity.RARE).fireResistant()));
+    public static final DeferredItem<Item> RIFT_MICROCHIP = ITEMS.register("rift_microchip",
+            () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
+
+    // ---- curios charms ----
+    public static final DeferredItem<dev.livingadventurers.item.CharmItem> KEEPER_HEAD_CHARM = ITEMS.register("keeper_head_charm",
+            () -> new dev.livingadventurers.item.CharmItem("keeper_head_charm"));
+    public static final DeferredItem<dev.livingadventurers.item.CharmItem> DEMON_HEART_CHARM = ITEMS.register("demon_heart_charm",
+            () -> new dev.livingadventurers.item.CharmItem("demon_heart_charm"));
+    public static final DeferredItem<dev.livingadventurers.item.CharmItem> OAK_ROOT_CHARM = ITEMS.register("oak_root_charm",
+            () -> new dev.livingadventurers.item.CharmItem("oak_root_charm"));
+    public static final DeferredItem<dev.livingadventurers.item.CharmItem> SWAMP_SILT_CHARM = ITEMS.register("swamp_silt_charm",
+            () -> new dev.livingadventurers.item.CharmItem("swamp_silt_charm"));
+    public static final DeferredItem<dev.livingadventurers.item.CharmItem> WOLF_CLAW_CHARM = ITEMS.register("wolf_claw_charm",
+            () -> new dev.livingadventurers.item.CharmItem("wolf_claw_charm"));
+    public static final DeferredItem<dev.livingadventurers.item.CharmItem> WATER_TEAR_CHARM = ITEMS.register("water_tear_charm",
+            () -> new dev.livingadventurers.item.CharmItem("water_tear_charm"));
+    public static final DeferredItem<dev.livingadventurers.item.CharmItem> TRAVELER_DUST_CHARM = ITEMS.register("traveler_dust_charm",
+            () -> new dev.livingadventurers.item.CharmItem("traveler_dust_charm"));
+
     // ---- bone demon ----
     public static final DeferredHolder<EntityType<?>, EntityType<BoneDemonEntity>> BONE_DEMON =
             ENTITIES.register("bone_demon", () -> EntityType.Builder.of(BoneDemonEntity::new, MobCategory.MISC)
@@ -255,8 +289,23 @@ public final class ModRegistry {
             () -> new dev.livingadventurers.furnace.CoreBlockItem(SOUL_CORE_BLOCK.get(), new Item.Properties().rarity(Rarity.RARE), "soul"));
     public static final DeferredItem<BlockItem> ARCANE_CORE_BLOCK_ITEM = ITEMS.register("arcane_core_block",
             () -> new dev.livingadventurers.furnace.CoreBlockItem(ARCANE_CORE_BLOCK.get(), new Item.Properties().rarity(Rarity.RARE), "arcane"));
+    private static BlockBehaviour.Properties furnacePart() {
+        return BlockBehaviour.Properties.of().strength(5.0F, 8.0F).requiresCorrectToolForDrops().sound(SoundType.METAL)
+                .noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK);
+    }
+    public static final DeferredBlock<dev.livingadventurers.furnace.FurnacePartBlock> CORE_FURNACE_CASING = BLOCKS.registerBlock("core_furnace_casing", dev.livingadventurers.furnace.FurnacePartBlock::new, furnacePart());
+    public static final DeferredBlock<dev.livingadventurers.furnace.FurnacePartBlock> FURNACE_INPUT_VALVE = BLOCKS.registerBlock("furnace_input_valve", dev.livingadventurers.furnace.FurnacePartBlock::new, furnacePart());
+    public static final DeferredBlock<dev.livingadventurers.furnace.FurnacePartBlock> FURNACE_OUTPUT_VALVE = BLOCKS.registerBlock("furnace_output_valve", dev.livingadventurers.furnace.FurnacePartBlock::new, furnacePart());
+    public static final DeferredBlock<dev.livingadventurers.furnace.FurnacePartBlock> FURNACE_HEAT_VENT = BLOCKS.registerBlock("furnace_heat_vent", dev.livingadventurers.furnace.FurnacePartBlock::new, furnacePart());
+    public static final DeferredBlock<dev.livingadventurers.furnace.FurnacePartBlock> FURNACE_VOLCANO = BLOCKS.registerBlock("furnace_volcano", dev.livingadventurers.furnace.FurnacePartBlock::new, furnacePart().lightLevel(s -> 9));
+    public static final DeferredItem<BlockItem> CORE_FURNACE_CASING_ITEM = ITEMS.registerSimpleBlockItem(CORE_FURNACE_CASING, new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<BlockItem> FURNACE_INPUT_VALVE_ITEM = ITEMS.registerSimpleBlockItem(FURNACE_INPUT_VALVE, new Item.Properties().rarity(Rarity.RARE));
+    public static final DeferredItem<BlockItem> FURNACE_OUTPUT_VALVE_ITEM = ITEMS.registerSimpleBlockItem(FURNACE_OUTPUT_VALVE, new Item.Properties().rarity(Rarity.RARE));
+    public static final DeferredItem<BlockItem> FURNACE_HEAT_VENT_ITEM = ITEMS.registerSimpleBlockItem(FURNACE_HEAT_VENT, new Item.Properties().rarity(Rarity.RARE));
+    public static final DeferredItem<BlockItem> FURNACE_VOLCANO_ITEM = ITEMS.registerSimpleBlockItem(FURNACE_VOLCANO, new Item.Properties().rarity(Rarity.EPIC));
     public static final DeferredBlock<CoreFurnaceBlock> CORE_FURNACE = BLOCKS.registerBlock("core_furnace", CoreFurnaceBlock::new,
             BlockBehaviour.Properties.of().strength(5.0F, 8.0F).requiresCorrectToolForDrops().sound(SoundType.METAL)
+                    .noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
                     .lightLevel(s -> s.getValue(CoreFurnaceBlock.LIT) ? 13 : 0));
     public static final DeferredItem<BlockItem> CORE_FURNACE_ITEM = ITEMS.registerSimpleBlockItem(CORE_FURNACE, new Item.Properties().rarity(Rarity.EPIC));
     public static final DeferredHolder<net.minecraft.world.level.block.entity.BlockEntityType<?>, net.minecraft.world.level.block.entity.BlockEntityType<CoreFurnaceBlockEntity>> CORE_FURNACE_BE =
@@ -287,6 +336,8 @@ public final class ModRegistry {
             () -> new dev.livingadventurers.alchemy.GrannyElixir(new Item.Properties().rarity(Rarity.EPIC).stacksTo(16)));
     public static final DeferredBlock<dev.livingadventurers.alchemy.GrannyCauldron> GRANNY_CAULDRON = BLOCKS.registerBlock("granny_cauldron",
             dev.livingadventurers.alchemy.GrannyCauldron::new, BlockBehaviour.Properties.of().strength(2.0F).noOcclusion().sound(SoundType.METAL));
+    public static final DeferredHolder<net.minecraft.world.effect.MobEffect, dev.livingadventurers.item.BleedingEffect> BLEEDING =
+            EFFECTS.register("bleeding", dev.livingadventurers.item.BleedingEffect::new);
     public static final DeferredHolder<net.minecraft.world.effect.MobEffect, dev.livingadventurers.alchemy.GrannyEffects.Marker> GRANNY_IMMUNITY =
             EFFECTS.register("granny_immunity", () -> new dev.livingadventurers.alchemy.GrannyEffects.Marker(0x7BE0A8));
     public static final DeferredHolder<net.minecraft.world.effect.MobEffect, dev.livingadventurers.alchemy.GrannyEffects.Marker> GRANNY_WARD =
@@ -357,12 +408,12 @@ public final class ModRegistry {
             () -> new EternalSword(EternalTier.INSTANCE, eternal().attributes(SwordItem.createAttributes(EternalTier.INSTANCE, 7, -2.4F))));
     public static final DeferredItem<EternalPickaxe> ETERNAL_PICKAXE = ITEMS.register("eternal_pickaxe",
             () -> new EternalPickaxe(EternalTier.INSTANCE, eternal().attributes(PickaxeItem.createAttributes(EternalTier.INSTANCE, 1.0F, -2.8F))));
-    public static final DeferredItem<AxeItem> ETERNAL_AXE = ITEMS.register("eternal_axe",
-            () -> new AxeItem(EternalTier.INSTANCE, eternal().attributes(AxeItem.createAttributes(EternalTier.INSTANCE, 5.0F, -3.0F))));
-    public static final DeferredItem<ShovelItem> ETERNAL_SHOVEL = ITEMS.register("eternal_shovel",
-            () -> new ShovelItem(EternalTier.INSTANCE, eternal().attributes(ShovelItem.createAttributes(EternalTier.INSTANCE, 1.5F, -3.0F))));
-    public static final DeferredItem<HoeItem> ETERNAL_HOE = ITEMS.register("eternal_hoe",
-            () -> new HoeItem(EternalTier.INSTANCE, eternal().attributes(HoeItem.createAttributes(EternalTier.INSTANCE, -4.0F, 0.0F))));
+    public static final DeferredItem<dev.livingadventurers.item.EternalAxe> ETERNAL_AXE = ITEMS.register("eternal_axe",
+            () -> new dev.livingadventurers.item.EternalAxe(EternalTier.INSTANCE, eternal().attributes(AxeItem.createAttributes(EternalTier.INSTANCE, 5.0F, -3.0F))));
+    public static final DeferredItem<dev.livingadventurers.item.EternalShovel> ETERNAL_SHOVEL = ITEMS.register("eternal_shovel",
+            () -> new dev.livingadventurers.item.EternalShovel(EternalTier.INSTANCE, eternal().attributes(ShovelItem.createAttributes(EternalTier.INSTANCE, 1.5F, -3.0F))));
+    public static final DeferredItem<dev.livingadventurers.item.EternalHoe> ETERNAL_HOE = ITEMS.register("eternal_hoe",
+            () -> new dev.livingadventurers.item.EternalHoe(EternalTier.INSTANCE, eternal().attributes(HoeItem.createAttributes(EternalTier.INSTANCE, -4.0F, 0.0F))));
     public static final DeferredItem<EternalArmor> ETERNAL_HELMET = ITEMS.register("eternal_helmet",
             () -> new EternalArmor(ETERNAL_ARMOR, ArmorItem.Type.HELMET, eternalArmor(ArmorItem.Type.HELMET)));
     public static final DeferredItem<EternalArmor> ETERNAL_CHESTPLATE = ITEMS.register("eternal_chestplate",

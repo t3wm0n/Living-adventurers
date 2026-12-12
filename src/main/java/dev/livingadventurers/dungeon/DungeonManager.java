@@ -47,7 +47,7 @@ public final class DungeonManager {
             if (!tag.equals(current)) return true;
             tagged = true;
         }
-        return !tagged && (entity instanceof KeeperEntity || entity instanceof BabaYagaHutEntity || entity instanceof BoneDemonEntity || entity instanceof AbyssalCoreSlimeEntity || entity instanceof AbyssalCoreEntity || entity instanceof WardCrystal);
+        return !tagged && (entity instanceof KeeperEntity || entity instanceof BabaYagaHutEntity || entity instanceof BoneDemonEntity || entity instanceof AbyssalCoreSlimeEntity || entity instanceof AbyssalCoreEntity || entity instanceof dev.livingadventurers.mob.CosmicHunterEntity || entity instanceof WardCrystal);
     }
 
     public static void use(ServerPlayer player, AdventurerRank rank) {
@@ -108,7 +108,11 @@ public final class DungeonManager {
 
     public static void leave(ServerPlayer player) {
         MinecraftServer server = player.server;
-        DungeonData.Return back = DungeonData.get(server).takeReturn(player.getUUID());
+        ServerLevel fromLevel = player.serverLevel();
+        BlockPos fromPos = player.blockPosition();
+        DungeonData data = DungeonData.get(server);
+        DungeonData.Plot leftPlot = fromLevel.dimension() == DUNGEON ? data.plotAt(fromPos) : null;
+        DungeonData.Return back = data.takeReturn(player.getUUID());
         ServerLevel level = server.overworld();
         BlockPos pos = level.getSharedSpawnPos();
         if (back != null) {
@@ -119,6 +123,21 @@ public final class DungeonManager {
             }
         }
         player.teleportTo(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, player.getYRot(), 0.0F);
+        if (leftPlot != null && leftPlot.cleared && playersIn(fromLevel, leftPlot).isEmpty()) {
+            clearDrops(fromLevel, leftPlot);
+        }
+    }
+
+    static void clearDrops(ServerLevel level, DungeonData.Plot plot) {
+        AABB area = box(plot);
+        for (net.minecraft.world.entity.item.ItemEntity item : level.getEntitiesOfClass(
+                net.minecraft.world.entity.item.ItemEntity.class, area)) {
+            item.discard();
+        }
+        for (net.minecraft.world.entity.ExperienceOrb orb : level.getEntitiesOfClass(
+                net.minecraft.world.entity.ExperienceOrb.class, area)) {
+            orb.discard();
+        }
     }
 
     /** Once a second: brings back anyone who ended up outside a plot or fell into the void. */
@@ -139,7 +158,7 @@ public final class DungeonManager {
 
     // ---- victory ----
 
-    static void onBossDeath(net.minecraft.world.entity.Mob keeper, ServerLevel level) {
+    public static void onBossDeath(net.minecraft.world.entity.Mob keeper, ServerLevel level) {
         DungeonData data = DungeonData.get(level.getServer());
         DungeonData.Plot plot = data.plotAt(keeper.blockPosition());
         if (plot == null) return;
@@ -151,10 +170,18 @@ public final class DungeonManager {
         level.setBlock(center, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, net.minecraft.core.Direction.SOUTH), 3);
         net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, level.random, center,
                 ResourceKey.create(Registries.LOOT_TABLE, LivingAdventurers.id("chests/dungeon_boss")));
+        List<ServerPlayer> participants = playersIn(level, plot);
+        ServerPlayer opener = keeper.getKillCredit() instanceof ServerPlayer killer && participants.contains(killer)
+                ? killer : participants.isEmpty() ? null : participants.get(0);
         int rank = DungeonRank.index(plot.rank);
         if (level.getBlockEntity(center) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
+            chest.unpackLootTable(opener);
             List<ItemStack> unique = new java.util.ArrayList<>();
-            if (keeper instanceof AbyssalCoreSlimeEntity) {
+            if (keeper instanceof dev.livingadventurers.mob.CosmicHunterEntity) {
+                unique.add(new ItemStack(ModRegistry.SINGULARITY_CORE.get()));
+                unique.add(new ItemStack(ModRegistry.VOID_ALLOY_PLATE.get(), 2 + rank / 2));
+                unique.add(new ItemStack(ModRegistry.RIFT_MICROCHIP.get(), 1 + rank / 2));
+            } else if (keeper instanceof AbyssalCoreSlimeEntity) {
                 unique.add(new ItemStack(ModRegistry.ABYSSAL_HEART.get()));
                 unique.add(new ItemStack(ModRegistry.ABYSSAL_SHARD.get(), 2 + rank / 2));
             } else if (keeper instanceof BoneDemonEntity) {
@@ -181,7 +208,7 @@ public final class DungeonManager {
         }
         buildExit(level, plot, rank);
         long cooldown = Config.DUNGEON_REWARD_COOLDOWN.get() * 1200L;
-        for (ServerPlayer player : playersIn(level, plot)) {
+        for (ServerPlayer player : participants) {
             QuestManager.onDungeonCleared(player, plot.rank, net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(keeper.getType()).toString());
             QuestManager.popup(player, net.minecraft.network.chat.Component.translatable("title.livingadventurers.dungeon_cleared").withStyle(net.minecraft.ChatFormatting.GOLD, net.minecraft.ChatFormatting.BOLD),
                     net.minecraft.network.chat.Component.literal("✦ " + plot.rank + " ✦").withStyle(net.minecraft.ChatFormatting.AQUA));
@@ -222,14 +249,14 @@ public final class DungeonManager {
     }
 
     @Nullable
-    static DungeonData.Plot plotOf(net.minecraft.world.entity.Entity keeper) {
+    public static DungeonData.Plot plotOf(net.minecraft.world.entity.Entity keeper) {
         return keeper.level() instanceof ServerLevel level ? DungeonData.get(level.getServer()).plotAt(keeper.blockPosition()) : null;
     }
 
-    static final int BOSS_COUNT = 4;
-    /** Boss ids by index: 0 keeper, 1 hut, 2 bone demon, 3 abyssal core slime. */
+    static final int BOSS_COUNT = 5;
+    /** Boss ids by index: 0 keeper, 1 hut, 2 bone demon, 3 abyssal core slime, 4 cosmic hunter. */
     public static final String[] BOSS_IDS = {"livingadventurers:keeper", "livingadventurers:baba_yaga_hut",
-            "livingadventurers:bone_demon", "livingadventurers:abyssal_core_slime"};
+            "livingadventurers:bone_demon", "livingadventurers:abyssal_core_slime", "livingadventurers:cosmic_hunter"};
 
     public static int bossIndex(String id) {
         for (int i = 0; i < BOSS_IDS.length; i++) if (BOSS_IDS[i].equals(id)) return i;
@@ -241,7 +268,7 @@ public final class DungeonManager {
         return switch (DungeonRank.index(rank)) {
             case 0, 1 -> new int[]{0, 1};
             case 2 -> new int[]{1, 2, 3};
-            default -> new int[]{2, 3};
+            default -> new int[]{2, 3, 4};
         };
     }
 

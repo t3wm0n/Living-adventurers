@@ -5,7 +5,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
 
 public final class BoneEvents {
@@ -18,11 +18,13 @@ public final class BoneEvents {
         }
     }
 
-    /** At low health a held bone blade soaks the hit and loses 5 durability per point of damage. */
-    public static void onDamage(LivingIncomingDamageEvent e) {
+    /** At low health a held bone blade soaks post-armor/shield damage and loses 5 durability per point. */
+    public static void onDamage(LivingDamageEvent.Pre e) {
         if (!(e.getEntity() instanceof Player p) || p.level().isClientSide()) return;
         if (e.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
         if (p.getHealth() > p.getMaxHealth() * LOW_HEALTH) return;
+        float amount = e.getNewDamage();
+        if (amount <= 0.0F) return;
         EquipmentSlot slot;
         ItemStack blade;
         if (p.getMainHandItem().is(ModRegistry.BONE_BLADE.get())) {
@@ -34,14 +36,13 @@ public final class BoneEvents {
         } else {
             return;
         }
-        float amount = e.getAmount();
         int cost = (int) Math.ceil(amount * WEAR);
         int left = blade.getMaxDamage() - blade.getDamageValue();
         if (cost <= left) {
-            e.setCanceled(true);
+            e.setNewDamage(0.0F);
             blade.hurtAndBreak(cost, p, slot);
         } else {
-            e.setAmount(amount - left / (float) WEAR);
+            e.setNewDamage(Math.max(0.0F, amount - left / (float) WEAR));
             blade.hurtAndBreak(left, p, slot);
         }
     }

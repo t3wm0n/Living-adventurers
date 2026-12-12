@@ -74,11 +74,18 @@ public class LivingAdventurers {
         NeoForge.EVENT_BUS.addListener(WorldTicker::onServerTick);
         NeoForge.EVENT_BUS.addListener(dev.livingadventurers.entity.HostilityHandler::onJoin);
         NeoForge.EVENT_BUS.addListener(dev.livingadventurers.item.EternalEvents::onDeath);
+        NeoForge.EVENT_BUS.addListener(dev.livingadventurers.item.EternalToolEvents::onDamage);
+        NeoForge.EVENT_BUS.addListener(dev.livingadventurers.item.CharmItem::onTick);
+        NeoForge.EVENT_BUS.addListener(dev.livingadventurers.item.CharmItem::onDamage);
+        NeoForge.EVENT_BUS.addListener(dev.livingadventurers.item.CharmItem::onKill);
+        NeoForge.EVENT_BUS.addListener(dev.livingadventurers.item.CharmItem::onFall);
+        NeoForge.EVENT_BUS.addListener(dev.livingadventurers.item.EternalToolEvents::onDrops);
         NeoForge.EVENT_BUS.addListener(dev.livingadventurers.item.curse.CurseEvents::onDeath);
         NeoForge.EVENT_BUS.addListener(dev.livingadventurers.item.curse.CurseEvents::onDamage);
         NeoForge.EVENT_BUS.addListener(dev.livingadventurers.item.curse.CurseEvents::onXp);
         NeoForge.EVENT_BUS.addListener(dev.livingadventurers.item.curse.CurseEvents::onShieldBlock);
         NeoForge.EVENT_BUS.addListener(dev.livingadventurers.alchemy.GrannyBrew::onItemTick);
+        NeoForge.EVENT_BUS.addListener(dev.livingadventurers.alchemy.GrannyBrew::onBlockBreak);
         NeoForge.EVENT_BUS.addListener(dev.livingadventurers.alchemy.GrannyEffects::onApplicable);
         NeoForge.EVENT_BUS.addListener(dev.livingadventurers.alchemy.GrannyEffects::onDamage);
         dev.livingadventurers.dungeon.DungeonProtection.register();
@@ -87,11 +94,13 @@ public class LivingAdventurers {
         NeoForge.EVENT_BUS.addListener(dev.livingadventurers.item.bone.BoneEvents::onShieldBlock);
         NeoForge.EVENT_BUS.addListener(CampChest::onOpen);
         NeoForge.EVENT_BUS.addListener(CampChest::onClose);
+        NeoForge.EVENT_BUS.addListener(CampChest::onBreak);
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> {
             if (e.getServer().getTickCount() % 20 == 0) {
                 JourneyManager.tick(e.getServer());
                 QuestManager.tick(e.getServer());
                 ExploreManager.tick(e.getServer());
+                dev.livingadventurers.alchemy.GrannyBrew.tick(e.getServer());
                 dev.livingadventurers.dungeon.DungeonManager.tick(e.getServer());
             }
         });
@@ -117,6 +126,7 @@ public class LivingAdventurers {
         event.put(ModRegistry.BABA_YAGA_HUT.get(), dev.livingadventurers.dungeon.BabaYagaHutEntity.createAttributes().build());
         event.put(ModRegistry.ABYSSAL_CORE_SLIME.get(), dev.livingadventurers.dungeon.AbyssalCoreSlimeEntity.createAttributes().build());
         event.put(ModRegistry.ABYSSAL_CORE.get(), dev.livingadventurers.dungeon.AbyssalCoreEntity.createAttributes().build());
+        event.put(ModRegistry.COSMIC_HUNTER.get(), dev.livingadventurers.mob.CosmicHunterEntity.createAttributes().build());
         event.put(ModRegistry.BONE_DEMON.get(), dev.livingadventurers.dungeon.BoneDemonEntity.createAttributes().build());
         event.put(ModRegistry.GUILD_TRADER.get(), GuildmasterEntity.createAttributes().build());
     }

@@ -17,5 +17,6 @@ public final class AbyssClient {
         event.registerEntityRenderer(AbyssRegistry.ICHOR_CLOUD.get(), NoopRenderer::new);
         event.registerBlockEntityRenderer(AbyssRegistry.ETERNAL_CAULDRON_BE.get(), EternalCauldronRenderer::new);
         event.registerBlockEntityRenderer(AbyssRegistry.FLUX_BE.get(), FluxRenderer::new);
+        event.registerBlockEntityRenderer(AbyssRegistry.PRESS_CONTROLLER_BE.get(), PressControllerRenderer::new);
     }
 }

@@ -150,6 +150,11 @@ public class AbyssalCoreEntity extends Mob {
     }
 
     @Override
+    public boolean canBeAffected(net.minecraft.world.effect.MobEffectInstance effect) {
+        return !effect.is(net.minecraft.world.effect.MobEffects.POISON) && super.canBeAffected(effect);
+    }
+
+    @Override
     public void knockback(double strength, double x, double z) {}
 
     @Override

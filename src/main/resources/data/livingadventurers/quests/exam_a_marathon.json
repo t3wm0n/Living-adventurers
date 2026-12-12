@@ -35,7 +35,8 @@
       "targets": [
         "livingadventurers:granny_elixir"
       ],
-      "count": 1
+      "count": 1,
+      "consume": false
     },
     {
       "type": "fetch",

@@ -17,6 +17,7 @@ public class FluxRenderer implements BlockEntityRenderer<AbyssalFluxBlockEntity>
 
     @Override
     public void render(AbyssalFluxBlockEntity be, float partialTick, PoseStack poseStack, MultiBufferSource buffer, int light, int overlay) {
+        if (be.getBlockState().getValue(dev.livingadventurers.abyss.AbyssalFluxBlock.ANIMATING)) return;
         ItemStack stack = be.stored();
         if (stack.isEmpty() || be.getLevel() == null) return;
         float time = be.getLevel().getGameTime() + partialTick;

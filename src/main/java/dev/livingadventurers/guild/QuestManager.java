@@ -254,7 +254,7 @@ public final class QuestManager {
         }
         if (def.type() == QuestDefinition.Type.CONTRACT) {
             for (QuestDefinition.Objective o : def.objectives(active.seed())) {
-                if (o.type() == QuestDefinition.ObjType.FETCH) takeFetch(player, o);
+                if (o.type() == QuestDefinition.ObjType.FETCH && o.consume()) takeFetch(player, o);
             }
             clearTracking(player, def);
         }
@@ -438,7 +438,8 @@ public final class QuestManager {
                     continue;
                 }
                 for (QuestDefinition.Objective o : def.objectives()) {
-                    if (o.type() != QuestDefinition.ObjType.EXPLORE || level.dimension() != net.minecraft.world.level.Level.OVERWORLD
+                    if (o.type() != QuestDefinition.ObjType.EXPLORE || def.stored(active.progress(), o) >= o.count()
+                            || level.dimension() != net.minecraft.world.level.Level.OVERWORLD
                             || (o.surface() && !level.canSeeSky(player.blockPosition()))) continue;
                     String biome = level.getBiome(player.blockPosition()).unwrapKey().map(k -> k.location().toString()).orElse("");
                     var root = player.getPersistentData();

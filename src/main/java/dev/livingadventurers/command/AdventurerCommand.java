@@ -40,7 +40,7 @@ public final class AdventurerCommand {
                 .executes(c -> spawn(c, null))
                 .then(Commands.argument("style", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(
-                                Arrays.stream(CombatStyle.values()).map(CombatStyle::getSerializedName), b))
+                                Arrays.stream(CombatStyle.values()).filter(s -> s != CombatStyle.MAGE).map(CombatStyle::getSerializedName), b))
                         .executes(c -> spawn(c, style(c))))));
 
         root.then(Commands.literal("group").then(rankArgument().executes(c -> {
@@ -142,6 +142,7 @@ public final class AdventurerCommand {
 
     private static CombatStyle style(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         String value = StringArgumentType.getString(context, "style");
+        if (value.equalsIgnoreCase("mage")) return CombatStyle.ARCANE_MAGE;
         for (CombatStyle style : CombatStyle.values()) {
             if (style.getSerializedName().equalsIgnoreCase(value)) return style;
         }

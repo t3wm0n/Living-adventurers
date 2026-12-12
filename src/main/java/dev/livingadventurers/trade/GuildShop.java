@@ -83,16 +83,17 @@ public final class GuildShop {
             }
         }
 
+        long day = player.level().getGameTime() / 24000L;
         for (Good good : goods) {
             if (!rank.atLeast(good.minRank())) continue;
             offers.add(new MerchantOffer(new ItemCost(good.stone().item(), good.price()),
                     good.seal() ? Optional.of(new ItemCost(ModRegistry.GUILD_SEAL.get(), 1)) : Optional.empty(),
-                    dev.livingadventurers.compat.tiers.TiersCompat.apply(new ItemStack(good.item(), good.count()), rank.ordinal(), RandomSource.create(good.item().hashCode() ^ player.getUUID().getLeastSignificantBits())), good.maxUses(), 0, 0.0F));
+                    dev.livingadventurers.compat.tiers.TiersCompat.apply(new ItemStack(good.item(), good.count()), rank.ordinal(),
+                            RandomSource.create(good.item().hashCode() ^ player.getUUID().getLeastSignificantBits() ^ (day * 0x9E3779B97F4A7C15L))), good.maxUses(), 0, 0.0F));
         }
 
         if (role != StaffRole.SMITH) return offers;
         // The same player sees the same gear all day.
-        long day = player.level().getGameTime() / 24000L;
         RandomSource random = RandomSource.create(player.getUUID().getLeastSignificantBits() ^ (day * 0x9E3779B97F4A7C15L));
         GearScanner.Category[] categories = GearScanner.Category.values();
         int pieces = 3 + rank.ordinal() / 2;

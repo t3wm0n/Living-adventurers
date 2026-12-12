@@ -97,6 +97,7 @@ public class AdventurerEntity extends PathfinderMob implements RangedAttackMob, 
     private boolean synced;
     private boolean spellsReady;
     private int realSpells;
+    private boolean loggedFallbackCast;
     private ItemStack spellBook = ItemStack.EMPTY;
     private boolean drinking;
     private int potionCharges = 3;
@@ -223,6 +224,8 @@ public class AdventurerEntity extends PathfinderMob implements RangedAttackMob, 
         syncFromData();
         applyAttributes();
         equip();
+        spellsReady = false;
+        realSpells = 0;
         potionCharges = rank().isBoss() ? 5 : 3;
         offers = null;
         setHealth(getMaxHealth());
@@ -271,12 +274,9 @@ public class AdventurerEntity extends PathfinderMob implements RangedAttackMob, 
     }
 
     private String spellKey() {
-        String key = style().name().toLowerCase(java.util.Locale.ROOT);
-        if (style() == CombatStyle.MAGE) {
-            String item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(getMainHandItem().getItem()).getPath();
-            key = item.contains("fire") ? "mage_fire" : item.contains("frost") ? "mage_frost" : "mage_arcane";
-        }
-        return key;
+        CombatStyle s = style();
+        if (s == CombatStyle.MAGE) return "arcane_mage";
+        return s.getSerializedName();
     }
 
     /** Every adventurer owns a spell book; it shows in the off hand when that is free. */
@@ -284,15 +284,16 @@ public class AdventurerEntity extends PathfinderMob implements RangedAttackMob, 
         if (!(level() instanceof ServerLevel server)) return;
         if (spellBook.isEmpty() && SpellBooks.isBook(getOffhandItem())) spellBook = getOffhandItem().copy();
         if (spellBook.isEmpty()) {
-            String staff = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(getMainHandItem().getItem()).getPath();
             String[] table = SPELLS.get(spellKey());
-            spellBook = SpellBooks.create(server, style(), staff, 2 + rank().ordinal(), random,
+            spellBook = SpellBooks.create(server, style(), getMainHandItem(), 2 + rank().ordinal(), random,
                     table == null ? java.util.List.of() : java.util.Arrays.asList(table));
         }
         if (!spellBook.isEmpty() && getOffhandItem().isEmpty()) {
             setItemSlot(EquipmentSlot.OFFHAND, spellBook.copy());
             setDropChance(EquipmentSlot.OFFHAND, 0.05F);
         }
+        LivingAdventurers.LOGGER.debug("[LA-SPELLS] ensureBook [{} {} id={}]: main={}, off={}, spellBook={}",
+                rank(), style(), getId(), getMainHandItem(), getOffhandItem(), spellBook);
     }
 
     private void equipSlot(EquipmentSlot slot, ItemStack stack, AdventurerRank rank) {
@@ -395,9 +396,10 @@ public class AdventurerEntity extends PathfinderMob implements RangedAttackMob, 
     }
 
     private static final java.util.Map<String, String[]> SPELLS = java.util.Map.ofEntries(
-            java.util.Map.entry("mage_fire", new String[]{"wizards:fireball", "wizards:fire_scorch", "wizards:fire_blast", "wizards:fire_breath", "wizards:fire_meteor", "wizards:fire_wall", "wizards:fire_storm"}),
-            java.util.Map.entry("mage_frost", new String[]{"wizards:frostbolt", "wizards:frost_shard", "wizards:frost_nova", "wizards:frost_lance", "wizards:frost_shield", "wizards:frost_spikes", "wizards:frost_blizzard"}),
-            java.util.Map.entry("mage_arcane", new String[]{"wizards:arcane_bolt", "wizards:arcane_missile", "wizards:arcane_blast", "wizards:arcane_explosion", "wizards:arcane_beam", "wizards:arcane_barrage", "wizards:arcane_blink"}),
+            java.util.Map.entry("fire_mage", new String[]{"wizards:fireball", "wizards:fire_breath", "wizards:fire_meteor", "wizards:fire_wall", "wizards:fire_scorch", "wizards:fire_blast", "wizards:fire_storm"}),
+            java.util.Map.entry("frost_mage", new String[]{"wizards:frostbolt", "wizards:frost_nova", "wizards:frost_shield", "wizards:frost_blizzard", "wizards:frost_shard", "wizards:frost_lance", "wizards:frost_spikes"}),
+            java.util.Map.entry("arcane_mage", new String[]{"wizards:arcane_bolt", "wizards:arcane_missile", "wizards:arcane_beam", "wizards:arcane_blink", "wizards:arcane_blast", "wizards:arcane_explosion", "wizards:arcane_barrage"}),
+            java.util.Map.entry("lightning_mage", new String[]{"mrpg_lib:lightning_strike_ranged", "wizards:lightning_bolt", "wizards:chain_lightning", "elemental_wizards_rpg:wind_stormdraft"}),
             java.util.Map.entry("priest", new String[]{"paladins:holy_shock", "paladins:flash_heal", "paladins:heal", "paladins:holy_beam", "paladins:circle_of_healing", "paladins:penance", "paladins:judgement"}),
             java.util.Map.entry("paladin", new String[]{"paladins:holy_shock", "paladins:judgement", "paladins:divine_protection", "paladins:battle_banner", "paladins:barrier", "paladins:holy_beam"}),
             java.util.Map.entry("archer", new String[]{"archers:magic_arrow", "archers:power_shot", "archers_expansion:dual_shot", "archers:entangling_roots", "archers:barrage", "archers:rain_of_arrows", "archers_expansion:smoldering_arrow", "archers_expansion:frozen_shot", "archers:spirit_wolf"}),
@@ -413,16 +415,42 @@ public class AdventurerEntity extends PathfinderMob implements RangedAttackMob, 
 
     private void installSpells() {
         spellsReady = true;
-        if (level().isClientSide || !MobSpells.available()) return;
-        ensureBook();
-        java.util.List<String> spells = SpellBooks.spells(spellBook);
-        if (spells.isEmpty()) {
-            String[] list = SPELLS.get(spellKey());
-            if (list == null) return;
-            spells = java.util.Arrays.asList(list).subList(0, Math.min(list.length, 2 + rank().ordinal()));
+        if (!(level() instanceof ServerLevel server)) return;
+        if (!MobSpells.available()) {
+            LivingAdventurers.LOGGER.warn("[LA-SPELLS] installSpells aborted [{} {} id={}]: MobSpells={}",
+                    rank(), style(), getId(), MobSpells.status());
+            return;
         }
+        ensureBook();
+        int limit = Math.max(2, 2 + rank().ordinal());
+        java.util.List<String> raw = SpellBooks.spells(server, spellBook);
+        String source = "spellBook";
+        if (raw.isEmpty()) {
+            source = "fallback:" + spellKey();
+            String[] list = SPELLS.get(spellKey());
+            if (list == null) {
+                LivingAdventurers.LOGGER.warn("[LA-SPELLS] installSpells [{} {} id={}]: empty book and no fallback for key={}",
+                        rank(), style(), getId(), spellKey());
+                return;
+            }
+            raw = java.util.Arrays.asList(list);
+        }
+        java.util.List<String> valid = new java.util.ArrayList<>();
+        for (String id : raw) {
+            if (MobSpells.has(this, id) && !valid.contains(id)) {
+                valid.add(id);
+                if (valid.size() >= limit) break;
+            }
+        }
+        LivingAdventurers.LOGGER.debug("[LA-SPELLS] installSpells [{} {} id={}]: source={}, raw={}, valid={} (limit={})",
+                rank(), style(), getId(), source, raw, valid, limit);
+        if (valid.isEmpty()) return;
+        // Register higher-tier book spells first so GoalSelector prioritizes them over basic tier-1 staff spells.
+        java.util.Collections.reverse(valid);
         double power = (3.0D + rank().ordinal() * 2.2D) * RankSettings.get(rank()).damage();
-        realSpells = MobSpells.install(this, goalSelector, 1, spells, power);
+        realSpells = MobSpells.install(this, goalSelector, 1, valid, power);
+        LivingAdventurers.LOGGER.debug("[LA-SPELLS] installSpells done [{} {} id={}]: realSpells={}",
+                rank(), style(), getId(), realSpells);
     }
 
     // ---- combat ----
@@ -430,11 +458,20 @@ public class AdventurerEntity extends PathfinderMob implements RangedAttackMob, 
     @Override
     public void performRangedAttack(LivingEntity target, float power) {
         if (realSpells > 0 && style() != CombatStyle.ARCHER) return;
+        if (!loggedFallbackCast && style().caster()) {
+            loggedFallbackCast = true;
+            LivingAdventurers.LOGGER.warn("[LA-SPELLS] performRangedAttack FALLBACK bolt [{} {} id={}]: realSpells={}, spellsReady={}, mobSpells={}, main={}, off={}, spellBook={}",
+                    rank(), style(), getId(), realSpells, spellsReady, MobSpells.status(), getMainHandItem(), getOffhandItem(), spellBook);
+        }
         switch (style()) {
             case ARCHER -> shootArrow(target);
             case PRIEST -> bolt(target, ParticleTypes.END_ROD, 3.0F + rank().ordinal() * 1.4F, true, false);
             case DARK_MAGE -> bolt(target, ParticleTypes.SOUL_FIRE_FLAME, 3.5F + rank().ordinal() * 1.5F, false, true);
             case BARD -> bolt(target, ParticleTypes.NOTE, 2.0F + rank().ordinal() * 1.0F, false, false);
+            case FIRE_MAGE -> elementBolt(target, "fire");
+            case FROST_MAGE -> elementBolt(target, "frost");
+            case ARCANE_MAGE, MAGE -> elementBolt(target, "arcane");
+            case LIGHTNING_MAGE -> elementBolt(target, "lightning");
             case AIR_MAGE -> elementBolt(target, "air");
             case WATER_MAGE -> elementBolt(target, "water");
             case EARTH_MAGE -> elementBolt(target, "earth");

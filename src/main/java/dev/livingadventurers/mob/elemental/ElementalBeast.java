@@ -35,7 +35,7 @@ import java.util.List;
 
 /**
  * Mini-boss beast of one element. Subclasses define their abilities; this class schedules them,
- * keeps the boss bar and plays the matching trigger animation (named animation.&lt;prefix&gt;.&lt;ability&gt;).
+ * plays the matching trigger animation (named animation.&lt;prefix&gt;.&lt;ability&gt;).
  */
 public abstract class ElementalBeast extends Monster implements GeoEntity {
     public enum Element {
@@ -57,7 +57,6 @@ public abstract class ElementalBeast extends Monster implements GeoEntity {
     }
 
     private final AnimatableInstanceCache geoCache = GeckoLibUtil.createInstanceCache(this);
-    private final ServerBossEvent bar;
     private int ability = -1;
     private int abilityTime;
     private int cooldown = 60;
@@ -70,7 +69,6 @@ public abstract class ElementalBeast extends Monster implements GeoEntity {
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(Config.ELEMENTAL_HEALTH.get());
         getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(damage * Config.ELEMENTAL_DAMAGE.get());
         setHealth(getMaxHealth());
-        bar = new ServerBossEvent(getDisplayName(), element().color, BossEvent.BossBarOverlay.PROGRESS);
     }
 
     protected abstract Element element();
@@ -187,7 +185,6 @@ public abstract class ElementalBeast extends Monster implements GeoEntity {
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (!(level() instanceof ServerLevel level)) return;
-        bar.setProgress(Math.max(0.0F, getHealth() / getMaxHealth()));
         if (!spellsReady) {
             spellsReady = true;
             spellCount = MobSpells.install(this, goalSelector, 1, java.util.Arrays.asList(spells()), 14.0D * Config.ELEMENTAL_DAMAGE.get());
@@ -234,32 +231,6 @@ public abstract class ElementalBeast extends Monster implements GeoEntity {
         boolean hit = super.doHurtTarget(target);
         if (hit && target instanceof LivingEntity living) onBite(living);
         return hit;
-    }
-
-    // ---- boss bar ----
-
-    @Override
-    public void startSeenByPlayer(ServerPlayer player) {
-        super.startSeenByPlayer(player);
-        bar.addPlayer(player);
-    }
-
-    @Override
-    public void stopSeenByPlayer(ServerPlayer player) {
-        super.stopSeenByPlayer(player);
-        bar.removePlayer(player);
-    }
-
-    @Override
-    public void setCustomName(Component name) {
-        super.setCustomName(name);
-        bar.setName(getDisplayName());
-    }
-
-    @Override
-    public void remove(RemovalReason reason) {
-        bar.removeAllPlayers();
-        super.remove(reason);
     }
 
     // ---- animation ----

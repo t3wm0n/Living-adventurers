@@ -12,11 +12,13 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 public final class ClientSetup {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(ModRegistry.CORE_FURNACE_BE.get(), CoreFurnaceRenderer::new);
         event.registerEntityRenderer(ModRegistry.ADVENTURER.get(), AdventurerRenderer::new);
         event.registerEntityRenderer(ModRegistry.GUILDMASTER.get(), GuildmasterRenderer::new);
         event.registerEntityRenderer(ModRegistry.GUILD_TRADER.get(), GuildmasterRenderer::new);
         event.registerEntityRenderer(ModRegistry.KEEPER.get(), KeeperRenderer::new);
         event.registerEntityRenderer(ModRegistry.BABA_YAGA_HUT.get(), HutRenderer::new);
+        event.registerEntityRenderer(ModRegistry.COSMIC_HUNTER.get(), CosmicHunterRenderer::new);
         event.registerEntityRenderer(ModRegistry.BONE_DEMON.get(), BoneDemonRenderer::new);
         event.registerEntityRenderer(ModRegistry.ABYSSAL_CORE_SLIME.get(), AbyssalSlimeRenderer::new);
         event.registerEntityRenderer(ModRegistry.ABYSSAL_CORE.get(), AbyssalSlimeRenderer.CoreHitboxRenderer::new);

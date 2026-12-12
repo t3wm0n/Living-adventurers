@@ -12,6 +12,8 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.BlockEvent;
 
 import java.util.List;
 
@@ -43,12 +45,14 @@ public class VoidPickaxeItem extends PickaxeItem {
 
     private void area(Level level, BlockPos origin, ServerPlayer player, ItemStack stack) {
         for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) for (int z = -1; z <= 1; z++) {
+            if (stack.isEmpty()) return;
             if (x == 0 && y == 0 && z == 0) continue;
             BlockPos p = origin.offset(x, y, z);
             BlockState s = level.getBlockState(p);
-            if (!isCorrectToolForDrops(stack, s) || s.getDestroySpeed(level, p) < 0) continue;
+            if (s.isAir() || s.hasBlockEntity() || !isCorrectToolForDrops(stack, s) || s.getDestroySpeed(level, p) < 0) continue;
+            if (NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, p, s, player)).isCanceled()) continue;
             if (cleansed || level.random.nextFloat() >= 0.30F) {
-                Block.dropResources(s, level, p, s.hasBlockEntity() ? level.getBlockEntity(p) : null, player, stack);
+                Block.dropResources(s, level, p, null, player, stack);
             }
             level.removeBlock(p, false);
             stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);

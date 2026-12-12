@@ -45,7 +45,7 @@ public class SinfulTalismanItem extends Item {
 
     private static Method inventoryM, findM;
 
-    private static boolean inCurios(Player player, Item item) {
+    public static boolean inCurios(Player player, Item item) {
         if (!ModList.get().isLoaded("curios")) return false;
         try {
             if (inventoryM == null) {

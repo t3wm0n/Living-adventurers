@@ -254,6 +254,11 @@ public class AbyssalCoreSlimeEntity extends Monster implements GeoEntity {
         return false;
     }
 
+    @Override
+    public boolean canBeAffected(net.minecraft.world.effect.MobEffectInstance effect) {
+        return !effect.is(net.minecraft.world.effect.MobEffects.POISON) && super.canBeAffected(effect);
+    }
+
     // ---- cores ----
 
     private void spawnCores() {

@@ -34,8 +34,16 @@ public final class Loadout {
                             GearScanner.pick(GearScanner.Category.MELEE, rank, random)));
             case WITCHER -> first(GearScanner.pickRule(List.of(GearScanner.Category.MELEE), rank, random, MOD_WITCHER),
                     GearScanner.pick(GearScanner.Category.MELEE, rank, random));
-            case AIR_MAGE, WATER_MAGE, EARTH_MAGE -> first(GearScanner.pickRule(List.of(GearScanner.Category.CASTER_WEAPON), rank, random, rule(style, null)),
-                    magic ? GearScanner.pick(GearScanner.Category.CASTER_WEAPON, rank, random) : ItemStack.EMPTY);
+            case FIRE_MAGE, FROST_MAGE, ARCANE_MAGE, MAGE, LIGHTNING_MAGE,
+                    AIR_MAGE, WATER_MAGE, EARTH_MAGE, DARK_MAGE -> {
+                GearScanner.Rule r = rule(style, null);
+                ItemStack picked = r == null ? ItemStack.EMPTY
+                        : GearScanner.pickRule(List.of(GearScanner.Category.CASTER_WEAPON), rank, random, r);
+                if (picked.isEmpty() && magic) {
+                    picked = GearScanner.pickForSchools(GearScanner.Category.CASTER_WEAPON, rank, random, schools(style));
+                }
+                yield picked;
+            }
             case ASSASSIN -> {
                 ItemStack blade = GearScanner.pickNamed(GearScanner.Category.MELEE, rank, random, "dagger", "knife", "sickle", "claw");
                 yield blade.isEmpty() ? GearScanner.pick(GearScanner.Category.MELEE, rank, random) : blade;
@@ -76,7 +84,7 @@ public final class Loadout {
         if (armor.size() < SLOTS.length) {
             Map<EquipmentSlot, ItemStack> old = new EnumMap<>(EquipmentSlot.class);
             if (style.caster()) {
-                addRobes(old, rank, random, schools(style), style == CombatStyle.DARK_MAGE ? 0x1B1326 : style == CombatStyle.PRIEST ? 0xEDE6D0 : -1);
+                addRobes(old, rank, random, schools(style), robeDye(style));
             } else if (style == CombatStyle.PALADIN) {
                 addHeavyArmor(old, rank, random);
             } else if (style == CombatStyle.ASSASSIN) {
@@ -93,13 +101,27 @@ public final class Loadout {
     private static final GearScanner.Rule MOD_ARCHERS = GearScanner.Rule.of(new String[] {"archers"}, new String[] {});
     private static final GearScanner.Rule MOD_BERSERKER = GearScanner.Rule.of(new String[] {"berserker"}, new String[] {});
     private static final GearScanner.Rule MOD_WITCHER = GearScanner.Rule.of(new String[] {"witcher"}, new String[] {});
-    private static final String[] MAGE_SCHOOLS = {"fire", "frost", "arcane"};
 
     private static ItemStack first(ItemStack a, ItemStack b) {
         return a.isEmpty() ? b : a;
     }
 
-    /** The armor family a style wears; null if it has no dedicated set. A mage follows the school of its staff. */
+    private static int robeDye(CombatStyle style) {
+        return switch (style) {
+            case FIRE_MAGE -> 0x8B1E1E;
+            case FROST_MAGE -> 0x2A6F97;
+            case ARCANE_MAGE, MAGE -> 0x4B2E83;
+            case LIGHTNING_MAGE -> 0x363A7A;
+            case WATER_MAGE -> 0x1B6B82;
+            case AIR_MAGE -> 0x7BA7C2;
+            case EARTH_MAGE -> 0x5C4930;
+            case DARK_MAGE -> 0x1B1326;
+            case PRIEST -> 0xEDE6D0;
+            default -> -1;
+        };
+    }
+
+    /** The armor and weapon family a style wears; null if it has no dedicated set. */
     private static GearScanner.Rule rule(CombatStyle style, ItemStack weapon) {
         return switch (style) {
             case WARRIOR -> GearScanner.Rule.of(new String[] {"rogues"}, new String[] {"warrior"});
@@ -109,23 +131,14 @@ public final class Loadout {
             case PRIEST -> GearScanner.Rule.of(new String[] {"paladins"}, new String[] {"priest", "prior", "monk"});
             case BERSERKER -> MOD_BERSERKER;
             case WITCHER -> MOD_WITCHER;
-            case DARK_MAGE -> GearScanner.Rule.of(new String[] {}, new String[] {"dark", "necro", "lich"}, "soul");
-            case AIR_MAGE -> GearScanner.Rule.of(new String[] {"elemental"}, new String[] {"wind", "air", "hurricane", "storm", "gale"}, "air", "wind");
+            case FIRE_MAGE -> GearScanner.Rule.of(new String[] {"wizards"}, new String[] {"fire", "flame", "pyro"}, "fire");
+            case FROST_MAGE -> GearScanner.Rule.of(new String[] {"wizards"}, new String[] {"frost", "ice", "cryo"}, "frost", "ice");
+            case ARCANE_MAGE, MAGE -> GearScanner.Rule.of(new String[] {"wizards"}, new String[] {"arcane"}, "arcane");
+            case LIGHTNING_MAGE -> GearScanner.Rule.of(new String[] {}, new String[] {"lightning", "thunder", "spark", "storm"}, "lightning");
+            case DARK_MAGE -> GearScanner.Rule.of(new String[] {}, new String[] {"dark", "necro", "lich", "soul", "wither"}, "soul");
+            case AIR_MAGE -> GearScanner.Rule.of(new String[] {"elemental"}, new String[] {"wind", "air", "hurricane", "gale"}, "air", "wind");
             case WATER_MAGE -> GearScanner.Rule.of(new String[] {"elemental"}, new String[] {"aqua", "water", "ocean", "tide"}, "water");
             case EARTH_MAGE -> GearScanner.Rule.of(new String[] {"elemental"}, new String[] {"terra", "earth", "mountain"}, "earth");
-            case MAGE -> {
-                String school = null;
-                if (weapon != null) {
-                    for (String s : GearScanner.schoolsOf(weapon)) {
-                        if (List.of(MAGE_SCHOOLS).contains(s)) {
-                            school = s;
-                            break;
-                        }
-                    }
-                }
-                if (school == null) school = MAGE_SCHOOLS[Math.floorMod(weapon == null ? 0 : weapon.getItem().hashCode(), MAGE_SCHOOLS.length)];
-                yield GearScanner.Rule.of(new String[] {"wizards"}, new String[] {school}, school);
-            }
             default -> null;
         };
     }
@@ -157,7 +170,7 @@ public final class Loadout {
                                  GearScanner.Rule rule) {
         List<GearScanner.Rule> others = new ArrayList<>();
         for (CombatStyle other : CombatStyle.values()) {
-            GearScanner.Rule r = other == style ? null : rule(other, null);
+            GearScanner.Rule r = other == style || other == CombatStyle.MAGE ? null : rule(other, null);
             if (r != null && other != CombatStyle.WITCHER) others.add(r);
         }
         for (EquipmentSlot slot : SLOTS) {
@@ -176,8 +189,15 @@ public final class Loadout {
 
     private static Set<String> schools(CombatStyle style) {
         return switch (style) {
+            case FIRE_MAGE -> Set.of("fire");
+            case FROST_MAGE -> Set.of("frost", "ice");
+            case ARCANE_MAGE, MAGE -> Set.of("arcane");
+            case LIGHTNING_MAGE -> Set.of("lightning");
+            case AIR_MAGE -> Set.of("air", "wind");
+            case WATER_MAGE -> Set.of("water");
+            case EARTH_MAGE -> Set.of("earth");
             case PRIEST -> Set.of("healing", "holy");
-            case DARK_MAGE -> Set.of("soul", "arcane");
+            case DARK_MAGE -> Set.of("soul");
             case BARD -> Set.of("healing", "arcane");
             default -> Set.of();
         };
@@ -220,7 +240,6 @@ public final class Loadout {
 
     private static void addArmor(Map<EquipmentSlot, ItemStack> result, AdventurerRank rank, RandomSource random) {
         float chance = 0.35F + rank.ordinal() * 0.12F;
-        // Sometimes a matching set, otherwise a mix of pieces from different mods.
         boolean wantsSet = random.nextBoolean();
         ItemStack anchor = ItemStack.EMPTY;
         for (EquipmentSlot slot : SLOTS) {

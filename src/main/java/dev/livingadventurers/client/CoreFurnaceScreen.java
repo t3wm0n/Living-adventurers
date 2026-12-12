@@ -18,7 +18,7 @@ public class CoreFurnaceScreen extends AbstractContainerScreen<CoreFurnaceMenu> 
     }
 
     private CoreStats stats() {
-        return CoreStats.of(menu.data(6), menu.data(7), menu.data(8), menu.data(9), menu.data(10));
+        return CoreStats.of(menu.data(6), menu.data(7), menu.data(8), menu.data(9), menu.data(10), menu.data(12) == 1, menu.data(13) == 1);
     }
 
     @Override
@@ -64,6 +64,7 @@ public class CoreFurnaceScreen extends AbstractContainerScreen<CoreFurnaceMenu> 
                     Component.translatable("gui.livingadventurers.core_furnace.damage", String.format("%.2f", s.damage())),
                     Component.translatable("gui.livingadventurers.core_furnace.fuel", String.format("%.2f", s.burnRate())),
                     Component.translatable("gui.livingadventurers.core_furnace.double", Math.round(s.doubleChance() * 100)),
+                    Component.translatable("gui.livingadventurers.core_furnace.modules", menu.data(12) == 1 ? "+" : "-", menu.data(13) == 1 ? "+" : "-"),
                     Component.translatable("gui.livingadventurers.core_furnace.below", menu.data(6), menu.data(7), menu.data(8), menu.data(9), menu.data(10))),
                     mouseX, mouseY);
         }

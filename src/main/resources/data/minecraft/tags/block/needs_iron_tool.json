@@ -11,6 +11,11 @@
     "livingadventurers:press_casing",
     "livingadventurers:press_pedestal",
     "livingadventurers:press_battery",
-    "livingadventurers:press_controller"
+    "livingadventurers:press_controller",
+    "livingadventurers:core_furnace_casing",
+    "livingadventurers:furnace_input_valve",
+    "livingadventurers:furnace_output_valve",
+    "livingadventurers:furnace_heat_vent",
+    "livingadventurers:furnace_volcano"
   ]
 }

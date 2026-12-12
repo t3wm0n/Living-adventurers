@@ -6,6 +6,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -180,7 +181,7 @@ public class FlamePhoenixEntity extends ElementalBeast {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (!reborn && getHealth() - amount <= 0.0F && !level().isClientSide) {
+        if (!reborn && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && getHealth() - amount <= 0.0F && !level().isClientSide) {
             reborn = true;
             setHealth(getMaxHealth() * 0.4F);
             ((ServerLevel) level()).sendParticles(ParticleTypes.FLAME, getX(), getY() + 1.0, getZ(), 120, 1.5, 1.0, 1.5, 0.15);

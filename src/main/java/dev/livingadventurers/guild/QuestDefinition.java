@@ -46,7 +46,7 @@ public record QuestDefinition(ResourceLocation id, Type type, AdventurerRank ran
     public record Objective(ObjType type, List<String> targets, int count, int slot, boolean night, boolean surface,
                             int belowY, int dungeonMin, int dungeonMax, int rankMin, int rankMax,
                             List<String> potions, Map<String, Integer> enchants, int minEnchants, boolean trim,
-                            boolean distinct, int each, List<String> bosses) {
+                            boolean distinct, int each, List<String> bosses, boolean consume) {
         public boolean matches(Entity entity) {
             boolean idOk = false;
             for (String t : targets) {
@@ -258,7 +258,7 @@ public record QuestDefinition(ResourceLocation id, Type type, AdventurerRank ran
     }
 
     private static final Objective SKIP = new Objective(ObjType.TALK, List.of(), 1, -1, false, false, Integer.MAX_VALUE, -1,
-            Integer.MAX_VALUE, -1, Integer.MAX_VALUE, List.of(), Map.of(), 0, false, false, 1, List.of());
+            Integer.MAX_VALUE, -1, Integer.MAX_VALUE, List.of(), Map.of(), 0, false, false, 1, List.of(), true);
 
     private static Objective parseObjective(JsonObject o, int slot) {
         ObjType type = ObjType.valueOf(GsonHelper.getAsString(o, "type").toUpperCase(Locale.ROOT));
@@ -298,7 +298,8 @@ public record QuestDefinition(ResourceLocation id, Type type, AdventurerRank ran
                 rankField(o, "rank_min", -1), rankField(o, "rank_max", Integer.MAX_VALUE),
                 List.copyOf(potions), Map.copyOf(enchants), GsonHelper.getAsInt(o, "min_enchants", 0),
                 GsonHelper.getAsBoolean(o, "trim", false),
-                distinct, Math.max(1, GsonHelper.getAsInt(o, "each", 1)), List.copyOf(bosses));
+                distinct, Math.max(1, GsonHelper.getAsInt(o, "each", 1)), List.copyOf(bosses),
+                GsonHelper.getAsBoolean(o, "consume", true));
     }
 
     private static int rankField(JsonObject o, String key, int fallback) {

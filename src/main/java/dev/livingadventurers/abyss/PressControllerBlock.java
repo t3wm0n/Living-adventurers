@@ -49,12 +49,22 @@ public class PressControllerBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, AbyssRegistry.PRESS_CONTROLLER_BE.get(), PressControllerBlockEntity::serverTick);
+        return createTickerHelper(type, AbyssRegistry.PRESS_CONTROLLER_BE.get(),
+                level.isClientSide ? PressControllerBlockEntity::clientTick : PressControllerBlockEntity::serverTick);
     }
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof PressControllerBlockEntity be) be.tryStart(player);
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!state.is(newState.getBlock()) && level instanceof net.minecraft.server.level.ServerLevel server
+                && level.getBlockEntity(pos) instanceof PressControllerBlockEntity be) {
+            be.onBroken(server);
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 }

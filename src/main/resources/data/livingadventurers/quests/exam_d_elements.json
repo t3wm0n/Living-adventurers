@@ -35,7 +35,8 @@
         "livingadventurers:arcane_core"
       ],
       "count": 2,
-      "distinct": true
+      "distinct": true,
+      "consume": false
     }
   ]
 }

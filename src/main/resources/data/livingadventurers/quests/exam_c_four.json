@@ -37,7 +37,8 @@
       ],
       "count": 4,
       "distinct": true,
-      "each": 2
+      "each": 2,
+      "consume": false
     },
     {
       "type": "fetch",

@@ -1,6 +1,8 @@
 package dev.livingadventurers.dungeon;
 
 import dev.livingadventurers.ModRegistry;
+import dev.livingadventurers.abyss.AbyssRegistry;
+import net.minecraft.world.level.block.EndRodBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -51,6 +53,7 @@ final class ArenaBuilder {
             case 1 -> b.hut();
             case 2 -> b.demon();
             case 3 -> b.slime();
+            case 4 -> b.spaceship();
             default -> b.keeper();
         }
     }
@@ -335,6 +338,175 @@ final class ArenaBuilder {
             int h = terrace(x, z);
             for (int y = base + h + 1; y <= base + h + 4; y++) set(x, y, z, Blocks.AMETHYST_BLOCK.defaultBlockState());
             set(x, base + h + 5, z, Blocks.AMETHYST_CLUSTER.defaultBlockState());
+        }
+    }
+
+    // ---- cosmic hunter: star cruiser hangar deck with space viewports & anti-gravity pads ----
+
+    private void spaceship() {
+        Block chrome = AbyssRegistry.CHROME_BLOCK.get();
+        Block casing = AbyssRegistry.PRESS_CASING.get();
+        shell(DungeonLayout.FLOOR, () -> pick(Blocks.POLISHED_DEEPSLATE, 0.35F, Blocks.IRON_BLOCK, 0.25F,
+                chrome, 0.18F, casing, 0.14F, Blocks.DEEPSLATE_TILES, 0.08F));
+
+        // 1. Metallic hangar deck floor with chrome aisles & central reactor core inlay
+        forEachFloor((x, z) -> {
+            int dx = Math.abs(x - c.getX());
+            int dz = Math.abs(z - c.getZ());
+            double r = dist(x, z);
+            BlockState floor;
+            if (r <= 1.6) {
+                set(x, base - 1, z, Blocks.SEA_LANTERN.defaultBlockState());
+                floor = Blocks.PURPLE_STAINED_GLASS.defaultBlockState();
+            } else if (r <= 3.6) {
+                floor = (dx + dz) % 2 == 0 ? chrome.defaultBlockState() : Blocks.IRON_BLOCK.defaultBlockState();
+            } else if (r <= 4.6) {
+                floor = casing.defaultBlockState();
+            } else if (dx <= 1 || dz <= 1) {
+                floor = (dx == 0 || dz == 0) ? chrome.defaultBlockState() : Blocks.IRON_BLOCK.defaultBlockState();
+            } else if (dx == 14 || dz == 14) {
+                floor = (x + z) % 2 == 0 ? Blocks.YELLOW_CONCRETE.defaultBlockState() : Blocks.BLACK_CONCRETE.defaultBlockState();
+            } else {
+                floor = ((x + z) % 4 == 0 ? Blocks.DEEPSLATE_TILES : Blocks.POLISHED_DEEPSLATE).defaultBlockState();
+            }
+            set(x, base, z, floor);
+        });
+
+        // 2. Four 5x5 anti-gravity emitter pads (controlled at runtime by ArenaFx.ShipGravity)
+        for (BlockPos pad : ArenaFx.gravPanels(plot)) {
+            for (int dx = -2; dx <= 2; dx++) {
+                for (int dz = -2; dz <= 2; dz++) {
+                    boolean border = Math.abs(dx) == 2 || Math.abs(dz) == 2;
+                    BlockPos p = pad.offset(dx, 0, dz);
+                    if (border) {
+                        boolean corner = Math.abs(dx) == 2 && Math.abs(dz) == 2;
+                        set(p, (corner ? casing : chrome).defaultBlockState());
+                    } else {
+                        set(p.below(), Blocks.SEA_LANTERN.defaultBlockState());
+                        set(p, Blocks.GRAY_STAINED_GLASS.defaultBlockState());
+                    }
+                }
+            }
+        }
+
+        // 3. Ceiling metallic trusses and cyan emergency-switchable light strips (switched to red in phase 2)
+        for (int x = ax; x < ax + size; x++) {
+            for (int z = az; z < az + size; z++) {
+                int dx = Math.abs(x - c.getX());
+                int dz = Math.abs(z - c.getZ());
+                if (dx % 6 == 0 || dz % 6 == 0) {
+                    set(x, top, z, casing.defaultBlockState());
+                } else if (dx == 3 || dz == 3 || dx == 11 || dz == 11) {
+                    set(x, top + 1, z, Blocks.SEA_LANTERN.defaultBlockState());
+                    set(x, top, z, Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState());
+                }
+            }
+        }
+
+        // 4. Airlock bulkhead framing the north doorway back into the labyrinth
+        for (int x = ox + 15; x <= ox + 21; x++) {
+            for (int y = base + 1; y <= base + 6; y++) {
+                if (x >= ox + 17 && x <= ox + 19 && y <= base + 4) continue;
+                boolean stripe = y == base + 5 || x == ox + 16 || x == ox + 20;
+                set(x, y, az - 1, stripe
+                        ? ((x + y) % 2 == 0 ? Blocks.YELLOW_CONCRETE : Blocks.BLACK_CONCRETE).defaultBlockState()
+                        : chrome.defaultBlockState());
+            }
+        }
+        for (int sx : new int[]{-1, 1}) {
+            int bx = c.getX() + sx * 8;
+            for (int y = base + 3; y <= base + 7; y++) {
+                set(bx, y, az - 1, Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState());
+                set(bx, y, az - 2, Blocks.SEA_LANTERN.defaultBlockState());
+            }
+        }
+
+        // 5. Panoramic space viewports with a 2-block deep pitch-black starry cavity behind East, West and South walls
+        starfieldWallX(ax - 1, -1, az + 4, az + size - 5, base + 3, base + 9, Direction.EAST);
+        starfieldWallX(ax + size, 1, az + 4, az + size - 5, base + 3, base + 9, Direction.WEST);
+        starfieldWallZ(az + size, 1, ax + 4, ax + size - 5, base + 3, base + 9, Direction.NORTH);
+
+        // 6. Four corner plasma-drive reactor columns
+        for (int sx : new int[]{-1, 1}) {
+            for (int sz : new int[]{-1, 1}) {
+                int rx = c.getX() + sx * 12;
+                int rz = c.getZ() + sz * 12;
+                for (int dx = -1; dx <= 1; dx++) {
+                    for (int dz = -1; dz <= 1; dz++) {
+                        set(rx + dx, base + 1, rz + dz, (Math.abs(dx) + Math.abs(dz) == 2 ? casing : chrome).defaultBlockState());
+                    }
+                }
+                for (int y = base + 2; y <= top - 1; y++) {
+                    BlockState col = y % 3 == 0 ? Blocks.AMETHYST_BLOCK.defaultBlockState()
+                            : y % 3 == 1 ? chrome.defaultBlockState() : Blocks.COPPER_BLOCK.defaultBlockState();
+                    set(rx, y, rz, col);
+                    if (y % 2 == 0) {
+                        set(rx - sx, y, rz, Blocks.LIGHTNING_ROD.defaultBlockState());
+                        set(rx, y, rz - sz, Blocks.LIGHTNING_ROD.defaultBlockState());
+                    }
+                }
+                set(rx, top - 1, rz, Blocks.SEA_LANTERN.defaultBlockState());
+                set(rx, top - 2, rz, Blocks.LIGHT_BLUE_STAINED_GLASS.defaultBlockState());
+            }
+        }
+    }
+
+    private BlockState starBlock(Direction inward) {
+        float roll = random.nextFloat();
+        if (roll < 0.035F) return Blocks.PEARLESCENT_FROGLIGHT.defaultBlockState();
+        if (roll < 0.08F) return Blocks.END_ROD.defaultBlockState().setValue(EndRodBlock.FACING, inward);
+        if (roll < 0.13F) return Blocks.CRYING_OBSIDIAN.defaultBlockState();
+        if (roll < 0.17F) return Blocks.AMETHYST_BLOCK.defaultBlockState();
+        return Blocks.BLACK_CONCRETE.defaultBlockState();
+    }
+
+    private void starfieldWallX(int wallX, int outStep, int z1, int z2, int y1, int y2, Direction inward) {
+        int cavX = wallX + outStep;
+        int backX = wallX + outStep * 2;
+        BlockState black = Blocks.BLACK_CONCRETE.defaultBlockState();
+        for (int z = z1 - 1; z <= z2 + 1; z++) {
+            for (int y = y1 - 1; y <= y2 + 1; y++) {
+                boolean border = z == z1 - 1 || z == z2 + 1 || y == y1 - 1 || y == y2 + 1;
+                if (border) {
+                    set(cavX, y, z, black);
+                    set(backX, y, z, black);
+                } else {
+                    set(cavX, y, z, AIR);
+                    set(backX, y, z, starBlock(inward));
+                    boolean mullion = (z - z1) % 7 == 0;
+                    if (!mullion) {
+                        boolean rim = y == y1 || y == y2;
+                        set(wallX, y, z, (rim ? Blocks.PURPLE_STAINED_GLASS : Blocks.TINTED_GLASS).defaultBlockState());
+                    } else {
+                        set(wallX, y, z, AbyssRegistry.CHROME_BLOCK.get().defaultBlockState());
+                    }
+                }
+            }
+        }
+    }
+
+    private void starfieldWallZ(int wallZ, int outStep, int x1, int x2, int y1, int y2, Direction inward) {
+        int cavZ = wallZ + outStep;
+        int backZ = wallZ + outStep * 2;
+        BlockState black = Blocks.BLACK_CONCRETE.defaultBlockState();
+        for (int x = x1 - 1; x <= x2 + 1; x++) {
+            for (int y = y1 - 1; y <= y2 + 1; y++) {
+                boolean border = x == x1 - 1 || x == x2 + 1 || y == y1 - 1 || y == y2 + 1;
+                if (border) {
+                    set(x, y, cavZ, black);
+                    set(x, y, backZ, black);
+                } else {
+                    set(x, y, cavZ, AIR);
+                    set(x, y, backZ, starBlock(inward));
+                    boolean mullion = Math.abs(x - c.getX()) == 7;
+                    if (!mullion) {
+                        boolean rim = y == y1 || y == y2;
+                        set(x, y, wallZ, (rim ? Blocks.PURPLE_STAINED_GLASS : Blocks.TINTED_GLASS).defaultBlockState());
+                    } else {
+                        set(x, y, wallZ, AbyssRegistry.CHROME_BLOCK.get().defaultBlockState());
+                    }
+                }
+            }
         }
     }
 }

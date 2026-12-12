@@ -270,7 +270,8 @@ public final class GearScanner {
         List<Scored> candidates = window(category, rank);
         List<Scored> matching = candidates.stream()
                 .filter(s -> !Collections.disjoint(s.schools(), schools)).toList();
-        return choose(matching.isEmpty() ? candidates : matching, random);
+        List<Scored> pure = matching.stream().filter(s -> s.schools().size() <= 1).toList();
+        return choose(!pure.isEmpty() ? pure : !matching.isEmpty() ? matching : candidates, random);
     }
 
     /** Items whose id contains one of the words (e.g. "dagger"); empty if the window has none. */
@@ -297,7 +298,10 @@ public final class GearScanner {
                     }
                 }
             }
-            if (!found.isEmpty()) return choose(found, random);
+            if (!found.isEmpty()) {
+                List<Scored> pure = found.stream().filter(s -> s.schools().size() <= 1).toList();
+                return choose(pure.isEmpty() ? found : pure, random);
+            }
         }
         return ItemStack.EMPTY;
     }

@@ -1,0 +1,5676 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cosmic_hunter.idle": {
+      "loop": true,
+      "animation_length": 2.4,
+      "bones": {
+        "pelvis": {
+          "position": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1.2": {
+              "post": [
+                0.0,
+                -0.5,
+                0.2
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.4": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          },
+          "rotation": {
+            "0.0": [
+              0.0,
+              -8.0,
+              0.0
+            ],
+            "1.2": {
+              "post": [
+                1.5,
+                -10.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.4": {
+              "post": [
+                0.0,
+                -8.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "waist": {
+          "rotation": {
+            "0.0": [
+              2.0,
+              4.0,
+              0.0
+            ],
+            "1.2": {
+              "post": [
+                4.0,
+                6.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.4": {
+              "post": [
+                2.0,
+                4.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "chest": {
+          "rotation": {
+            "0.0": [
+              2.0,
+              4.0,
+              0.0
+            ],
+            "1.2": {
+              "post": [
+                4.5,
+                5.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.4": {
+              "post": [
+                2.0,
+                4.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [
+              -3.0,
+              0.0,
+              0.0
+            ],
+            "0.8": {
+              "post": [
+                -4.0,
+                -5.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.6": {
+              "post": [
+                -3.5,
+                5.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.4": {
+              "post": [
+                -3.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_leg": {
+          "rotation": {
+            "0.0": [
+              -6.0,
+              10.0,
+              4.0
+            ],
+            "1.2": {
+              "post": [
+                -9.0,
+                10.0,
+                4.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.4": {
+              "post": [
+                -6.0,
+                10.0,
+                4.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_knee": {
+          "rotation": {
+            "0.0": [
+              12.0,
+              0.0,
+              0.0
+            ],
+            "1.2": {
+              "post": [
+                18.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.4": {
+              "post": [
+                12.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_foot": {
+          "rotation": {
+            "0.0": [
+              -6.0,
+              0.0,
+              -4.0
+            ],
+            "1.2": {
+              "post": [
+                -9.0,
+                0.0,
+                -4.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.4": {
+              "post": [
+                -6.0,
+                0.0,
+                -4.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_leg": {
+          "rotation": {
+            "0.0": [
+              8.0,
+              -8.0,
+              -4.0
+            ],
+            "1.2": {
+              "post": [
+                11.0,
+                -8.0,
+                -4.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.4": {
+              "post": [
+                8.0,
+                -8.0,
+                -4.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_knee": {
+          "rotation": {
+            "0.0": [
+              10.0,
+              0.0,
+              0.0
+            ],
+            "1.2": {
+              "post": [
+                16.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.4": {
+              "post": [
+                10.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_foot": {
+          "rotation": {
+            "0.0": [
+              -18.0,
+              0.0,
+              4.0
+            ],
+            "1.2": {
+              "post": [
+                -27.0,
+                0.0,
+                4.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.4": {
+              "post": [
+                -18.0,
+                0.0,
+                4.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_arm": {
+          "rotation": {
+            "0.0": [
+              -24.0,
+              -6.0,
+              8.0
+            ],
+            "1.2": {
+              "post": [
+                -28.0,
+                -6.0,
+                10.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.4": {
+              "post": [
+                -24.0,
+                -6.0,
+                8.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_forearm": {
+          "rotation": {
+            "0.0": [
+              -18.0,
+              0.0,
+              0.0
+            ],
+            "1.2": {
+              "post": [
+                -22.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.4": {
+              "post": [
+                -18.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              -18.0,
+              8.0,
+              -10.0
+            ],
+            "1.2": {
+              "post": [
+                -14.0,
+                8.0,
+                -12.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.4": {
+              "post": [
+                -18.0,
+                8.0,
+                -10.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_forearm": {
+          "rotation": {
+            "0.0": [
+              -26.0,
+              0.0,
+              0.0
+            ],
+            "1.2": {
+              "post": [
+                -30.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.4": {
+              "post": [
+                -26.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "rift_ring_1": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "2.4": [
+              360.0,
+              180.0,
+              0.0
+            ]
+          }
+        },
+        "rift_ring_2": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "2.4": [
+              -180.0,
+              -360.0,
+              180.0
+            ]
+          }
+        },
+        "rift_ring_3": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "2.4": [
+              180.0,
+              360.0,
+              -360.0
+            ]
+          }
+        },
+        "black_hole_core": {
+          "scale": {
+            "0.0": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "1.2": {
+              "post": [
+                1.22,
+                1.22,
+                1.22
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.4": {
+              "post": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "thruster_flame_right": {
+          "scale": {
+            "0.0": [
+              0.7,
+              0.6,
+              0.7
+            ],
+            "0.6": [
+              0.85,
+              0.8,
+              0.85
+            ],
+            "1.2": [
+              0.65,
+              0.55,
+              0.65
+            ],
+            "1.8": [
+              0.85,
+              0.8,
+              0.85
+            ],
+            "2.4": [
+              0.7,
+              0.6,
+              0.7
+            ]
+          }
+        },
+        "thruster_flame_left": {
+          "scale": {
+            "0.0": [
+              0.7,
+              0.6,
+              0.7
+            ],
+            "0.6": [
+              0.85,
+              0.8,
+              0.85
+            ],
+            "1.2": [
+              0.65,
+              0.55,
+              0.65
+            ],
+            "1.8": [
+              0.85,
+              0.8,
+              0.85
+            ],
+            "2.4": [
+              0.7,
+              0.6,
+              0.7
+            ]
+          }
+        },
+        "cape_upper": {
+          "rotation": {
+            "0.0": [
+              4.0,
+              0.0,
+              0.0
+            ],
+            "1.2": {
+              "post": [
+                8.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.4": {
+              "post": [
+                4.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "cape_lower": {
+          "rotation": {
+            "0.0": [
+              5.0,
+              0.0,
+              0.0
+            ],
+            "1.2": {
+              "post": [
+                11.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.4": {
+              "post": [
+                5.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "portal_vortex": {
+          "scale": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "muzzle_flare": {
+          "scale": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_hunter.walk": {
+      "loop": true,
+      "animation_length": 1.2,
+      "bones": {
+        "pelvis": {
+          "position": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.3": {
+              "post": [
+                0.0,
+                0.9,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.6": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.9": {
+              "post": [
+                0.0,
+                0.9,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.2": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          },
+          "rotation": {
+            "0.0": [
+              4.0,
+              5.0,
+              -2.0
+            ],
+            "0.6": {
+              "post": [
+                4.0,
+                -5.0,
+                2.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.2": {
+              "post": [
+                4.0,
+                5.0,
+                -2.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "chest": {
+          "rotation": {
+            "0.0": [
+              5.0,
+              -6.0,
+              2.0
+            ],
+            "0.6": {
+              "post": [
+                5.0,
+                6.0,
+                -2.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.2": {
+              "post": [
+                5.0,
+                -6.0,
+                2.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [
+              -7.0,
+              1.0,
+              0.0
+            ],
+            "0.6": {
+              "post": [
+                -7.0,
+                -1.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.2": {
+              "post": [
+                -7.0,
+                1.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_leg": {
+          "rotation": {
+            "0.0": [
+              -28.0,
+              0.0,
+              2.0
+            ],
+            "0.3": {
+              "post": [
+                -4.0,
+                0.0,
+                2.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.6": {
+              "post": [
+                26.0,
+                0.0,
+                2.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.9": {
+              "post": [
+                -14.0,
+                0.0,
+                2.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.2": {
+              "post": [
+                -28.0,
+                0.0,
+                2.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_knee": {
+          "rotation": {
+            "0.0": [
+              12.0,
+              0.0,
+              0.0
+            ],
+            "0.3": {
+              "post": [
+                16.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.6": {
+              "post": [
+                18.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.9": {
+              "post": [
+                42.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.2": {
+              "post": [
+                12.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_foot": {
+          "rotation": {
+            "0.0": [
+              12.0,
+              0.0,
+              -2.0
+            ],
+            "0.3": {
+              "post": [
+                -12.0,
+                0.0,
+                -2.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.6": {
+              "post": [
+                -30.0,
+                0.0,
+                -2.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.9": {
+              "post": [
+                -14.0,
+                0.0,
+                -2.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.2": {
+              "post": [
+                12.0,
+                0.0,
+                -2.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_leg": {
+          "rotation": {
+            "0.0": [
+              26.0,
+              0.0,
+              -2.0
+            ],
+            "0.3": {
+              "post": [
+                -14.0,
+                0.0,
+                -2.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.6": {
+              "post": [
+                -28.0,
+                0.0,
+                -2.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.9": {
+              "post": [
+                -4.0,
+                0.0,
+                -2.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.2": {
+              "post": [
+                26.0,
+                0.0,
+                -2.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_knee": {
+          "rotation": {
+            "0.0": [
+              18.0,
+              0.0,
+              0.0
+            ],
+            "0.3": {
+              "post": [
+                42.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.6": {
+              "post": [
+                12.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.9": {
+              "post": [
+                16.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.2": {
+              "post": [
+                18.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_foot": {
+          "rotation": {
+            "0.0": [
+              -30.0,
+              0.0,
+              2.0
+            ],
+            "0.3": {
+              "post": [
+                -14.0,
+                0.0,
+                2.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.6": {
+              "post": [
+                12.0,
+                0.0,
+                2.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.9": {
+              "post": [
+                -12.0,
+                0.0,
+                2.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.2": {
+              "post": [
+                -30.0,
+                0.0,
+                2.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_arm": {
+          "rotation": {
+            "0.0": [
+              -12.0,
+              0.0,
+              6.0
+            ],
+            "0.6": {
+              "post": [
+                -36.0,
+                0.0,
+                6.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.2": {
+              "post": [
+                -12.0,
+                0.0,
+                6.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_forearm": {
+          "rotation": {
+            "0.0": [
+              -18.0,
+              0.0,
+              0.0
+            ],
+            "0.6": {
+              "post": [
+                -28.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.2": {
+              "post": [
+                -18.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              -32.0,
+              0.0,
+              -8.0
+            ],
+            "0.6": {
+              "post": [
+                -8.0,
+                0.0,
+                -8.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.2": {
+              "post": [
+                -32.0,
+                0.0,
+                -8.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_forearm": {
+          "rotation": {
+            "0.0": [
+              -28.0,
+              0.0,
+              0.0
+            ],
+            "0.6": {
+              "post": [
+                -18.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.2": {
+              "post": [
+                -28.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "cape_upper": {
+          "rotation": {
+            "0.0": [
+              10.0,
+              -3.0,
+              0.0
+            ],
+            "0.6": {
+              "post": [
+                14.0,
+                3.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.2": {
+              "post": [
+                10.0,
+                -3.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "cape_lower": {
+          "rotation": {
+            "0.0": [
+              12.0,
+              3.0,
+              0.0
+            ],
+            "0.6": {
+              "post": [
+                18.0,
+                -3.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.2": {
+              "post": [
+                12.0,
+                3.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "rift_ring_1": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1.2": [
+              360.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "rift_ring_2": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1.2": [
+              0.0,
+              -360.0,
+              0.0
+            ]
+          }
+        },
+        "portal_vortex": {
+          "scale": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "muzzle_flare": {
+          "scale": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "thruster_flame_left": {
+          "scale": {
+            "0.0": [
+              0.7,
+              0.6,
+              0.7
+            ]
+          }
+        },
+        "thruster_flame_right": {
+          "scale": {
+            "0.0": [
+              0.7,
+              0.6,
+              0.7
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_hunter.run": {
+      "loop": true,
+      "animation_length": 0.8,
+      "bones": {
+        "pelvis": {
+          "position": {
+            "0.0": [
+              0.0,
+              1.4,
+              -1.0
+            ],
+            "0.2": {
+              "post": [
+                0.0,
+                2.4,
+                -1.5
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.4": {
+              "post": [
+                0.0,
+                1.4,
+                -1.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.6": {
+              "post": [
+                0.0,
+                2.4,
+                -1.5
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.8": {
+              "post": [
+                0.0,
+                1.4,
+                -1.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          },
+          "rotation": {
+            "0.0": [
+              22.0,
+              6.0,
+              -3.0
+            ],
+            "0.4": {
+              "post": [
+                22.0,
+                -6.0,
+                3.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.8": {
+              "post": [
+                22.0,
+                6.0,
+                -3.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "chest": {
+          "rotation": {
+            "0.0": [
+              12.0,
+              -8.0,
+              2.0
+            ],
+            "0.4": {
+              "post": [
+                12.0,
+                8.0,
+                -2.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.8": {
+              "post": [
+                12.0,
+                -8.0,
+                2.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [
+              -28.0,
+              0.0,
+              0.0
+            ],
+            "0.4": {
+              "post": [
+                -30.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.8": {
+              "post": [
+                -28.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_leg": {
+          "rotation": {
+            "0.0": [
+              -48.0,
+              0.0,
+              3.0
+            ],
+            "0.2": {
+              "post": [
+                8.0,
+                0.0,
+                3.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.4": {
+              "post": [
+                42.0,
+                0.0,
+                3.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.6": {
+              "post": [
+                -22.0,
+                0.0,
+                3.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.8": {
+              "post": [
+                -48.0,
+                0.0,
+                3.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_knee": {
+          "rotation": {
+            "0.0": [
+              24.0,
+              0.0,
+              0.0
+            ],
+            "0.2": {
+              "post": [
+                28.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.4": {
+              "post": [
+                35.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.6": {
+              "post": [
+                68.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.8": {
+              "post": [
+                24.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_foot": {
+          "rotation": {
+            "0.0": [
+              18.0,
+              0.0,
+              -3.0
+            ],
+            "0.4": {
+              "post": [
+                -42.0,
+                0.0,
+                -3.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.8": {
+              "post": [
+                18.0,
+                0.0,
+                -3.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_leg": {
+          "rotation": {
+            "0.0": [
+              42.0,
+              0.0,
+              -3.0
+            ],
+            "0.2": {
+              "post": [
+                -22.0,
+                0.0,
+                -3.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.4": {
+              "post": [
+                -48.0,
+                0.0,
+                -3.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.6": {
+              "post": [
+                8.0,
+                0.0,
+                -3.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.8": {
+              "post": [
+                42.0,
+                0.0,
+                -3.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_knee": {
+          "rotation": {
+            "0.0": [
+              35.0,
+              0.0,
+              0.0
+            ],
+            "0.2": {
+              "post": [
+                68.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.4": {
+              "post": [
+                24.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.6": {
+              "post": [
+                28.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.8": {
+              "post": [
+                35.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_foot": {
+          "rotation": {
+            "0.0": [
+              -42.0,
+              0.0,
+              3.0
+            ],
+            "0.4": {
+              "post": [
+                18.0,
+                0.0,
+                3.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.8": {
+              "post": [
+                -42.0,
+                0.0,
+                3.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_arm": {
+          "rotation": {
+            "0.0": [
+              -48.0,
+              -12.0,
+              12.0
+            ],
+            "0.4": {
+              "post": [
+                -62.0,
+                -12.0,
+                14.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.8": {
+              "post": [
+                -48.0,
+                -12.0,
+                12.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_forearm": {
+          "rotation": {
+            "0.0": [
+              -24.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              28.0,
+              0.0,
+              -14.0
+            ],
+            "0.4": {
+              "post": [
+                14.0,
+                0.0,
+                -16.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.8": {
+              "post": [
+                28.0,
+                0.0,
+                -14.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "jetpack_right": {
+          "rotation": {
+            "0.0": [
+              14.0,
+              0.0,
+              6.0
+            ]
+          }
+        },
+        "jetpack_left": {
+          "rotation": {
+            "0.0": [
+              14.0,
+              0.0,
+              -6.0
+            ]
+          }
+        },
+        "thruster_flame_right": {
+          "scale": {
+            "0.0": [
+              1.15,
+              1.65,
+              1.15
+            ],
+            "0.4": [
+              1.3,
+              1.9,
+              1.3
+            ],
+            "0.8": [
+              1.15,
+              1.65,
+              1.15
+            ]
+          }
+        },
+        "thruster_flame_left": {
+          "scale": {
+            "0.0": [
+              1.15,
+              1.65,
+              1.15
+            ],
+            "0.4": [
+              1.3,
+              1.9,
+              1.3
+            ],
+            "0.8": [
+              1.15,
+              1.65,
+              1.15
+            ]
+          }
+        },
+        "cape_upper": {
+          "rotation": {
+            "0.0": [
+              34.0,
+              -4.0,
+              0.0
+            ],
+            "0.4": {
+              "post": [
+                42.0,
+                4.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.8": {
+              "post": [
+                34.0,
+                -4.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "cape_lower": {
+          "rotation": {
+            "0.0": [
+              24.0,
+              5.0,
+              0.0
+            ],
+            "0.4": {
+              "post": [
+                32.0,
+                -5.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.8": {
+              "post": [
+                24.0,
+                5.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "rift_ring_1": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.8": [
+              360.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "rift_ring_2": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.8": [
+              0.0,
+              -360.0,
+              0.0
+            ]
+          }
+        },
+        "rift_ring_3": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.8": [
+              0.0,
+              0.0,
+              360.0
+            ]
+          }
+        },
+        "portal_vortex": {
+          "scale": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "muzzle_flare": {
+          "scale": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_hunter.hover_idle": {
+      "loop": true,
+      "animation_length": 2.0,
+      "bones": {
+        "pelvis": {
+          "position": {
+            "0.0": [
+              0.0,
+              4.5,
+              0.0
+            ],
+            "1.0": {
+              "post": [
+                0.0,
+                6.2,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.0": {
+              "post": [
+                0.0,
+                4.5,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          },
+          "rotation": {
+            "0.0": [
+              8.0,
+              -10.0,
+              0.0
+            ],
+            "1.0": {
+              "post": [
+                11.0,
+                -6.0,
+                2.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.0": {
+              "post": [
+                8.0,
+                -10.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [
+              -10.0,
+              6.0,
+              0.0
+            ],
+            "1.0": {
+              "post": [
+                -13.0,
+                -4.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.0": {
+              "post": [
+                -10.0,
+                6.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_leg": {
+          "rotation": {
+            "0.0": [
+              -24.0,
+              8.0,
+              6.0
+            ],
+            "1.0": {
+              "post": [
+                -32.0,
+                8.0,
+                8.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.0": {
+              "post": [
+                -24.0,
+                8.0,
+                6.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_knee": {
+          "rotation": {
+            "0.0": [
+              46.0,
+              0.0,
+              0.0
+            ],
+            "1.0": {
+              "post": [
+                54.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.0": {
+              "post": [
+                46.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_foot": {
+          "rotation": {
+            "0.0": [
+              28.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "left_leg": {
+          "rotation": {
+            "0.0": [
+              14.0,
+              -6.0,
+              -6.0
+            ],
+            "1.0": {
+              "post": [
+                20.0,
+                -6.0,
+                -8.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.0": {
+              "post": [
+                14.0,
+                -6.0,
+                -6.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_knee": {
+          "rotation": {
+            "0.0": [
+              22.0,
+              0.0,
+              0.0
+            ],
+            "1.0": {
+              "post": [
+                28.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.0": {
+              "post": [
+                22.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_foot": {
+          "rotation": {
+            "0.0": [
+              32.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "right_arm": {
+          "rotation": {
+            "0.0": [
+              -42.0,
+              -10.0,
+              14.0
+            ]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              -26.0,
+              12.0,
+              -16.0
+            ]
+          }
+        },
+        "thruster_flame_right": {
+          "scale": {
+            "0.0": [
+              1.1,
+              1.5,
+              1.1
+            ],
+            "0.5": [
+              1.25,
+              1.75,
+              1.25
+            ],
+            "1.0": [
+              1.05,
+              1.4,
+              1.05
+            ],
+            "1.5": [
+              1.25,
+              1.75,
+              1.25
+            ],
+            "2.0": [
+              1.1,
+              1.5,
+              1.1
+            ]
+          }
+        },
+        "thruster_flame_left": {
+          "scale": {
+            "0.0": [
+              1.1,
+              1.5,
+              1.1
+            ],
+            "0.5": [
+              1.25,
+              1.75,
+              1.25
+            ],
+            "1.0": [
+              1.05,
+              1.4,
+              1.05
+            ],
+            "1.5": [
+              1.25,
+              1.75,
+              1.25
+            ],
+            "2.0": [
+              1.1,
+              1.5,
+              1.1
+            ]
+          }
+        },
+        "cape_upper": {
+          "rotation": {
+            "0.0": [
+              24.0,
+              0.0,
+              0.0
+            ],
+            "1.0": {
+              "post": [
+                30.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "2.0": {
+              "post": [
+                24.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "rift_ring_1": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "2.0": [
+              360.0,
+              180.0,
+              0.0
+            ]
+          }
+        },
+        "rift_ring_2": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "2.0": [
+              -180.0,
+              -360.0,
+              0.0
+            ]
+          }
+        },
+        "rift_ring_3": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "2.0": [
+              180.0,
+              0.0,
+              360.0
+            ]
+          }
+        },
+        "portal_vortex": {
+          "scale": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "muzzle_flare": {
+          "scale": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_hunter.jetpack_dash": {
+      "loop": false,
+      "animation_length": 0.75,
+      "bones": {
+        "pelvis": {
+          "position": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.15": {
+              "post": [
+                0.0,
+                -2.5,
+                2.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.45": {
+              "post": [
+                0.0,
+                4.0,
+                -6.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.75": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          },
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.15": {
+              "post": [
+                12.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.45": {
+              "post": [
+                42.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.75": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.45": {
+              "post": [
+                -38.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.75": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_leg": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.15": [
+              -28.0,
+              0.0,
+              0.0
+            ],
+            "0.45": [
+              24.0,
+              0.0,
+              4.0
+            ],
+            "0.75": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "right_knee": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.15": [
+              48.0,
+              0.0,
+              0.0
+            ],
+            "0.45": [
+              18.0,
+              0.0,
+              0.0
+            ],
+            "0.75": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "left_leg": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.15": [
+              -24.0,
+              0.0,
+              0.0
+            ],
+            "0.45": [
+              32.0,
+              0.0,
+              -4.0
+            ],
+            "0.75": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "left_knee": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.15": [
+              44.0,
+              0.0,
+              0.0
+            ],
+            "0.45": [
+              28.0,
+              0.0,
+              0.0
+            ],
+            "0.75": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "right_arm": {
+          "rotation": {
+            "0.0": [
+              -20.0,
+              0.0,
+              10.0
+            ],
+            "0.45": [
+              34.0,
+              0.0,
+              18.0
+            ],
+            "0.75": [
+              -20.0,
+              0.0,
+              10.0
+            ]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              -20.0,
+              0.0,
+              -10.0
+            ],
+            "0.45": [
+              34.0,
+              0.0,
+              -18.0
+            ],
+            "0.75": [
+              -20.0,
+              0.0,
+              -10.0
+            ]
+          }
+        },
+        "thruster_flame_right": {
+          "scale": {
+            "0.0": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "0.2": [
+              1.6,
+              2.5,
+              1.6
+            ],
+            "0.5": [
+              1.5,
+              2.3,
+              1.5
+            ],
+            "0.75": [
+              0.8,
+              0.8,
+              0.8
+            ]
+          }
+        },
+        "thruster_flame_left": {
+          "scale": {
+            "0.0": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "0.2": [
+              1.6,
+              2.5,
+              1.6
+            ],
+            "0.5": [
+              1.5,
+              2.3,
+              1.5
+            ],
+            "0.75": [
+              0.8,
+              0.8,
+              0.8
+            ]
+          }
+        },
+        "cape_upper": {
+          "rotation": {
+            "0.0": [
+              8.0,
+              0.0,
+              0.0
+            ],
+            "0.45": [
+              52.0,
+              0.0,
+              0.0
+            ],
+            "0.75": [
+              8.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_hunter.blaster_shoot": {
+      "loop": false,
+      "animation_length": 0.55,
+      "bones": {
+        "chest": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.12": {
+              "post": [
+                -2.0,
+                -10.0,
+                0.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.22": {
+              "post": [
+                -7.0,
+                -14.0,
+                2.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.55": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.12": [
+              2.0,
+              10.0,
+              0.0
+            ],
+            "0.22": [
+              5.0,
+              12.0,
+              0.0
+            ],
+            "0.55": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "right_arm": {
+          "rotation": {
+            "0.0": [
+              -24.0,
+              -6.0,
+              8.0
+            ],
+            "0.12": {
+              "post": [
+                -88.0,
+                -4.0,
+                2.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.22": {
+              "post": [
+                -104.0,
+                -4.0,
+                4.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.36": {
+              "post": [
+                -86.0,
+                -4.0,
+                2.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.55": {
+              "post": [
+                -24.0,
+                -6.0,
+                8.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_forearm": {
+          "rotation": {
+            "0.0": [
+              -18.0,
+              0.0,
+              0.0
+            ],
+            "0.12": [
+              -4.0,
+              0.0,
+              0.0
+            ],
+            "0.22": [
+              -14.0,
+              0.0,
+              0.0
+            ],
+            "0.55": [
+              -18.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "blaster_slide": {
+          "position": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.14": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.22": {
+              "post": [
+                0.0,
+                1.6,
+                0.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.40": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "blaster_coils": {
+          "scale": {
+            "0.0": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "0.15": [
+              1.35,
+              1.1,
+              1.35
+            ],
+            "0.40": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "muzzle_flare": {
+          "scale": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.14": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.18": {
+              "post": [
+                1.4,
+                1.5,
+                1.4
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.30": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "rotation": {
+            "0.14": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.30": [
+              0.0,
+              90.0,
+              0.0
+            ]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              -18.0,
+              8.0,
+              -10.0
+            ],
+            "0.22": [
+              10.0,
+              8.0,
+              -18.0
+            ],
+            "0.55": [
+              -18.0,
+              8.0,
+              -10.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_hunter.blaster_rapid_burst": {
+      "loop": false,
+      "animation_length": 1.1,
+      "bones": {
+        "chest": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.15": [
+              -5.0,
+              -12.0,
+              0.0
+            ],
+            "0.45": [
+              -7.0,
+              -14.0,
+              0.0
+            ],
+            "0.75": [
+              -9.0,
+              -16.0,
+              0.0
+            ],
+            "1.1": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_arm": {
+          "rotation": {
+            "0.0": [
+              -24.0,
+              -6.0,
+              8.0
+            ],
+            "0.12": [
+              -88.0,
+              -4.0,
+              2.0
+            ],
+            "0.20": [
+              -100.0,
+              -4.0,
+              3.0
+            ],
+            "0.32": [
+              -88.0,
+              -4.0,
+              2.0
+            ],
+            "0.45": [
+              -102.0,
+              -4.0,
+              3.0
+            ],
+            "0.58": [
+              -88.0,
+              -4.0,
+              2.0
+            ],
+            "0.75": [
+              -105.0,
+              -4.0,
+              4.0
+            ],
+            "0.90": [
+              -88.0,
+              -4.0,
+              2.0
+            ],
+            "1.1": {
+              "post": [
+                -24.0,
+                -6.0,
+                8.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "blaster_slide": {
+          "position": {
+            "0.12": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.20": [
+              0.0,
+              1.6,
+              0.0
+            ],
+            "0.32": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.45": [
+              0.0,
+              1.6,
+              0.0
+            ],
+            "0.58": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.75": [
+              0.0,
+              1.8,
+              0.0
+            ],
+            "0.92": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "muzzle_flare": {
+          "scale": {
+            "0.12": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.16": [
+              1.3,
+              1.4,
+              1.3
+            ],
+            "0.26": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.40": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.45": [
+              1.4,
+              1.5,
+              1.4
+            ],
+            "0.55": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.70": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.75": [
+              1.6,
+              1.7,
+              1.6
+            ],
+            "0.88": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_hunter.blaster_overcharge_beam": {
+      "loop": false,
+      "animation_length": 1.8,
+      "bones": {
+        "pelvis": {
+          "position": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.35": {
+              "post": [
+                0.0,
+                -1.2,
+                1.5
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.45": [
+              0.0,
+              -1.5,
+              2.0
+            ],
+            "1.8": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "chest": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.35": [
+              6.0,
+              -18.0,
+              0.0
+            ],
+            "0.50": [
+              -6.0,
+              -20.0,
+              0.0
+            ],
+            "1.40": [
+              -8.0,
+              -20.0,
+              0.0
+            ],
+            "1.8": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_arm": {
+          "rotation": {
+            "0.0": [
+              -24.0,
+              -6.0,
+              8.0
+            ],
+            "0.35": {
+              "post": [
+                -85.0,
+                -14.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.50": [
+              -92.0,
+              -14.0,
+              0.0
+            ],
+            "1.40": [
+              -94.0,
+              -14.0,
+              0.0
+            ],
+            "1.8": {
+              "post": [
+                -24.0,
+                -6.0,
+                8.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              -18.0,
+              8.0,
+              -10.0
+            ],
+            "0.35": {
+              "post": [
+                -76.0,
+                -34.0,
+                -12.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.40": [
+              -80.0,
+              -34.0,
+              -12.0
+            ],
+            "1.8": {
+              "post": [
+                -18.0,
+                8.0,
+                -10.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_forearm": {
+          "rotation": {
+            "0.0": [
+              -26.0,
+              0.0,
+              0.0
+            ],
+            "0.35": [
+              -32.0,
+              0.0,
+              0.0
+            ],
+            "1.8": [
+              -26.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "blaster_slide": {
+          "position": {
+            "0.35": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.50": [
+              0.0,
+              2.0,
+              0.0
+            ],
+            "1.40": [
+              0.0,
+              2.0,
+              0.0
+            ],
+            "1.65": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "blaster_coils": {
+          "scale": {
+            "0.0": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "0.40": [
+              1.6,
+              1.2,
+              1.6
+            ],
+            "1.40": [
+              1.6,
+              1.2,
+              1.6
+            ],
+            "1.70": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "muzzle_flare": {
+          "scale": {
+            "0.45": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.52": [
+              1.8,
+              2.4,
+              1.8
+            ],
+            "0.75": [
+              1.4,
+              2.0,
+              1.4
+            ],
+            "1.00": [
+              1.9,
+              2.5,
+              1.9
+            ],
+            "1.25": [
+              1.5,
+              2.1,
+              1.5
+            ],
+            "1.45": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "rotation": {
+            "0.45": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1.45": [
+              0.0,
+              720.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_hunter.portal_gun_fire": {
+      "loop": false,
+      "animation_length": 1.3,
+      "bones": {
+        "chest": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.25": {
+              "post": [
+                -4.0,
+                14.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.95": [
+              -6.0,
+              16.0,
+              0.0
+            ],
+            "1.3": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.25": [
+              -6.0,
+              -14.0,
+              0.0
+            ],
+            "0.95": [
+              -8.0,
+              -14.0,
+              0.0
+            ],
+            "1.3": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              -18.0,
+              8.0,
+              -10.0
+            ],
+            "0.25": {
+              "post": [
+                -94.0,
+                6.0,
+                -4.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.55": [
+              -102.0,
+              6.0,
+              -4.0
+            ],
+            "0.95": [
+              -94.0,
+              6.0,
+              -4.0
+            ],
+            "1.3": {
+              "post": [
+                -18.0,
+                8.0,
+                -10.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_forearm": {
+          "rotation": {
+            "0.0": [
+              -26.0,
+              0.0,
+              0.0
+            ],
+            "0.25": [
+              -6.0,
+              0.0,
+              0.0
+            ],
+            "0.95": [
+              -6.0,
+              0.0,
+              0.0
+            ],
+            "1.3": [
+              -26.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "rift_ring_1": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1.3": [
+              1080.0,
+              540.0,
+              0.0
+            ]
+          }
+        },
+        "rift_ring_2": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1.3": [
+              -540.0,
+              -1080.0,
+              540.0
+            ]
+          }
+        },
+        "rift_ring_3": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1.3": [
+              720.0,
+              720.0,
+              -1080.0
+            ]
+          }
+        },
+        "black_hole_core": {
+          "scale": {
+            "0.0": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "0.40": [
+              1.8,
+              1.8,
+              1.8
+            ],
+            "0.95": [
+              1.6,
+              1.6,
+              1.6
+            ],
+            "1.3": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "portal_vortex": {
+          "scale": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.25": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.42": {
+              "post": [
+                1.45,
+                1.0,
+                1.45
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.90": [
+              1.35,
+              1.0,
+              1.35
+            ],
+            "1.12": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          },
+          "rotation": {
+            "0.25": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1.12": [
+              0.0,
+              540.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_hunter.portal_barrage": {
+      "loop": false,
+      "animation_length": 2.0,
+      "bones": {
+        "chest": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.30": [
+              -4.0,
+              28.0,
+              0.0
+            ],
+            "1.00": [
+              -4.0,
+              0.0,
+              0.0
+            ],
+            "1.65": [
+              -4.0,
+              -24.0,
+              0.0
+            ],
+            "2.0": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              -18.0,
+              8.0,
+              -10.0
+            ],
+            "0.30": {
+              "post": [
+                -92.0,
+                24.0,
+                -6.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "1.00": [
+              -96.0,
+              0.0,
+              -4.0
+            ],
+            "1.65": [
+              -92.0,
+              -24.0,
+              -2.0
+            ],
+            "2.0": {
+              "post": [
+                -18.0,
+                8.0,
+                -10.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "rift_ring_1": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "2.0": [
+              1440.0,
+              720.0,
+              0.0
+            ]
+          }
+        },
+        "rift_ring_2": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "2.0": [
+              -720.0,
+              -1440.0,
+              0.0
+            ]
+          }
+        },
+        "rift_ring_3": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "2.0": [
+              720.0,
+              0.0,
+              1440.0
+            ]
+          }
+        },
+        "portal_vortex": {
+          "scale": {
+            "0.25": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.40": [
+              1.3,
+              1.0,
+              1.3
+            ],
+            "0.65": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.85": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1.00": [
+              1.4,
+              1.0,
+              1.4
+            ],
+            "1.25": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1.45": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1.60": [
+              1.5,
+              1.0,
+              1.5
+            ],
+            "1.85": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "rotation": {
+            "0.25": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1.85": [
+              0.0,
+              1080.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_hunter.gravity_vortex_pull": {
+      "loop": false,
+      "animation_length": 1.9,
+      "bones": {
+        "pelvis": {
+          "position": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.30": [
+              0.0,
+              -1.6,
+              2.0
+            ],
+            "1.50": [
+              0.0,
+              -1.8,
+              2.5
+            ],
+            "1.9": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "right_leg": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.30": [
+              -18.0,
+              14.0,
+              8.0
+            ],
+            "1.50": [
+              -18.0,
+              14.0,
+              8.0
+            ],
+            "1.9": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "right_knee": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.30": [
+              28.0,
+              0.0,
+              0.0
+            ],
+            "1.50": [
+              28.0,
+              0.0,
+              0.0
+            ],
+            "1.9": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "left_leg": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.30": [
+              16.0,
+              -14.0,
+              -8.0
+            ],
+            "1.50": [
+              16.0,
+              -14.0,
+              -8.0
+            ],
+            "1.9": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "left_knee": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.30": [
+              24.0,
+              0.0,
+              0.0
+            ],
+            "1.50": [
+              24.0,
+              0.0,
+              0.0
+            ],
+            "1.9": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              -18.0,
+              8.0,
+              -10.0
+            ],
+            "0.30": {
+              "post": [
+                -86.0,
+                10.0,
+                -4.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "1.50": [
+              -86.0,
+              10.0,
+              -4.0
+            ],
+            "1.9": {
+              "post": [
+                -18.0,
+                8.0,
+                -10.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "left_forearm": {
+          "rotation": {
+            "0.0": [
+              -26.0,
+              0.0,
+              0.0
+            ],
+            "0.30": [
+              -4.0,
+              0.0,
+              0.0
+            ],
+            "1.50": [
+              -4.0,
+              0.0,
+              0.0
+            ],
+            "1.9": [
+              -26.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "rift_ring_1": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1.9": [
+              -1080.0,
+              -540.0,
+              0.0
+            ]
+          }
+        },
+        "rift_ring_2": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1.9": [
+              540.0,
+              1080.0,
+              -540.0
+            ]
+          }
+        },
+        "rift_ring_3": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1.9": [
+              -720.0,
+              -720.0,
+              1080.0
+            ]
+          }
+        },
+        "portal_vortex": {
+          "scale": {
+            "0.25": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.45": {
+              "post": [
+                1.85,
+                1.0,
+                1.85
+              ],
+              "easing": "easeOutBack"
+            },
+            "1.45": [
+              1.95,
+              1.0,
+              1.95
+            ],
+            "1.65": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "rotation": {
+            "0.25": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1.65": [
+              0.0,
+              -900.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_hunter.teleport_warp": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.95,
+      "bones": {
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              -18.0,
+              8.0,
+              -10.0
+            ],
+            "0.22": {
+              "post": [
+                -34.0,
+                -22.0,
+                14.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.55": [
+              -26.0,
+              -28.0,
+              18.0
+            ]
+          }
+        },
+        "left_forearm": {
+          "rotation": {
+            "0.0": [
+              -26.0,
+              0.0,
+              0.0
+            ],
+            "0.22": [
+              -18.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "rift_ring_1": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.95": [
+              1080.0,
+              540.0,
+              0.0
+            ]
+          }
+        },
+        "rift_ring_2": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.95": [
+              -540.0,
+              -1080.0,
+              0.0
+            ]
+          }
+        },
+        "rift_ring_3": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.95": [
+              720.0,
+              0.0,
+              1080.0
+            ]
+          }
+        },
+        "portal_vortex": {
+          "scale": {
+            "0.15": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.35": {
+              "post": [
+                2.4,
+                1.0,
+                2.4
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.75": [
+              2.2,
+              1.0,
+              2.2
+            ],
+            "0.95": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "rotation": {
+            "0.15": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.95": [
+              0.0,
+              720.0,
+              0.0
+            ]
+          }
+        },
+        "pelvis": {
+          "position": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.40": {
+              "post": [
+                0.0,
+                -3.5,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.85": {
+              "post": [
+                0.0,
+                -14.0,
+                0.0
+              ],
+              "easing": "easeInQuad"
+            }
+          },
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.40": [
+              14.0,
+              45.0,
+              0.0
+            ],
+            "0.85": [
+              28.0,
+              360.0,
+              0.0
+            ]
+          },
+          "scale": {
+            "0.0": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "0.45": [
+              0.95,
+              0.85,
+              0.95
+            ],
+            "0.85": [
+              0.01,
+              0.01,
+              0.01
+            ]
+          }
+        },
+        "right_leg": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.45": [
+              -38.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "right_knee": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.45": [
+              72.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "left_leg": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.45": [
+              -34.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "left_knee": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.45": [
+              68.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_hunter.teleport_emerge": {
+      "loop": false,
+      "animation_length": 0.85,
+      "bones": {
+        "pelvis": {
+          "position": {
+            "0.0": [
+              0.0,
+              -14.0,
+              0.0
+            ],
+            "0.40": {
+              "post": [
+                0.0,
+                -3.0,
+                0.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.85": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          },
+          "rotation": {
+            "0.0": [
+              24.0,
+              -360.0,
+              0.0
+            ],
+            "0.40": {
+              "post": [
+                16.0,
+                -15.0,
+                0.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.85": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          },
+          "scale": {
+            "0.0": [
+              0.01,
+              0.01,
+              0.01
+            ],
+            "0.35": {
+              "post": [
+                1.05,
+                0.92,
+                1.05
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.85": {
+              "post": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_leg": {
+          "rotation": {
+            "0.0": [
+              -42.0,
+              10.0,
+              6.0
+            ],
+            "0.45": [
+              -34.0,
+              10.0,
+              6.0
+            ],
+            "0.85": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "right_knee": {
+          "rotation": {
+            "0.0": [
+              76.0,
+              0.0,
+              0.0
+            ],
+            "0.45": [
+              62.0,
+              0.0,
+              0.0
+            ],
+            "0.85": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "left_leg": {
+          "rotation": {
+            "0.0": [
+              12.0,
+              -10.0,
+              -6.0
+            ],
+            "0.45": [
+              16.0,
+              -10.0,
+              -6.0
+            ],
+            "0.85": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "left_knee": {
+          "rotation": {
+            "0.0": [
+              44.0,
+              0.0,
+              0.0
+            ],
+            "0.45": [
+              36.0,
+              0.0,
+              0.0
+            ],
+            "0.85": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "right_arm": {
+          "rotation": {
+            "0.0": [
+              -45.0,
+              -20.0,
+              24.0
+            ],
+            "0.45": {
+              "post": [
+                -68.0,
+                -12.0,
+                10.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.85": [
+              -24.0,
+              -6.0,
+              8.0
+            ]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              -32.0,
+              -18.0,
+              12.0
+            ],
+            "0.45": [
+              -38.0,
+              14.0,
+              -18.0
+            ],
+            "0.85": [
+              -18.0,
+              8.0,
+              -10.0
+            ]
+          }
+        },
+        "portal_vortex": {
+          "scale": {
+            "0.0": [
+              2.2,
+              1.0,
+              2.2
+            ],
+            "0.35": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "0.55": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.55": [
+              0.0,
+              -540.0,
+              0.0
+            ]
+          }
+        },
+        "thruster_flame_right": {
+          "scale": {
+            "0.15": [
+              1.3,
+              1.8,
+              1.3
+            ],
+            "0.55": [
+              0.8,
+              0.8,
+              0.8
+            ]
+          }
+        },
+        "thruster_flame_left": {
+          "scale": {
+            "0.15": [
+              1.3,
+              1.8,
+              1.3
+            ],
+            "0.55": [
+              0.8,
+              0.8,
+              0.8
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_hunter.melee_blaster_strike": {
+      "loop": false,
+      "animation_length": 0.8,
+      "bones": {
+        "pelvis": {
+          "position": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.22": [
+              0.0,
+              0.5,
+              2.5
+            ],
+            "0.42": {
+              "post": [
+                0.0,
+                -1.0,
+                -4.5
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.8": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          },
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.22": [
+              -6.0,
+              -28.0,
+              0.0
+            ],
+            "0.42": {
+              "post": [
+                14.0,
+                34.0,
+                0.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.8": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "chest": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.22": [
+              -8.0,
+              -24.0,
+              -6.0
+            ],
+            "0.42": {
+              "post": [
+                16.0,
+                32.0,
+                8.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.8": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_arm": {
+          "rotation": {
+            "0.0": [
+              -24.0,
+              -6.0,
+              8.0
+            ],
+            "0.22": [
+              -38.0,
+              -48.0,
+              42.0
+            ],
+            "0.42": {
+              "post": [
+                -106.0,
+                36.0,
+                -18.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.8": {
+              "post": [
+                -24.0,
+                -6.0,
+                8.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "right_forearm": {
+          "rotation": {
+            "0.0": [
+              -18.0,
+              0.0,
+              0.0
+            ],
+            "0.22": [
+              -54.0,
+              0.0,
+              0.0
+            ],
+            "0.42": [
+              -12.0,
+              0.0,
+              0.0
+            ],
+            "0.8": [
+              -18.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              -18.0,
+              8.0,
+              -10.0
+            ],
+            "0.42": [
+              32.0,
+              12.0,
+              -22.0
+            ],
+            "0.8": [
+              -18.0,
+              8.0,
+              -10.0
+            ]
+          }
+        },
+        "right_leg": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.42": [
+              -34.0,
+              0.0,
+              0.0
+            ],
+            "0.8": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "right_knee": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.42": [
+              42.0,
+              0.0,
+              0.0
+            ],
+            "0.8": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_hunter.aerial_jump_slam": {
+      "loop": false,
+      "animation_length": 1.45,
+      "bones": {
+        "pelvis": {
+          "position": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.18": {
+              "post": [
+                0.0,
+                -3.5,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.55": {
+              "post": [
+                0.0,
+                15.0,
+                -2.0
+              ],
+              "easing": "easeOutQuad"
+            },
+            "0.90": {
+              "post": [
+                0.0,
+                -3.2,
+                -3.0
+              ],
+              "easing": "easeInQuad"
+            },
+            "1.45": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          },
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.18": [
+              18.0,
+              0.0,
+              0.0
+            ],
+            "0.55": [
+              185.0,
+              0.0,
+              0.0
+            ],
+            "0.90": [
+              382.0,
+              0.0,
+              0.0
+            ],
+            "1.45": [
+              360.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "right_leg": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.18": [
+              -44.0,
+              0.0,
+              6.0
+            ],
+            "0.55": [
+              -68.0,
+              0.0,
+              6.0
+            ],
+            "0.90": [
+              -46.0,
+              12.0,
+              8.0
+            ],
+            "1.45": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "right_knee": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.18": [
+              78.0,
+              0.0,
+              0.0
+            ],
+            "0.55": [
+              96.0,
+              0.0,
+              0.0
+            ],
+            "0.90": [
+              82.0,
+              0.0,
+              0.0
+            ],
+            "1.45": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "left_leg": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.18": [
+              -44.0,
+              0.0,
+              -6.0
+            ],
+            "0.55": [
+              -68.0,
+              0.0,
+              -6.0
+            ],
+            "0.90": [
+              22.0,
+              -12.0,
+              -8.0
+            ],
+            "1.45": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "left_knee": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.18": [
+              78.0,
+              0.0,
+              0.0
+            ],
+            "0.55": [
+              96.0,
+              0.0,
+              0.0
+            ],
+            "0.90": [
+              38.0,
+              0.0,
+              0.0
+            ],
+            "1.45": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "right_arm": {
+          "rotation": {
+            "0.0": [
+              -24.0,
+              -6.0,
+              8.0
+            ],
+            "0.55": [
+              -145.0,
+              0.0,
+              12.0
+            ],
+            "0.90": {
+              "post": [
+                -74.0,
+                -14.0,
+                4.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "1.45": [
+              -24.0,
+              -6.0,
+              8.0
+            ]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              -18.0,
+              8.0,
+              -10.0
+            ],
+            "0.55": [
+              -145.0,
+              0.0,
+              -12.0
+            ],
+            "0.90": {
+              "post": [
+                -68.0,
+                14.0,
+                -4.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "1.45": [
+              -18.0,
+              8.0,
+              -10.0
+            ]
+          }
+        },
+        "thruster_flame_right": {
+          "scale": {
+            "0.18": [
+              1.5,
+              2.4,
+              1.5
+            ],
+            "0.90": [
+              1.6,
+              2.5,
+              1.6
+            ],
+            "1.30": [
+              0.8,
+              0.8,
+              0.8
+            ]
+          }
+        },
+        "thruster_flame_left": {
+          "scale": {
+            "0.18": [
+              1.5,
+              2.4,
+              1.5
+            ],
+            "0.90": [
+              1.6,
+              2.5,
+              1.6
+            ],
+            "1.30": [
+              0.8,
+              0.8,
+              0.8
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_hunter.energy_shield_block": {
+      "loop": true,
+      "animation_length": 1.2,
+      "bones": {
+        "pelvis": {
+          "position": {
+            "0.0": [
+              0.0,
+              -1.5,
+              1.5
+            ],
+            "0.6": {
+              "post": [
+                0.0,
+                -1.9,
+                1.8
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.2": {
+              "post": [
+                0.0,
+                -1.5,
+                1.5
+              ],
+              "easing": "easeInOutSine"
+            }
+          },
+          "rotation": {
+            "0.0": [
+              8.0,
+              26.0,
+              0.0
+            ]
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [
+              -6.0,
+              -24.0,
+              0.0
+            ]
+          }
+        },
+        "right_leg": {
+          "rotation": {
+            "0.0": [
+              14.0,
+              -12.0,
+              6.0
+            ]
+          }
+        },
+        "right_knee": {
+          "rotation": {
+            "0.0": [
+              24.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "left_leg": {
+          "rotation": {
+            "0.0": [
+              -24.0,
+              14.0,
+              -6.0
+            ]
+          }
+        },
+        "left_knee": {
+          "rotation": {
+            "0.0": [
+              34.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              -78.0,
+              -24.0,
+              12.0
+            ]
+          }
+        },
+        "left_forearm": {
+          "rotation": {
+            "0.0": [
+              -38.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "right_arm": {
+          "rotation": {
+            "0.0": [
+              -38.0,
+              -18.0,
+              14.0
+            ]
+          }
+        },
+        "portal_vortex": {
+          "scale": {
+            "0.0": [
+              1.55,
+              1.0,
+              1.55
+            ],
+            "0.6": {
+              "post": [
+                1.68,
+                1.0,
+                1.68
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.2": {
+              "post": [
+                1.55,
+                1.0,
+                1.55
+              ],
+              "easing": "easeInOutSine"
+            }
+          },
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1.2": [
+              0.0,
+              360.0,
+              0.0
+            ]
+          }
+        },
+        "rift_ring_1": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1.2": [
+              720.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "rift_ring_2": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "1.2": [
+              0.0,
+              -720.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_hunter.phase_enrage": {
+      "loop": false,
+      "animation_length": 2.0,
+      "bones": {
+        "pelvis": {
+          "position": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.35": {
+              "post": [
+                0.0,
+                -2.5,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "0.75": {
+              "post": [
+                0.0,
+                2.0,
+                0.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "1.60": [
+              0.0,
+              1.5,
+              0.0
+            ],
+            "2.0": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "chest": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.35": [
+              18.0,
+              0.0,
+              0.0
+            ],
+            "0.75": {
+              "post": [
+                -22.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "1.60": [
+              -18.0,
+              0.0,
+              0.0
+            ],
+            "2.0": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.35": [
+              22.0,
+              0.0,
+              0.0
+            ],
+            "0.75": {
+              "post": [
+                -32.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "1.60": [
+              -28.0,
+              0.0,
+              0.0
+            ],
+            "2.0": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "right_arm": {
+          "rotation": {
+            "0.0": [
+              -24.0,
+              -6.0,
+              8.0
+            ],
+            "0.35": [
+              -56.0,
+              -34.0,
+              -24.0
+            ],
+            "0.75": {
+              "post": [
+                24.0,
+                28.0,
+                58.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "1.60": [
+              20.0,
+              24.0,
+              52.0
+            ],
+            "2.0": [
+              -24.0,
+              -6.0,
+              8.0
+            ]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              -18.0,
+              8.0,
+              -10.0
+            ],
+            "0.35": [
+              -56.0,
+              34.0,
+              24.0
+            ],
+            "0.75": {
+              "post": [
+                24.0,
+                -28.0,
+                -58.0
+              ],
+              "easing": "easeOutBack"
+            },
+            "1.60": [
+              20.0,
+              -24.0,
+              -52.0
+            ],
+            "2.0": [
+              -18.0,
+              8.0,
+              -10.0
+            ]
+          }
+        },
+        "chest_core": {
+          "scale": {
+            "0.0": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "0.75": [
+              1.65,
+              1.65,
+              1.5
+            ],
+            "1.60": [
+              1.5,
+              1.5,
+              1.4
+            ],
+            "2.0": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "thruster_flame_right": {
+          "scale": {
+            "0.0": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "0.75": [
+              1.7,
+              2.6,
+              1.7
+            ],
+            "1.60": [
+              1.5,
+              2.2,
+              1.5
+            ],
+            "2.0": [
+              0.8,
+              0.8,
+              0.8
+            ]
+          }
+        },
+        "thruster_flame_left": {
+          "scale": {
+            "0.0": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "0.75": [
+              1.7,
+              2.6,
+              1.7
+            ],
+            "1.60": [
+              1.5,
+              2.2,
+              1.5
+            ],
+            "2.0": [
+              0.8,
+              0.8,
+              0.8
+            ]
+          }
+        },
+        "rift_ring_1": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "2.0": [
+              1800.0,
+              900.0,
+              0.0
+            ]
+          }
+        },
+        "rift_ring_2": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "2.0": [
+              -900.0,
+              -1800.0,
+              900.0
+            ]
+          }
+        },
+        "rift_ring_3": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "2.0": [
+              900.0,
+              900.0,
+              -1800.0
+            ]
+          }
+        },
+        "cape_upper": {
+          "rotation": {
+            "0.0": [
+              8.0,
+              0.0,
+              0.0
+            ],
+            "0.75": [
+              46.0,
+              0.0,
+              0.0
+            ],
+            "2.0": [
+              8.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_hunter.hurt": {
+      "loop": false,
+      "animation_length": 0.45,
+      "bones": {
+        "pelvis": {
+          "position": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.12": {
+              "post": [
+                0.0,
+                -0.8,
+                2.2
+              ],
+              "easing": "easeOutBack"
+            },
+            "0.45": {
+              "post": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "easing": "easeInOutSine"
+            }
+          },
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.12": [
+              -10.0,
+              8.0,
+              -4.0
+            ],
+            "0.45": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "chest": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.12": [
+              -14.0,
+              10.0,
+              -6.0
+            ],
+            "0.45": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.12": [
+              -18.0,
+              -12.0,
+              8.0
+            ],
+            "0.45": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "right_arm": {
+          "rotation": {
+            "0.0": [
+              -24.0,
+              -6.0,
+              8.0
+            ],
+            "0.12": [
+              -46.0,
+              -24.0,
+              26.0
+            ],
+            "0.45": [
+              -24.0,
+              -6.0,
+              8.0
+            ]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              -18.0,
+              8.0,
+              -10.0
+            ],
+            "0.12": [
+              -42.0,
+              24.0,
+              -28.0
+            ],
+            "0.45": [
+              -18.0,
+              8.0,
+              -10.0
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_hunter.death": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 2.2,
+      "bones": {
+        "pelvis": {
+          "position": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.45": [
+              0.0,
+              -1.5,
+              2.0
+            ],
+            "0.95": {
+              "post": [
+                0.0,
+                -6.8,
+                1.0
+              ],
+              "easing": "easeInOutSine"
+            },
+            "1.55": {
+              "post": [
+                0.0,
+                -14.5,
+                -4.0
+              ],
+              "easing": "easeInQuad"
+            },
+            "1.80": {
+              "post": [
+                0.0,
+                -14.2,
+                -4.5
+              ],
+              "easing": "easeOutBack"
+            }
+          },
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.45": [
+              -12.0,
+              10.0,
+              -4.0
+            ],
+            "0.95": [
+              14.0,
+              -8.0,
+              6.0
+            ],
+            "1.55": [
+              84.0,
+              -12.0,
+              8.0
+            ],
+            "1.80": [
+              88.0,
+              -12.0,
+              8.0
+            ]
+          }
+        },
+        "chest": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.45": [
+              18.0,
+              -12.0,
+              0.0
+            ],
+            "0.95": [
+              26.0,
+              8.0,
+              0.0
+            ],
+            "1.55": [
+              6.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.45": [
+              -22.0,
+              14.0,
+              10.0
+            ],
+            "0.95": [
+              28.0,
+              -18.0,
+              -12.0
+            ],
+            "1.55": [
+              -14.0,
+              22.0,
+              16.0
+            ]
+          }
+        },
+        "right_leg": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.95": [
+              -64.0,
+              8.0,
+              6.0
+            ],
+            "1.55": [
+              -12.0,
+              12.0,
+              8.0
+            ]
+          }
+        },
+        "right_knee": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.95": [
+              96.0,
+              0.0,
+              0.0
+            ],
+            "1.55": [
+              24.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "left_leg": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.95": [
+              38.0,
+              -8.0,
+              -6.0
+            ],
+            "1.55": [
+              -8.0,
+              -14.0,
+              -10.0
+            ]
+          }
+        },
+        "left_knee": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.95": [
+              64.0,
+              0.0,
+              0.0
+            ],
+            "1.55": [
+              18.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "right_arm": {
+          "rotation": {
+            "0.0": [
+              -24.0,
+              -6.0,
+              8.0
+            ],
+            "0.45": [
+              -58.0,
+              -36.0,
+              -28.0
+            ],
+            "1.55": [
+              -14.0,
+              18.0,
+              34.0
+            ]
+          }
+        },
+        "left_arm": {
+          "rotation": {
+            "0.0": [
+              -18.0,
+              8.0,
+              -10.0
+            ],
+            "0.45": [
+              -34.0,
+              22.0,
+              -26.0
+            ],
+            "1.55": [
+              -72.0,
+              -16.0,
+              -28.0
+            ]
+          }
+        },
+        "rift_ring_1": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.95": [
+              720.0,
+              360.0,
+              180.0
+            ],
+            "1.60": [
+              810.0,
+              390.0,
+              210.0
+            ]
+          }
+        },
+        "rift_ring_2": {
+          "rotation": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "0.95": [
+              -540.0,
+              -720.0,
+              240.0
+            ],
+            "1.60": [
+              -600.0,
+              -760.0,
+              265.0
+            ]
+          }
+        },
+        "thruster_flame_right": {
+          "scale": {
+            "0.0": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "0.60": [
+              1.2,
+              1.4,
+              1.2
+            ],
+            "1.10": [
+              0.4,
+              0.3,
+              0.4
+            ],
+            "1.40": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "thruster_flame_left": {
+          "scale": {
+            "0.0": [
+              0.8,
+              0.8,
+              0.8
+            ],
+            "0.60": [
+              1.2,
+              1.4,
+              1.2
+            ],
+            "1.10": [
+              0.4,
+              0.3,
+              0.4
+            ],
+            "1.40": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "helmet_visor": {
+          "scale": {
+            "0.0": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "1.65": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "1.80": [
+              1.0,
+              0.1,
+              1.0
+            ],
+            "1.95": [
+              1.0,
+              0.8,
+              1.0
+            ],
+            "2.15": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "chest_core": {
+          "scale": {
+            "0.0": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "1.60": [
+              1.3,
+              1.3,
+              1.3
+            ],
+            "2.15": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "portal_vortex": {
+          "scale": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "muzzle_flare": {
+          "scale": {
+            "0.0": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

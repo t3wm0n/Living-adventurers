@@ -58,7 +58,7 @@ public class AbyssalFluxBlockEntity extends BlockEntity {
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, AbyssalFluxBlockEntity be) {
-        if (level.getGameTime() % 5 != 0 || !be.stored.isEmpty() || be.locked) return;
+        if (level.getGameTime() % 5 != 0 || !be.stored.isEmpty() || be.locked || state.getValue(AbyssalFluxBlock.ANIMATING)) return;
         for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, new AABB(pos))) {
             ItemStack stack = item.getItem();
             if (!be.accepts(stack)) continue;

@@ -450,4 +450,126 @@ public final class ArenaFx {
             level.sendParticles(ParticleTypes.ITEM_SLIME, p.getX(), p.getY() + 0.2, p.getZ(), 6, 0.3, 0.1, 0.3, 0.02);
         }
     }
+
+    // ---- cosmic hunter: spaceship emergency red alert & anti-gravity levitation panels ----
+
+    /** Centres of the four 5x5 anti-gravity panels on the cruiser deck. */
+    public static List<BlockPos> gravPanels(DungeonData.Plot plot) {
+        BlockPos c = DungeonLayout.arenaCenter(plot);
+        return List.of(c.offset(-8, 0, -8), c.offset(8, 0, -8), c.offset(-8, 0, 8), c.offset(8, 0, 8));
+    }
+
+    /** Switches cruiser lighting from cyan to emergency red alert at 50% boss HP. */
+    public static void shipAlert(ServerLevel level, DungeonData.Plot plot) {
+        BlockPos c = DungeonLayout.arenaCenter(plot);
+        int half = DungeonLayout.arenaSize(plot) / 2;
+        int floor = DungeonLayout.arenaFloor(plot);
+        int top = floor + DungeonLayout.arenaHeight(plot);
+        BlockState red = Blocks.RED_STAINED_GLASS.defaultBlockState();
+        for (int x = c.getX() - half - 1; x <= c.getX() + half + 1; x++) {
+            for (int z = c.getZ() - half - 1; z <= c.getZ() + half + 1; z++) {
+                for (int y = floor + 1; y <= top; y++) {
+                    BlockPos pos = new BlockPos(x, y, z);
+                    if (level.getBlockState(pos).is(Blocks.LIGHT_BLUE_STAINED_GLASS)) put(level, pos, red);
+                }
+            }
+        }
+        level.playSound(null, c, SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 3.0F, 0.5F);
+        level.playSound(null, c, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 1.5F, 0.6F);
+    }
+
+    /** Runtime controller for the four deck gravity panels: warns, then disables gravity (Levitation) above active pads. */
+    public static final class ShipGravity {
+        private static final int WARN_TICKS = 30;
+        private static final int ACTIVE_TICKS = 70;
+        private final List<BlockPos> panels;
+        private final int[] active = {-1, -1};
+        private int timer = 90;
+        private int phase; // 0 = idle, 1 = warning, 2 = active
+
+        public ShipGravity(DungeonData.Plot plot) {
+            this.panels = gravPanels(plot);
+        }
+
+        private void paint(ServerLevel level, int index, BlockState glass) {
+            if (index < 0 || index >= panels.size()) return;
+            BlockPos p = panels.get(index);
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    BlockPos cell = p.offset(dx, 0, dz);
+                    BlockState cur = level.getBlockState(cell);
+                    if (cur.is(Blocks.GRAY_STAINED_GLASS) || cur.is(Blocks.CYAN_STAINED_GLASS) || cur.is(Blocks.MAGENTA_STAINED_GLASS)) {
+                        put(level, cell, glass);
+                    }
+                }
+            }
+        }
+
+        public void deactivateAll(ServerLevel level) {
+            for (int i = 0; i < panels.size(); i++) paint(level, i, Blocks.GRAY_STAINED_GLASS.defaultBlockState());
+            active[0] = -1;
+            active[1] = -1;
+            phase = 0;
+        }
+
+        public void tick(ServerLevel level, LivingEntity boss, boolean enraged) {
+            if (--timer <= 0) {
+                if (phase == 0) {
+                    int first = level.random.nextInt(panels.size());
+                    active[0] = first;
+                    active[1] = enraged ? (first + 1 + level.random.nextInt(panels.size() - 1)) % panels.size() : -1;
+                    for (int idx : active) {
+                        if (idx < 0) continue;
+                        paint(level, idx, Blocks.CYAN_STAINED_GLASS.defaultBlockState());
+                        level.playSound(null, panels.get(idx), SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 1.4F, 1.5F);
+                    }
+                    phase = 1;
+                    timer = WARN_TICKS;
+                } else if (phase == 1) {
+                    for (int idx : active) {
+                        if (idx < 0) continue;
+                        paint(level, idx, Blocks.MAGENTA_STAINED_GLASS.defaultBlockState());
+                        level.playSound(null, panels.get(idx), SoundEvents.BEACON_AMBIENT, SoundSource.HOSTILE, 1.8F, 1.4F);
+                    }
+                    phase = 2;
+                    timer = ACTIVE_TICKS;
+                } else {
+                    deactivateAll(level);
+                    timer = enraged ? 45 : 85;
+                }
+            }
+
+            if (phase == 1 && timer % 5 == 0) {
+                for (int idx : active) {
+                    if (idx < 0) continue;
+                    BlockPos p = panels.get(idx);
+                    level.sendParticles(ParticleTypes.ELECTRIC_SPARK, p.getX() + 0.5, p.getY() + 1.15, p.getZ() + 0.5, 8, 1.2, 0.1, 1.2, 0.04);
+                }
+            } else if (phase == 2) {
+                boolean emit = timer % 3 == 0;
+                boolean lift = timer % 5 == 0;
+                for (int idx : active) {
+                    if (idx < 0) continue;
+                    BlockPos p = panels.get(idx);
+                    if (emit) {
+                        level.sendParticles(ParticleTypes.END_ROD, p.getX() + 0.5, p.getY() + 1.2, p.getZ() + 0.5, 4, 1.1, 0.2, 1.1, 0.12);
+                        level.sendParticles(ParticleTypes.REVERSE_PORTAL, p.getX() + 0.5, p.getY() + 2.5, p.getZ() + 0.5, 4, 1.1, 1.4, 1.1, 0.05);
+                    }
+                    if (lift) {
+                        net.minecraft.world.phys.AABB column = new net.minecraft.world.phys.AABB(
+                                p.getX() - 1.5, p.getY() + 0.5, p.getZ() - 1.5,
+                                p.getX() + 2.5, p.getY() + 7.5, p.getZ() + 2.5);
+                        for (ServerPlayer pl : level.getEntitiesOfClass(ServerPlayer.class, column,
+                                q -> q.isAlive() && !q.isCreative() && !q.isSpectator())) {
+                            pl.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 40, 1, false, true));
+                            if (pl.getDeltaMovement().y < 0.28) {
+                                pl.setDeltaMovement(pl.getDeltaMovement().x, 0.28, pl.getDeltaMovement().z);
+                                pl.hurtMarked = true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

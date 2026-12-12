@@ -16,6 +16,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 import java.util.HashMap;
@@ -58,6 +63,42 @@ public final class GrannyBrew {
         }
     }
 
+    public static void onBlockBreak(BlockEvent.BreakEvent event) {
+        if (!(event.getLevel() instanceof ServerLevel level) || !event.getState().is(Blocks.WATER_CAULDRON)) return;
+        BrewData data = BrewData.get(level);
+        if (!data.isEmpty()) data.clear(level.dimension().location() + "@" + event.getPos().asLong());
+    }
+
+    /** Clears stored ingredients if a tracked cauldron was drained, broken or replaced. */
+    public static void tick(MinecraftServer server) {
+        BrewData data = BrewData.get(server.overworld());
+        if (data.isEmpty()) return;
+        for (String key : new java.util.ArrayList<>(data.keys())) {
+            int sep = key.indexOf('@');
+            if (sep <= 0) {
+                data.clear(key);
+                continue;
+            }
+            ResourceLocation dimId = ResourceLocation.tryParse(key.substring(0, sep));
+            if (dimId == null) {
+                data.clear(key);
+                continue;
+            }
+            ServerLevel level = server.getLevel(ResourceKey.create(Registries.DIMENSION, dimId));
+            if (level == null) continue;
+            BlockPos pos;
+            try {
+                pos = BlockPos.of(Long.parseLong(key.substring(sep + 1)));
+            } catch (NumberFormatException e) {
+                data.clear(key);
+                continue;
+            }
+            if (level.hasChunkAt(pos) && !level.getBlockState(pos).is(Blocks.WATER_CAULDRON)) {
+                data.clear(key);
+            }
+        }
+    }
+
     public static final class BrewData extends SavedData {
         private final Map<String, Integer> masks = new HashMap<>();
 
@@ -75,9 +116,16 @@ public final class GrannyBrew {
             setDirty();
         }
 
+        boolean isEmpty() {
+            return masks.isEmpty();
+        }
+
+        java.util.Set<String> keys() {
+            return masks.keySet();
+        }
+
         void clear(String key) {
-            masks.remove(key);
-            setDirty();
+            if (masks.remove(key) != null) setDirty();
         }
 
         @Override

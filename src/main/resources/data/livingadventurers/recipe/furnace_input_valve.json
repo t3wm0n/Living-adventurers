@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CXC",
+    "XBX",
+    "CXC"
+  ],
+  "key": {
+    "C": {
+      "item": "livingadventurers:core_furnace_casing"
+    },
+    "X": {
+      "item": "minecraft:copper_ingot"
+    },
+    "B": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:furnace_input_valve",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CFC",
+    "CFC",
+    "CFC"
+  ],
+  "key": {
+    "C": {
+      "item": "livingadventurers:core_furnace_casing"
+    },
+    "F": {
+      "item": "livingadventurers:frost_core_block"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:furnace_heat_vent",
+    "count": 1
+  }
+}

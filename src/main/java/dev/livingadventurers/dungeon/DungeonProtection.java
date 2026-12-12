@@ -30,7 +30,7 @@ public final class DungeonProtection {
         });
         NeoForge.EVENT_BUS.addListener((BlockEvent.EntityPlaceEvent e) -> {
             boolean creative = e.getEntity() instanceof net.minecraft.world.entity.player.Player p && p.isCreative();
-            if (!creative && locked(e.getLevel(), e.getPos()) && e.getPlacedBlock().getLightEmission() == 0) e.setCanceled(true);
+            if (!creative && locked(e.getLevel(), e.getPos()) && (e.getPlacedBlock().getLightEmission() == 0 || !e.getPlacedBlock().getCollisionShape(e.getLevel(), e.getPos()).isEmpty())) e.setCanceled(true);
         });
         NeoForge.EVENT_BUS.addListener((BlockEvent.FluidPlaceBlockEvent e) -> {
             if (locked(e.getLevel(), e.getPos())) e.setCanceled(true);

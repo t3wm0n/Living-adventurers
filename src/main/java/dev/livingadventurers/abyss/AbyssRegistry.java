@@ -51,7 +51,7 @@ public final class AbyssRegistry {
 
     // ---- chromite ----
     private static BlockBehaviour.Properties ore(float hardness, SoundType sound) {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(hardness, 3.0F).requiresCorrectToolForDrops().sound(sound);
+        return BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(hardness, 3.0F).requiresCorrectToolForDrops().lightLevel(s -> 4).sound(sound);
     }
 
     private static BlockBehaviour.Properties metal(float hardness, float resistance) {
@@ -63,6 +63,8 @@ public final class AbyssRegistry {
     public static final DeferredBlock<DropExperienceBlock> DEEPSLATE_CHROMITE_ORE = BLOCKS.registerBlock("deepslate_chromite_ore",
             p -> new DropExperienceBlock(UniformInt.of(3, 7), p), ore(6.0F, SoundType.DEEPSLATE));
     public static final DeferredBlock<Block> CHROME_BLOCK = BLOCKS.registerBlock("chrome_block", Block::new, metal(5.0F, 6.0F));
+    public static final DeferredBlock<Block> ETERNAL_BLOCK = BLOCKS.registerBlock("eternal_block", Block::new, metal(8.0F, 12.0F));
+    public static final DeferredItem<BlockItem> ETERNAL_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(ETERNAL_BLOCK, new Item.Properties().rarity(Rarity.RARE));
     public static final DeferredItem<BlockItem> CHROMITE_ORE_ITEM = ITEMS.registerSimpleBlockItem(CHROMITE_ORE, new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final DeferredItem<BlockItem> DEEPSLATE_CHROMITE_ORE_ITEM = ITEMS.registerSimpleBlockItem(DEEPSLATE_CHROMITE_ORE, new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final DeferredItem<BlockItem> CHROME_BLOCK_ITEM = ITEMS.registerSimpleBlockItem(CHROME_BLOCK);

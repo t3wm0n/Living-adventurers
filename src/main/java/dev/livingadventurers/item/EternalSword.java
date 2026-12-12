@@ -1,6 +1,12 @@
 package dev.livingadventurers.item;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.TooltipFlag;
+import java.util.List;
+
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -25,5 +31,11 @@ public class EternalSword extends SwordItem {
     @Override
     public boolean isFoil(ItemStack stack) {
         return true;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable("tooltip.livingadventurers.eternal_sword").withStyle(ChatFormatting.AQUA));
+        super.appendHoverText(stack, context, tooltip, flag);
     }
 }
