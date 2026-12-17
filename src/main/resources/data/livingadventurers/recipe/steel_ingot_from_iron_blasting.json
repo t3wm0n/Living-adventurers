@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "livingadventurers:steel_ingot"
+  },
+  "experience": 1.0,
+  "cookingtime": 1800
+}

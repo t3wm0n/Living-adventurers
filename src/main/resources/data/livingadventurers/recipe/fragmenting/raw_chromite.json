@@ -1,0 +1,21 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "livingadventurers:raw_chromite"
+  },
+  "primary": {
+    "id": "livingadventurers:chrome_dust",
+    "count": 2
+  },
+  "secondaries": [
+    {
+      "item": {
+        "id": "livingadventurers:cobalt_dust",
+        "count": 1
+      },
+      "chance": 0.25
+    }
+  ],
+  "ticks": 80,
+  "rf_per_tick": 50
+}

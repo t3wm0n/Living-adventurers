@@ -1,0 +1,11 @@
+{
+  "type": "livingadventurers:rolling",
+  "ingredient": {
+    "item": "livingadventurers:chromenickel_steel_block"
+  },
+  "result": {
+    "id": "livingadventurers:dense_chromenickel_plate",
+    "count": 1
+  },
+  "ticks": 120
+}

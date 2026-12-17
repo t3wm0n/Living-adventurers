@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "formed=false,master=false": {
+      "model": "livingadventurers:block/induction_charging_pad"
+    },
+    "formed=false,master=true": {
+      "model": "livingadventurers:block/induction_charging_pad"
+    },
+    "formed=true,master=false": {
+      "model": "livingadventurers:block/induction_charging_pad"
+    },
+    "formed=true,master=true": {
+      "model": "livingadventurers:block/induction_charging_pad"
+    }
+  }
+}

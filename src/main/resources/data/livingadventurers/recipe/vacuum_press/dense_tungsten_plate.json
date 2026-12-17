@@ -1,0 +1,23 @@
+{
+  "type": "livingadventurers:vacuum_press",
+  "center_block": "minecraft:air",
+  "reagents": [
+    {
+      "item": "livingadventurers:tungsten_plate"
+    },
+    {
+      "item": "livingadventurers:tungsten_plate"
+    },
+    {
+      "item": "livingadventurers:tungsten_plate"
+    },
+    {
+      "item": "livingadventurers:tungsten_plate"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:dense_tungsten_plate",
+    "count": 1
+  },
+  "processing_ticks": 100
+}

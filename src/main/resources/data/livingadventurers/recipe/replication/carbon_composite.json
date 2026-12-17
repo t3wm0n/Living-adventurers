@@ -1,0 +1,12 @@
+{
+  "type": "livingadventurers:replication",
+  "target": {
+    "id": "livingadventurers:carbon_composite",
+    "count": 1
+  },
+  "carbon_ml": 140,
+  "ferro_ml": 80,
+  "aether_ml": 25,
+  "ticks": 600,
+  "rf_per_tick": 8000
+}

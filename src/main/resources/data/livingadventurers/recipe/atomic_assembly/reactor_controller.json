@@ -1,0 +1,26 @@
+{
+  "type": "livingadventurers:atomic_assembly",
+  "carbon_ml": 160,
+  "ferro_ml": 200,
+  "aether_ml": 80,
+  "catalysts": [
+    {
+      "ingredient": {
+        "item": "livingadventurers:reactor_casing"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "livingadventurers:quantum_matrix"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:reactor_controller",
+    "count": 1
+  },
+  "ticks": 800,
+  "rf_per_tick": 10000
+}

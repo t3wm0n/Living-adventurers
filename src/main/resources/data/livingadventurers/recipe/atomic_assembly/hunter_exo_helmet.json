@@ -1,0 +1,26 @@
+{
+  "type": "livingadventurers:atomic_assembly",
+  "carbon_ml": 140,
+  "ferro_ml": 160,
+  "aether_ml": 60,
+  "catalysts": [
+    {
+      "ingredient": {
+        "item": "livingadventurers:carbon_composite"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "item": "livingadventurers:quantum_matrix"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:hunter_exo_helmet",
+    "count": 1
+  },
+  "ticks": 1200,
+  "rf_per_tick": 12500
+}

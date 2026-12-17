@@ -1,6 +1,8 @@
 package dev.livingadventurers.world;
 
 import dev.livingadventurers.ModRegistry;
+import dev.livingadventurers.abyss.AbyssRegistry;
+import dev.livingadventurers.industry.IndustryRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -79,6 +81,7 @@ public class SurfacePiece extends TemplateStructurePiece {
         super.postProcess(level, structures, generator, random, box, chunk, pivot);
         if (porch) buildPorch(level, box);
         if (master) spawnMaster(level, box);
+        if (templateName.contains("dungeon_ruins")) seedDungeonOres(level, random, box);
     }
 
     /** Puts the guildmaster beside the quest board; the spot is chosen from template data so every chunk agrees on it. */
@@ -167,6 +170,35 @@ public class SurfacePiece extends TemplateStructurePiece {
         }
     }
 
+        /** Enriched deep pockets of cobalt, tungsten and chromite beneath dungeon ruins. */
+    private void seedDungeonOres(WorldGenLevel level, RandomSource random, BoundingBox box) {
+        var size = template.getSize();
+        BlockPos center = world(size.getX() / 2, 0, size.getZ() / 2);
+        BlockState[] ores = {
+                IndustryRegistry.DEEPSLATE_ORES.get("cobalt").get().defaultBlockState(),
+                IndustryRegistry.DEEPSLATE_ORES.get("tungsten").get().defaultBlockState(),
+                AbyssRegistry.DEEPSLATE_CHROMITE_ORE.get().defaultBlockState()
+        };
+        for (int vein = 0; vein < 6; vein++) {
+            int ox = center.getX() + random.nextInt(19) - 9;
+            int oz = center.getZ() + random.nextInt(19) - 9;
+            int oy = -56 + random.nextInt(32);
+            BlockState ore = ores[vein % ores.length];
+            int count = 3 + random.nextInt(3);
+            BlockPos cur = new BlockPos(ox, oy, oz);
+            for (int k = 0; k < count; k++) {
+                if (box.isInside(cur.getX(), templatePosition.getY(), cur.getZ())) {
+                    BlockState existing = level.getBlockState(cur);
+                    if (existing.is(Blocks.DEEPSLATE) || existing.is(Blocks.STONE) || existing.is(Blocks.TUFF)) {
+                        level.setBlock(cur, ore, 2);
+                    }
+                }
+                cur = cur.relative(Direction.values()[random.nextInt(6)]);
+            }
+        }
+    }
+
     @Override
     protected void handleDataMarker(String marker, BlockPos pos, net.minecraft.world.level.ServerLevelAccessor level, RandomSource random, BoundingBox box) {}
 }
+

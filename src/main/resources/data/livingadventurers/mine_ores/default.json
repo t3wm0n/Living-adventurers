@@ -80,6 +80,51 @@
       "weight": 2,
       "min_vein": 1,
       "max_vein": 3
+    },
+    {
+      "block": "livingadventurers:silver_ore",
+      "deepslate": "livingadventurers:deepslate_silver_ore",
+      "min_depth": 12,
+      "max_depth": 512,
+      "weight": 6,
+      "min_vein": 2,
+      "max_vein": 5
+    },
+    {
+      "block": "livingadventurers:nickel_ore",
+      "deepslate": "livingadventurers:deepslate_nickel_ore",
+      "min_depth": 18,
+      "max_depth": 512,
+      "weight": 5,
+      "min_vein": 2,
+      "max_vein": 5
+    },
+    {
+      "block": "livingadventurers:cobalt_ore",
+      "deepslate": "livingadventurers:deepslate_cobalt_ore",
+      "min_depth": 30,
+      "max_depth": 512,
+      "weight": 3,
+      "min_vein": 2,
+      "max_vein": 4
+    },
+    {
+      "block": "livingadventurers:chromite_ore",
+      "deepslate": "livingadventurers:deepslate_chromite_ore",
+      "min_depth": 32,
+      "max_depth": 512,
+      "weight": 2,
+      "min_vein": 1,
+      "max_vein": 3
+    },
+    {
+      "block": "livingadventurers:tungsten_ore",
+      "deepslate": "livingadventurers:deepslate_tungsten_ore",
+      "min_depth": 38,
+      "max_depth": 512,
+      "weight": 2,
+      "min_vein": 1,
+      "max_vein": 3
     }
   ]
 }

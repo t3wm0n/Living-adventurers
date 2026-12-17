@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PMP",
+    "HRH",
+    "CEC"
+  ],
+  "key": {
+    "P": {
+      "item": "livingadventurers:chromenickel_steel_plate"
+    },
+    "M": {
+      "item": "livingadventurers:electric_motor"
+    },
+    "H": {
+      "item": "livingadventurers:cuprosilver_coil"
+    },
+    "R": {
+      "item": "livingadventurers:hand_rolling_mill"
+    },
+    "C": {
+      "item": "livingadventurers:industrial_circuit"
+    },
+    "E": {
+      "item": "livingadventurers:steel_machine_frame"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:induction_rolling_mill",
+    "count": 1
+  }
+}

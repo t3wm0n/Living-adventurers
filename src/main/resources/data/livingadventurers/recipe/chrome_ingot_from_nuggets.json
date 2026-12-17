@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "livingadventurers:chrome_nugget"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:chrome_ingot",
+    "count": 1
+  }
+}

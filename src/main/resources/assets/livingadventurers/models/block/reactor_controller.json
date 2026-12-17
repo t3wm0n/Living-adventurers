@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "livingadventurers:block/reactor_casing",
+    "front": "livingadventurers:block/reactor_controller_front",
+    "side": "livingadventurers:block/reactor_casing"
+  }
+}

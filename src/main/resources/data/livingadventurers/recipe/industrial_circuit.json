@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "RQR",
+    "SGS"
+  ],
+  "key": {
+    "S": {
+      "item": "livingadventurers:silver_plate"
+    },
+    "G": {
+      "item": "livingadventurers:gold_plate"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "Q": {
+      "item": "livingadventurers:quartz_dust"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:industrial_circuit",
+    "count": 1
+  }
+}

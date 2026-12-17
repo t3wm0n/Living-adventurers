@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PNP",
+    "N N",
+    "PNP"
+  ],
+  "key": {
+    "P": {
+      "item": "livingadventurers:steel_plate"
+    },
+    "N": {
+      "item": "livingadventurers:chromenickel_steel_ingot"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:steel_machine_frame",
+    "count": 1
+  }
+}

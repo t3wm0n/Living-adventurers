@@ -7,8 +7,9 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
-@EventBusSubscriber(modid = LivingAdventurers.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = LivingAdventurers.MOD_ID, value = Dist.CLIENT)
 public final class AbyssClient {
     private AbyssClient() {}
 
@@ -19,4 +20,10 @@ public final class AbyssClient {
         event.registerBlockEntityRenderer(AbyssRegistry.FLUX_BE.get(), FluxRenderer::new);
         event.registerBlockEntityRenderer(AbyssRegistry.PRESS_CONTROLLER_BE.get(), PressControllerRenderer::new);
     }
+
+    @SubscribeEvent
+    public static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(AbyssRegistry.PRESS_CONTROLLER_MENU.get(), PressControllerScreen::new);
+    }
 }
+

@@ -1,0 +1,21 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:deepslate_coal_ore"
+  },
+  "primary": {
+    "id": "livingadventurers:coal_dust",
+    "count": 3
+  },
+  "secondaries": [
+    {
+      "item": {
+        "id": "minecraft:coal",
+        "count": 1
+      },
+      "chance": 0.4
+    }
+  ],
+  "ticks": 70,
+  "rf_per_tick": 40
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "CCC",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "livingadventurers:copper_plate"
+    },
+    "C": {
+      "item": "livingadventurers:cuprosilver_ingot"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:cuprosilver_cable",
+    "count": 8
+  }
+}

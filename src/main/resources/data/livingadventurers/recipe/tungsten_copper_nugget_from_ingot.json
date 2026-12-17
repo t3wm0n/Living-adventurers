@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "livingadventurers:tungsten_copper_ingot"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:tungsten_copper_nugget",
+    "count": 9
+  }
+}

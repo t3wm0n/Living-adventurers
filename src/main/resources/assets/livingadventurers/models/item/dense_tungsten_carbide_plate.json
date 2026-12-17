@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "livingadventurers:item/dense_tungsten_carbide_plate"
+  }
+}

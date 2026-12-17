@@ -1,0 +1,12 @@
+{
+  "type": "livingadventurers:replication",
+  "target": {
+    "id": "livingadventurers:nickel_ingot",
+    "count": 2
+  },
+  "carbon_ml": 15,
+  "ferro_ml": 30,
+  "aether_ml": 0,
+  "ticks": 140,
+  "rf_per_tick": 500
+}

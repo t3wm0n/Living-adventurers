@@ -1,0 +1,11 @@
+{
+  "type": "livingadventurers:rolling",
+  "ingredient": {
+    "item": "livingadventurers:high_entropy_alloy_ingot"
+  },
+  "result": {
+    "id": "livingadventurers:high_entropy_alloy_plate",
+    "count": 1
+  },
+  "ticks": 80
+}

@@ -2,6 +2,8 @@ package dev.livingadventurers.abyss;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -11,8 +13,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.Items;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -31,7 +31,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-/** A still, walk-through cube of abyssal flux. Five charges; one reagent can float inside. */
+/** A still, walk-through cube of abyssal flux. Holds 1 reagent (or up to a full stack with a Flux Conveyor). */
 public class AbyssalFluxBlock extends BaseEntityBlock {
     public static final MapCodec<AbyssalFluxBlock> CODEC = simpleCodec(AbyssalFluxBlock::new);
     public static final IntegerProperty CHARGES = IntegerProperty.create("charges", 0, 5);
@@ -124,8 +124,11 @@ public class AbyssalFluxBlock extends BaseEntityBlock {
         }
         if (be.accepts(stack)) {
             if (!level.isClientSide) {
-                be.store(stack.split(1));
-                level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0F, 1.2F);
+                // With Flux Conveyor: plain RMB loads entire stack, Shift+RMB loads 1 item
+                int toInsert = be.batchEnabled() && !player.isShiftKeyDown() ? stack.getCount() : 1;
+                if (be.insertFrom(stack, toInsert) > 0) {
+                    level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1.0F, 1.2F);
+                }
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
@@ -143,10 +146,21 @@ public class AbyssalFluxBlock extends BaseEntityBlock {
     }
 
     @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (!level.isClientSide() && !state.is(oldState.getBlock())) {
+            PressPartBlock.notifyNearbyControllers(level, pos);
+        }
+    }
+
+    @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof AbyssalFluxBlockEntity be && !be.stored().isEmpty()) {
             Containers.dropItemStack(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, be.stored());
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
+        if (!level.isClientSide() && !state.is(newState.getBlock())) {
+            PressPartBlock.notifyNearbyControllers(level, pos);
+        }
     }
 }

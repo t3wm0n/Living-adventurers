@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "facing=north,charge_level=0": {
+      "model": "livingadventurers:block/superconductor_energy_cell_0"
+    },
+    "facing=east,charge_level=0": {
+      "model": "livingadventurers:block/superconductor_energy_cell_0",
+      "y": 90
+    },
+    "facing=south,charge_level=0": {
+      "model": "livingadventurers:block/superconductor_energy_cell_0",
+      "y": 180
+    },
+    "facing=west,charge_level=0": {
+      "model": "livingadventurers:block/superconductor_energy_cell_0",
+      "y": 270
+    },
+    "facing=north,charge_level=1": {
+      "model": "livingadventurers:block/superconductor_energy_cell_1"
+    },
+    "facing=east,charge_level=1": {
+      "model": "livingadventurers:block/superconductor_energy_cell_1",
+      "y": 90
+    },
+    "facing=south,charge_level=1": {
+      "model": "livingadventurers:block/superconductor_energy_cell_1",
+      "y": 180
+    },
+    "facing=west,charge_level=1": {
+      "model": "livingadventurers:block/superconductor_energy_cell_1",
+      "y": 270
+    },
+    "facing=north,charge_level=2": {
+      "model": "livingadventurers:block/superconductor_energy_cell_2"
+    },
+    "facing=east,charge_level=2": {
+      "model": "livingadventurers:block/superconductor_energy_cell_2",
+      "y": 90
+    },
+    "facing=south,charge_level=2": {
+      "model": "livingadventurers:block/superconductor_energy_cell_2",
+      "y": 180
+    },
+    "facing=west,charge_level=2": {
+      "model": "livingadventurers:block/superconductor_energy_cell_2",
+      "y": 270
+    },
+    "facing=north,charge_level=3": {
+      "model": "livingadventurers:block/superconductor_energy_cell_3"
+    },
+    "facing=east,charge_level=3": {
+      "model": "livingadventurers:block/superconductor_energy_cell_3",
+      "y": 90
+    },
+    "facing=south,charge_level=3": {
+      "model": "livingadventurers:block/superconductor_energy_cell_3",
+      "y": 180
+    },
+    "facing=west,charge_level=3": {
+      "model": "livingadventurers:block/superconductor_energy_cell_3",
+      "y": 270
+    },
+    "facing=north,charge_level=4": {
+      "model": "livingadventurers:block/superconductor_energy_cell_4"
+    },
+    "facing=east,charge_level=4": {
+      "model": "livingadventurers:block/superconductor_energy_cell_4",
+      "y": 90
+    },
+    "facing=south,charge_level=4": {
+      "model": "livingadventurers:block/superconductor_energy_cell_4",
+      "y": 180
+    },
+    "facing=west,charge_level=4": {
+      "model": "livingadventurers:block/superconductor_energy_cell_4",
+      "y": 270
+    }
+  }
+}

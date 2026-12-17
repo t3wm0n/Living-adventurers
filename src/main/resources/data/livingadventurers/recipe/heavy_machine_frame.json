@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TCT",
+    "CFC",
+    "TCT"
+  ],
+  "key": {
+    "T": {
+      "item": "livingadventurers:tungsten_carbide_plate"
+    },
+    "C": {
+      "item": "livingadventurers:cobalt_ingot"
+    },
+    "F": {
+      "item": "livingadventurers:steel_machine_frame"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:heavy_machine_frame",
+    "count": 2
+  }
+}

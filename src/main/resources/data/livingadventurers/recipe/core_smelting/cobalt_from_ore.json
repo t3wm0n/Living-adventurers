@@ -1,0 +1,13 @@
+{
+  "type": "livingadventurers:core_smelting",
+  "ingredient": {
+    "item": "livingadventurers:cobalt_ore"
+  },
+  "result": {
+    "id": "livingadventurers:cobalt_ingot",
+    "count": 1
+  },
+  "min_temp": 1500,
+  "cook_time": 80,
+  "experience": 1.5
+}

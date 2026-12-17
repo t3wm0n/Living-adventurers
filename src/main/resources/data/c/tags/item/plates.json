@@ -1,0 +1,19 @@
+{
+  "values": [
+    "livingadventurers:silver_plate",
+    "livingadventurers:nickel_plate",
+    "livingadventurers:cobalt_plate",
+    "livingadventurers:tungsten_plate",
+    "livingadventurers:steel_plate",
+    "livingadventurers:cuprosilver_plate",
+    "livingadventurers:chromenickel_steel_plate",
+    "livingadventurers:high_entropy_alloy_plate",
+    "livingadventurers:tungsten_carbide_plate",
+    "livingadventurers:cermet_plate",
+    "livingadventurers:tungsten_copper_plate",
+    "livingadventurers:iron_plate",
+    "livingadventurers:copper_plate",
+    "livingadventurers:gold_plate",
+    "livingadventurers:chrome_plate"
+  ]
+}

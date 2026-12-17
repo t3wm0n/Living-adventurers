@@ -1,6 +1,8 @@
 package dev.livingadventurers.abyss;
 
+import dev.livingadventurers.industry.IndustryRegistry;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -10,15 +12,26 @@ import java.util.List;
 /**
  * The 3x5x3 vacuum press, anchored on its pedestal (y = 0):
  * - y = 0: pedestal in center, 8 casings around it.
- * - y = 1: corners hold 2 casings, 1 controller and 1 battery; 4 cardinal sides open; center holds the recipe block.
+ * - y = 1: corners hold 2 casings, 1 controller and 1 battery; 4 cardinal sides open; center holds recipe block (or air for powders).
  * - y = 2: corners hold 4 casings; 4 cardinal sides and center open (2-block walk-in clearance).
- * - y = 3: corners and center hold 5 casings; 4 cardinal sides hold the 4 Abyssal Flux cells suspended on claws.
+ * - y = 3: corners hold 4 casings; center holds Press Casing OR Flux Conveyor (enables stack batching in surrounding fluxes);
+ *          4 cardinal sides hold the 4 Abyssal Flux cells suspended on claws.
  * - y = 4: full 3x3 cap of 9 casings sealing the top of the press.
  */
 public final class PressStructure {
-    public record Layout(BlockPos pedestal, BlockPos center, BlockPos controller, BlockPos battery, List<BlockPos> fluxes) {}
+    public record Layout(BlockPos pedestal, BlockPos center, BlockPos controller, BlockPos battery, List<BlockPos> fluxes, boolean conveyor) {}
 
     private PressStructure() {}
+
+    /** True when a Flux Conveyor sits directly adjacent (horizontally) to the given Abyssal Flux cell. */
+    public static boolean hasAdjacentConveyor(Level level, BlockPos fluxPos) {
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            if (level.getBlockState(fluxPos.relative(d)).is(IndustryRegistry.FLUX_CONVEYOR.get())) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     /** The layout the controller belongs to, or null if no complete press stands around it. */
     public static Layout find(Level level, BlockPos controller) {
@@ -42,6 +55,7 @@ public final class PressStructure {
         BlockPos controller = null;
         BlockPos battery = null;
         int casings = 0;
+        boolean conveyor = false;
         List<BlockPos> fluxes = new ArrayList<>();
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
@@ -50,7 +64,12 @@ public final class PressStructure {
                 boolean corner = dx != 0 && dz != 0;
                 if (!centre && !level.getBlockState(pedestal.offset(dx, 0, dz)).is(AbyssRegistry.PRESS_CASING.get())) return null;
                 if (centre) {
-                    if (!level.getBlockState(pedestal.offset(0, 3, 0)).is(AbyssRegistry.PRESS_CASING.get())) return null;
+                    BlockState hub = level.getBlockState(pedestal.offset(0, 3, 0));
+                    if (hub.is(IndustryRegistry.FLUX_CONVEYOR.get())) {
+                        conveyor = true;
+                    } else if (!hub.is(AbyssRegistry.PRESS_CASING.get())) {
+                        return null;
+                    }
                     continue;
                 }
                 BlockPos pos1 = pedestal.offset(dx, 1, dz);
@@ -72,6 +91,6 @@ public final class PressStructure {
             }
         }
         if (controller == null || battery == null || casings != 2 || fluxes.size() != 4) return null;
-        return new Layout(pedestal, pedestal.above(), controller, battery, fluxes);
+        return new Layout(pedestal, pedestal.above(), controller, battery, fluxes, conveyor);
     }
 }

@@ -1,0 +1,23 @@
+{
+  "type": "livingadventurers:polymerizing",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "livingadventurers:coal_dust"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:coal"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:coal_tar",
+    "count": 3
+  },
+  "ticks": 100,
+  "rf_per_tick": 400
+}

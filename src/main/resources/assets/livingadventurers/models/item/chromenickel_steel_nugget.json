@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "livingadventurers:item/chromenickel_steel_nugget"
+  }
+}

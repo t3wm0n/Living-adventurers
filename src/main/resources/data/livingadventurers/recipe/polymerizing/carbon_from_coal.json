@@ -1,0 +1,23 @@
+{
+  "type": "livingadventurers:polymerizing",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "livingadventurers:coal_dust"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "livingadventurers:quartz_dust"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:carbon_polymer_cartridge",
+    "count": 1
+  },
+  "ticks": 150,
+  "rf_per_tick": 400
+}

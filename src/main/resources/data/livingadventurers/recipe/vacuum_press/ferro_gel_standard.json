@@ -1,0 +1,23 @@
+{
+  "type": "livingadventurers:vacuum_press",
+  "center_block": "minecraft:air",
+  "reagents": [
+    {
+      "item": "livingadventurers:chrome_dust"
+    },
+    {
+      "item": "livingadventurers:cobalt_dust"
+    },
+    {
+      "item": "livingadventurers:cuprosilver_dust"
+    },
+    {
+      "item": "livingadventurers:nickel_dust"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:ferro_gel_cartridge",
+    "count": 1
+  },
+  "processing_ticks": 100
+}

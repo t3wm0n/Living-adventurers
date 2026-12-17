@@ -1,0 +1,13 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:bricks"
+  },
+  "primary": {
+    "id": "minecraft:brick",
+    "count": 4
+  },
+  "secondaries": [],
+  "ticks": 40,
+  "rf_per_tick": 25
+}

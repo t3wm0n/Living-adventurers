@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "livingadventurers:nickel_ingot"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:nickel_nugget",
+    "count": 9
+  }
+}

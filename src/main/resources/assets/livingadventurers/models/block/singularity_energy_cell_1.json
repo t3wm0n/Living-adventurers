@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "livingadventurers:block/singularity_energy_cell_top",
+    "front": "livingadventurers:block/singularity_energy_cell_front_1",
+    "side": "livingadventurers:block/singularity_energy_cell_side_1"
+  }
+}

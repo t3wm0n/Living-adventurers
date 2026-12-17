@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "livingadventurers:water_tear_charm",
     "livingadventurers:sinful_talisman",
     "livingadventurers:cleansed_sinful_talisman"
   ]

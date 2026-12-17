@@ -1,0 +1,12 @@
+{
+  "type": "livingadventurers:hammer_crushing",
+  "ingredient": {
+    "item": "livingadventurers:nickel_ingot"
+  },
+  "result": {
+    "id": "livingadventurers:nickel_dust",
+    "count": 1
+  },
+  "ticks": 60,
+  "bonus_chance": 0.0
+}

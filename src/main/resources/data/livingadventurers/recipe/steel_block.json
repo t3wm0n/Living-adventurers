@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "livingadventurers:steel_ingot"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:steel_block",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "livingadventurers:replication",
+  "target": {
+    "id": "livingadventurers:cermet_ingot",
+    "count": 1
+  },
+  "carbon_ml": 45,
+  "ferro_ml": 80,
+  "aether_ml": 20,
+  "ticks": 240,
+  "rf_per_tick": 1400
+}

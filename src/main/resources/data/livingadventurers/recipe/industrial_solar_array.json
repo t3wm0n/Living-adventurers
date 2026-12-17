@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "DCD",
+    "EFE"
+  ],
+  "key": {
+    "S": {
+      "item": "livingadventurers:solar_panel"
+    },
+    "D": {
+      "item": "livingadventurers:dense_chromenickel_plate"
+    },
+    "C": {
+      "item": "livingadventurers:industrial_circuit"
+    },
+    "E": {
+      "item": "livingadventurers:energy_capacitor"
+    },
+    "F": {
+      "item": "livingadventurers:steel_machine_frame"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:industrial_solar_array",
+    "count": 2
+  }
+}

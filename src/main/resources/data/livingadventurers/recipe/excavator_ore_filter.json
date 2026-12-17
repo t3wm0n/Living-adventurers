@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EGE",
+    "CRC",
+    "EDE"
+  ],
+  "key": {
+    "E": {
+      "item": "livingadventurers:excavator_casing"
+    },
+    "G": {
+      "item": "livingadventurers:tungsten_glass"
+    },
+    "C": {
+      "item": "livingadventurers:industrial_circuit"
+    },
+    "R": {
+      "item": "livingadventurers:rift_microchip"
+    },
+    "D": {
+      "item": "livingadventurers:dense_cobalt_plate"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:excavator_ore_filter",
+    "count": 1
+  }
+}

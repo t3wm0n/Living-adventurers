@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "CIC",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "item": "livingadventurers:steel_ingot"
+    },
+    "C": {
+      "item": "livingadventurers:copper_coil"
+    },
+    "I": {
+      "item": "livingadventurers:cuprosilver_ingot"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:electric_motor",
+    "count": 1
+  }
+}

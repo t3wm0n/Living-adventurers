@@ -1,0 +1,13 @@
+{
+  "type": "livingadventurers:atomic_assembly",
+  "carbon_ml": 40,
+  "ferro_ml": 80,
+  "aether_ml": 10,
+  "catalysts": [],
+  "result": {
+    "id": "livingadventurers:robotic_arm",
+    "count": 2
+  },
+  "ticks": 160,
+  "rf_per_tick": 2200
+}

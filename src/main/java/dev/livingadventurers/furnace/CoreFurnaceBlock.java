@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import dev.livingadventurers.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -80,8 +81,15 @@ public class CoreFurnaceBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof CoreFurnaceBlockEntity be) {
             be.recount(level);
-            if (be.formed()) player.openMenu(be);
-            else player.displayClientMessage(Component.translatable("msg.livingadventurers.furnace.incomplete"), true);
+            if (be.formed()) {
+                if (player instanceof ServerPlayer sp) {
+                    sp.openMenu(be, buf -> { buf.writeBoolean(be.hasCrucible()); buf.writeBoolean(be.isAlloyModeActive()); });
+                } else {
+                    player.openMenu(be);
+                }
+            } else {
+                player.displayClientMessage(Component.translatable("msg.livingadventurers.furnace.incomplete"), true);
+            }
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }

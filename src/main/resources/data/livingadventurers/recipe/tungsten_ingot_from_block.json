@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "livingadventurers:tungsten_block"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:tungsten_ingot",
+    "count": 9
+  }
+}

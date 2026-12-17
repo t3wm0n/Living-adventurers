@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "livingadventurers:block/assembler_plate",
+    "front": "livingadventurers:block/atomic_assembler_front",
+    "side": "livingadventurers:block/assembler_plate"
+  }
+}

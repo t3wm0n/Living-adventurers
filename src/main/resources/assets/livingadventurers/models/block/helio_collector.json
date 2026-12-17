@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "livingadventurers:block/helio_mirror",
+    "side": "livingadventurers:block/helio_core_side",
+    "bottom": "livingadventurers:block/reactor_casing"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:amethyst_block"
+  },
+  "primary": {
+    "id": "minecraft:amethyst_shard",
+    "count": 4
+  },
+  "secondaries": [],
+  "ticks": 50,
+  "rf_per_tick": 35
+}

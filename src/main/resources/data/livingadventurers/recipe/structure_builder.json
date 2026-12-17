@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PGP",
+    "LRL",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "item": "livingadventurers:steel_plate"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "livingadventurers:steel_machine_frame"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:structure_builder",
+    "count": 1
+  }
+}

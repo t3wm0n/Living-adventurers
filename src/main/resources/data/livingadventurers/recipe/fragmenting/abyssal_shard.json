@@ -1,0 +1,28 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "livingadventurers:abyssal_shard"
+  },
+  "primary": {
+    "id": "livingadventurers:chrome_dust",
+    "count": 2
+  },
+  "secondaries": [
+    {
+      "item": {
+        "id": "livingadventurers:cobalt_dust",
+        "count": 1
+      },
+      "chance": 0.5
+    },
+    {
+      "item": {
+        "id": "livingadventurers:pure_magestone",
+        "count": 1
+      },
+      "chance": 0.25
+    }
+  ],
+  "ticks": 80,
+  "rf_per_tick": 60
+}

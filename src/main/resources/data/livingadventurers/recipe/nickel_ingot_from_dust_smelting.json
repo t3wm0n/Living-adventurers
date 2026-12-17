@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "livingadventurers:nickel_dust"
+  },
+  "result": {
+    "id": "livingadventurers:nickel_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "livingadventurers:cobalt_nugget"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:cobalt_ingot",
+    "count": 1
+  }
+}

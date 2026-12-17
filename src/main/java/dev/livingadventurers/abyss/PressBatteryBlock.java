@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
@@ -23,10 +24,11 @@ import org.jetbrains.annotations.Nullable;
 public class PressBatteryBlock extends BaseEntityBlock {
     public static final MapCodec<PressBatteryBlock> CODEC = simpleCodec(PressBatteryBlock::new);
     public static final IntegerProperty CHARGE_LEVEL = IntegerProperty.create("charge_level", 0, 4);
+    public static final BooleanProperty FORMED = PressPartBlock.FORMED;
 
     public PressBatteryBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(CHARGE_LEVEL, 0));
+        registerDefaultState(stateDefinition.any().setValue(CHARGE_LEVEL, 0).setValue(FORMED, false));
     }
 
     @Override
@@ -36,18 +38,34 @@ public class PressBatteryBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
-        builder.add(CHARGE_LEVEL);
+        builder.add(CHARGE_LEVEL, FORMED);
     }
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
+        return state.getValue(FORMED) ? RenderShape.INVISIBLE : RenderShape.MODEL;
     }
 
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new PressBatteryBlockEntity(pos, state);
+    }
+
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (!level.isClientSide() && !state.is(oldState.getBlock())) {
+            PressPartBlock.notifyNearbyControllers(level, pos);
+        }
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        super.onRemove(state, level, pos, newState, movedByPiston);
+        if (!level.isClientSide() && !state.is(newState.getBlock())) {
+            PressPartBlock.notifyNearbyControllers(level, pos);
+        }
     }
 
     @Override

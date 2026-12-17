@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "livingadventurers:cobalt_block"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:cobalt_ingot",
+    "count": 9
+  }
+}

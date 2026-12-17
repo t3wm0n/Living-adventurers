@@ -1,0 +1,11 @@
+{
+  "type": "livingadventurers:rolling",
+  "ingredient": {
+    "item": "livingadventurers:tungsten_block"
+  },
+  "result": {
+    "id": "livingadventurers:dense_tungsten_plate",
+    "count": 1
+  },
+  "ticks": 120
+}

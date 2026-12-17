@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NTN",
+    "TGP",
+    "NTN"
+  ],
+  "key": {
+    "N": {
+      "item": "livingadventurers:tungsten_nugget"
+    },
+    "T": {
+      "item": "minecraft:glass"
+    },
+    "G": {
+      "item": "livingadventurers:steel_ingot"
+    },
+    "P": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:tungsten_glass",
+    "count": 8
+  }
+}

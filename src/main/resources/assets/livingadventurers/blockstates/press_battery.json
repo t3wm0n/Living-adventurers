@@ -1,18 +1,33 @@
 {
   "variants": {
-    "charge_level=0": {
+    "charge_level=0,formed=false": {
       "model": "livingadventurers:block/press_battery_0"
     },
-    "charge_level=1": {
+    "charge_level=0,formed=true": {
+      "model": "livingadventurers:block/press_battery_0"
+    },
+    "charge_level=1,formed=false": {
       "model": "livingadventurers:block/press_battery_1"
     },
-    "charge_level=2": {
+    "charge_level=1,formed=true": {
+      "model": "livingadventurers:block/press_battery_1"
+    },
+    "charge_level=2,formed=false": {
       "model": "livingadventurers:block/press_battery_2"
     },
-    "charge_level=3": {
+    "charge_level=2,formed=true": {
+      "model": "livingadventurers:block/press_battery_2"
+    },
+    "charge_level=3,formed=false": {
       "model": "livingadventurers:block/press_battery_3"
     },
-    "charge_level=4": {
+    "charge_level=3,formed=true": {
+      "model": "livingadventurers:block/press_battery_3"
+    },
+    "charge_level=4,formed=false": {
+      "model": "livingadventurers:block/press_battery_4"
+    },
+    "charge_level=4,formed=true": {
       "model": "livingadventurers:block/press_battery_4"
     }
   }

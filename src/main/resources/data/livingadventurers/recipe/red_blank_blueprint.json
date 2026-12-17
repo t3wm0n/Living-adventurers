@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PRP",
+    "KCK",
+    "PRP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "K": {
+      "item": "livingadventurers:cobalt_plate"
+    },
+    "C": {
+      "item": "livingadventurers:industrial_circuit"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:red_blank_blueprint",
+    "count": 2
+  }
+}

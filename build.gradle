@@ -28,9 +28,14 @@ repositories {
             includeGroup("software.bernie.geckolib")
         }
     }
+    maven {
+        name = 'Jareds maven'
+        url = 'https://maven.blamejared.com/'
+    }
 }
 dependencies {
     implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:19.21.0.247"
 }
 
 def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
@@ -48,3 +53,4 @@ sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+

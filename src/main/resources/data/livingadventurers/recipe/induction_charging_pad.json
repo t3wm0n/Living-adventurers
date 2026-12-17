@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CGC",
+    "PFP",
+    "ESE"
+  ],
+  "key": {
+    "C": {
+      "item": "livingadventurers:cuprosilver_coil"
+    },
+    "G": {
+      "item": "livingadventurers:graphene"
+    },
+    "P": {
+      "item": "livingadventurers:chromenickel_steel_plate"
+    },
+    "F": {
+      "item": "livingadventurers:heavy_machine_frame"
+    },
+    "E": {
+      "item": "livingadventurers:energy_capacitor"
+    },
+    "S": {
+      "item": "livingadventurers:superconductor_cable"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:induction_charging_pad",
+    "count": 2
+  }
+}

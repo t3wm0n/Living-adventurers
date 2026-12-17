@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "livingadventurers:block/furnace_crucible"
+    },
+    "formed=true": {
+      "model": "livingadventurers:block/furnace_crucible"
+    }
+  }
+}

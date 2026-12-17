@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EBE",
+    "PMP",
+    "ECE"
+  ],
+  "key": {
+    "E": {
+      "item": "livingadventurers:excavator_casing"
+    },
+    "B": {
+      "item": "minecraft:bucket"
+    },
+    "P": {
+      "item": "livingadventurers:dense_chromenickel_plate"
+    },
+    "M": {
+      "item": "livingadventurers:electric_motor"
+    },
+    "C": {
+      "item": "livingadventurers:industrial_circuit"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:excavator_fluid_pump",
+    "count": 1
+  }
+}

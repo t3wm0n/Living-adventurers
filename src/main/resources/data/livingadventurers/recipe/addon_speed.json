@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PNP",
+    "MCM",
+    "PFP"
+  ],
+  "key": {
+    "P": {
+      "item": "livingadventurers:chromenickel_steel_plate"
+    },
+    "N": {
+      "item": "livingadventurers:gold_plate"
+    },
+    "M": {
+      "item": "livingadventurers:electric_motor"
+    },
+    "C": {
+      "item": "livingadventurers:industrial_circuit"
+    },
+    "F": {
+      "item": "livingadventurers:steel_machine_frame"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:addon_speed",
+    "count": 1
+  }
+}

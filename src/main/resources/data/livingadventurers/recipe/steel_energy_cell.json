@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PEP",
+    "EME",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "item": "livingadventurers:steel_plate"
+    },
+    "E": {
+      "item": "livingadventurers:energy_capacitor"
+    },
+    "M": {
+      "item": "livingadventurers:steel_machine_frame"
+    },
+    "C": {
+      "item": "livingadventurers:cuprosilver_coil"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:steel_energy_cell",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "livingadventurers:replication",
+  "target": {
+    "id": "livingadventurers:pure_magestone",
+    "count": 1
+  },
+  "carbon_ml": 50,
+  "ferro_ml": 30,
+  "aether_ml": 30,
+  "ticks": 500,
+  "rf_per_tick": 8000
+}

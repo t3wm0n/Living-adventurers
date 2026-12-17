@@ -1,0 +1,12 @@
+{
+  "type": "livingadventurers:replication",
+  "target": {
+    "id": "minecraft:redstone",
+    "count": 8
+  },
+  "carbon_ml": 20,
+  "ferro_ml": 15,
+  "aether_ml": 5,
+  "ticks": 100,
+  "rf_per_tick": 450
+}

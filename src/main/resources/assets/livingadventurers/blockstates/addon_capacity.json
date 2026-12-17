@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "livingadventurers:block/addon_capacity"
+    },
+    "facing=east": {
+      "model": "livingadventurers:block/addon_capacity",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "livingadventurers:block/addon_capacity",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "livingadventurers:block/addon_capacity",
+      "y": 270
+    }
+  }
+}

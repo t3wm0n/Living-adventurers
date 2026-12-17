@@ -1,0 +1,11 @@
+{
+  "type": "livingadventurers:rolling",
+  "ingredient": {
+    "item": "livingadventurers:chrome_ingot"
+  },
+  "result": {
+    "id": "livingadventurers:chrome_plate",
+    "count": 1
+  },
+  "ticks": 80
+}

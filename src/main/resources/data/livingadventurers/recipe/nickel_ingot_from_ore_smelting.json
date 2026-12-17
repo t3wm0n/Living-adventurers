@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "livingadventurers:nickel_ore"
+  },
+  "result": {
+    "id": "livingadventurers:nickel_ingot"
+  },
+  "experience": 0.8,
+  "cookingtime": 200
+}

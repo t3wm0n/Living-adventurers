@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PNP",
+    "KCK",
+    "PNP"
+  ],
+  "key": {
+    "P": {
+      "item": "livingadventurers:chromenickel_steel_plate"
+    },
+    "N": {
+      "item": "livingadventurers:nickel_ingot"
+    },
+    "K": {
+      "item": "livingadventurers:cuprosilver_cable"
+    },
+    "C": {
+      "item": "livingadventurers:cuprosilver_coil"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:chromenickel_cable",
+    "count": 8
+  }
+}

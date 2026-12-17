@@ -1,0 +1,20 @@
+{
+  "type": "livingadventurers:atomic_assembly",
+  "carbon_ml": 40,
+  "ferro_ml": 60,
+  "aether_ml": 25,
+  "catalysts": [
+    {
+      "ingredient": {
+        "item": "livingadventurers:true_magestone"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:addon_resonance",
+    "count": 1
+  },
+  "ticks": 200,
+  "rf_per_tick": 3000
+}

@@ -1,0 +1,11 @@
+{
+  "type": "livingadventurers:rolling",
+  "ingredient": {
+    "item": "livingadventurers:cermet_ingot"
+  },
+  "result": {
+    "id": "livingadventurers:cermet_plate",
+    "count": 1
+  },
+  "ticks": 80
+}

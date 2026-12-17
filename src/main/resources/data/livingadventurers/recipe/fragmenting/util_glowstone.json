@@ -1,0 +1,13 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:glowstone"
+  },
+  "primary": {
+    "id": "minecraft:glowstone_dust",
+    "count": 4
+  },
+  "secondaries": [],
+  "ticks": 40,
+  "rf_per_tick": 30
+}

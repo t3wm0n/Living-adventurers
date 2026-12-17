@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ECE",
+    "SUS",
+    "ECE"
+  ],
+  "key": {
+    "E": {
+      "item": "livingadventurers:excavator_casing"
+    },
+    "C": {
+      "item": "livingadventurers:energy_capacitor"
+    },
+    "S": {
+      "item": "livingadventurers:superconductor_cable"
+    },
+    "U": {
+      "item": "livingadventurers:steel_energy_cell"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:excavator_power_port",
+    "count": 1
+  }
+}

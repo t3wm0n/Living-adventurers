@@ -1,0 +1,11 @@
+{
+  "type": "livingadventurers:rolling",
+  "ingredient": {
+    "item": "livingadventurers:silver_ingot"
+  },
+  "result": {
+    "id": "livingadventurers:silver_plate",
+    "count": 1
+  },
+  "ticks": 80
+}

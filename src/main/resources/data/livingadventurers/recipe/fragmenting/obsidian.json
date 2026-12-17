@@ -1,0 +1,21 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:obsidian"
+  },
+  "primary": {
+    "id": "livingadventurers:coal_dust",
+    "count": 2
+  },
+  "secondaries": [
+    {
+      "item": {
+        "id": "livingadventurers:quartz_dust",
+        "count": 1
+      },
+      "chance": 0.35
+    }
+  ],
+  "ticks": 100,
+  "rf_per_tick": 60
+}

@@ -8,11 +8,12 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
-@EventBusSubscriber(modid = LivingAdventurers.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = LivingAdventurers.MOD_ID, value = Dist.CLIENT)
 public final class ClientSetup {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModRegistry.CORE_FURNACE_BE.get(), CoreFurnaceRenderer::new);
+        event.registerBlockEntityRenderer(dev.livingadventurers.industry.IndustryRegistry.HAND_ROLLING_MILL_BE.get(), dev.livingadventurers.industry.client.HandRollingMillRenderer::new);
         event.registerEntityRenderer(ModRegistry.ADVENTURER.get(), AdventurerRenderer::new);
         event.registerEntityRenderer(ModRegistry.GUILDMASTER.get(), GuildmasterRenderer::new);
         event.registerEntityRenderer(ModRegistry.GUILD_TRADER.get(), GuildmasterRenderer::new);
@@ -70,3 +71,4 @@ public final class ClientSetup {
 
     private ClientSetup() {}
 }
+

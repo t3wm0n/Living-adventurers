@@ -1,0 +1,13 @@
+{
+  "type": "livingadventurers:atomic_assembly",
+  "carbon_ml": 30,
+  "ferro_ml": 40,
+  "aether_ml": 5,
+  "catalysts": [],
+  "result": {
+    "id": "livingadventurers:addon_efficiency",
+    "count": 1
+  },
+  "ticks": 160,
+  "rf_per_tick": 2000
+}

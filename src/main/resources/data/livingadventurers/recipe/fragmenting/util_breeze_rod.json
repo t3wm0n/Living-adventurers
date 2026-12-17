@@ -1,0 +1,13 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:breeze_rod"
+  },
+  "primary": {
+    "id": "minecraft:wind_charge",
+    "count": 6
+  },
+  "secondaries": [],
+  "ticks": 50,
+  "rf_per_tick": 40
+}

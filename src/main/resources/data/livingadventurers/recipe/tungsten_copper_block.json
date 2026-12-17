@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "livingadventurers:tungsten_copper_ingot"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:tungsten_copper_block",
+    "count": 1
+  }
+}

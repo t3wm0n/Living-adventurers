@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "livingadventurers:graphene"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:graphene_block",
+    "count": 1
+  }
+}

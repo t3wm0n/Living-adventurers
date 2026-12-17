@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "livingadventurers:block/polymerizer"
+    },
+    "facing=east": {
+      "model": "livingadventurers:block/polymerizer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "livingadventurers:block/polymerizer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "livingadventurers:block/polymerizer",
+      "y": 270
+    }
+  }
+}

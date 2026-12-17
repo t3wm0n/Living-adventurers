@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "formed=false": {
+      "model": "livingadventurers:block/core_furnace_casing"
+    },
+    "formed=true": {
       "model": "livingadventurers:block/core_furnace_casing"
     }
   }

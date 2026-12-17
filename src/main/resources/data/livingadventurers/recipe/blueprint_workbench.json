@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "PCP",
+    "PFP"
+  ],
+  "key": {
+    "B": {
+      "item": "livingadventurers:blank_blueprint"
+    },
+    "P": {
+      "item": "livingadventurers:steel_plate"
+    },
+    "C": {
+      "item": "livingadventurers:industrial_circuit"
+    },
+    "F": {
+      "item": "livingadventurers:steel_machine_frame"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:blueprint_workbench",
+    "count": 1
+  }
+}

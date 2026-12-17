@@ -1,0 +1,23 @@
+{
+  "type": "livingadventurers:polymerizing",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "livingadventurers:pure_magestone"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "livingadventurers:abyssal_shard"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:aether_resin_cartridge",
+    "count": 1
+  },
+  "ticks": 150,
+  "rf_per_tick": 800
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "livingadventurers:tungsten_carbide_nugget"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:tungsten_carbide_ingot",
+    "count": 1
+  }
+}

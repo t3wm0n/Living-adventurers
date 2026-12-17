@@ -1,0 +1,13 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:sugar_cane"
+  },
+  "primary": {
+    "id": "minecraft:sugar",
+    "count": 3
+  },
+  "secondaries": [],
+  "ticks": 30,
+  "rf_per_tick": 20
+}

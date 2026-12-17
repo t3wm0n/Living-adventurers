@@ -1,0 +1,21 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:redstone_ore"
+  },
+  "primary": {
+    "id": "minecraft:redstone",
+    "count": 8
+  },
+  "secondaries": [
+    {
+      "item": {
+        "id": "livingadventurers:quartz_dust",
+        "count": 1
+      },
+      "chance": 0.25
+    }
+  ],
+  "ticks": 70,
+  "rf_per_tick": 50
+}

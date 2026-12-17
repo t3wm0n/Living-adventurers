@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PQP",
+    "ECE",
+    "PFP"
+  ],
+  "key": {
+    "P": {
+      "item": "livingadventurers:chromenickel_steel_plate"
+    },
+    "Q": {
+      "item": "livingadventurers:cuprosilver_coil"
+    },
+    "E": {
+      "item": "livingadventurers:energy_capacitor"
+    },
+    "C": {
+      "item": "livingadventurers:industrial_circuit"
+    },
+    "F": {
+      "item": "livingadventurers:steel_machine_frame"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:addon_efficiency",
+    "count": 1
+  }
+}

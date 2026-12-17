@@ -1,0 +1,13 @@
+{
+  "type": "livingadventurers:core_smelting",
+  "ingredient": {
+    "item": "livingadventurers:tungsten_dust"
+  },
+  "result": {
+    "id": "livingadventurers:tungsten_ingot",
+    "count": 1
+  },
+  "min_temp": 3400,
+  "cook_time": 100,
+  "experience": 2.0
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "livingadventurers:block/excavator_power_port"
+    },
+    "formed=true": {
+      "model": "livingadventurers:block/excavator_power_port"
+    }
+  }
+}

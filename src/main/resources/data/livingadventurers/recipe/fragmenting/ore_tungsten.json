@@ -1,0 +1,21 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "livingadventurers:tungsten_ore"
+  },
+  "primary": {
+    "id": "livingadventurers:tungsten_dust",
+    "count": 3
+  },
+  "secondaries": [
+    {
+      "item": {
+        "id": "livingadventurers:cobalt_dust",
+        "count": 1
+      },
+      "chance": 0.3
+    }
+  ],
+  "ticks": 100,
+  "rf_per_tick": 80
+}

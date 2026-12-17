@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "up": "livingadventurers:block/polymerizer_top",
+    "down": "livingadventurers:block/machine_bottom",
+    "north": "livingadventurers:block/polymerizer_front",
+    "south": "livingadventurers:block/addon_grid_2x2",
+    "east": "livingadventurers:block/polymerizer_side",
+    "west": "livingadventurers:block/polymerizer_side",
+    "particle": "livingadventurers:block/polymerizer_front"
+  }
+}

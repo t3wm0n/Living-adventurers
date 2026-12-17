@@ -1,0 +1,12 @@
+{
+  "type": "livingadventurers:replication",
+  "target": {
+    "id": "livingadventurers:tungsten_copper_ingot",
+    "count": 1
+  },
+  "carbon_ml": 40,
+  "ferro_ml": 75,
+  "aether_ml": 15,
+  "ticks": 220,
+  "rf_per_tick": 1300
+}

@@ -1,0 +1,26 @@
+{
+  "type": "livingadventurers:atomic_assembly",
+  "carbon_ml": 200,
+  "ferro_ml": 250,
+  "aether_ml": 120,
+  "catalysts": [
+    {
+      "ingredient": {
+        "item": "livingadventurers:quantum_matrix"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "livingadventurers:abyssal_slime_heart"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:singularity_core",
+    "count": 1
+  },
+  "ticks": 1000,
+  "rf_per_tick": 12000
+}

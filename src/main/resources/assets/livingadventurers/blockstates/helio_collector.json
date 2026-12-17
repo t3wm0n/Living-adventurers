@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "livingadventurers:block/helio_collector"
+    },
+    "formed=true": {
+      "model": "livingadventurers:block/helio_collector"
+    }
+  }
+}

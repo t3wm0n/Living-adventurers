@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ARA",
+    "CFC",
+    "PEP"
+  ],
+  "key": {
+    "A": {
+      "item": "livingadventurers:robotic_arm"
+    },
+    "R": {
+      "item": "livingadventurers:rift_microchip"
+    },
+    "C": {
+      "item": "livingadventurers:industrial_circuit"
+    },
+    "F": {
+      "item": "livingadventurers:heavy_machine_frame"
+    },
+    "P": {
+      "item": "livingadventurers:tungsten_copper_plate"
+    },
+    "E": {
+      "item": "livingadventurers:energy_capacitor"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:atomic_assembler",
+    "count": 1
+  }
+}

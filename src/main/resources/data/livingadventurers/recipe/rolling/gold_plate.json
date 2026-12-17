@@ -1,0 +1,11 @@
+{
+  "type": "livingadventurers:rolling",
+  "ingredient": {
+    "item": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "livingadventurers:gold_plate",
+    "count": 1
+  },
+  "ticks": 80
+}

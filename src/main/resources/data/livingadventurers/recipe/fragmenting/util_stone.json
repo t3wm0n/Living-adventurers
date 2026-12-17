@@ -1,0 +1,21 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:stone"
+  },
+  "primary": {
+    "id": "minecraft:cobblestone",
+    "count": 1
+  },
+  "secondaries": [
+    {
+      "item": {
+        "id": "minecraft:gravel",
+        "count": 1
+      },
+      "chance": 0.2
+    }
+  ],
+  "ticks": 30,
+  "rf_per_tick": 20
+}

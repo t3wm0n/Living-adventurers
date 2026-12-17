@@ -1,0 +1,12 @@
+{
+  "type": "livingadventurers:hammer_crushing",
+  "ingredient": {
+    "item": "livingadventurers:chromenickel_steel_ingot"
+  },
+  "result": {
+    "id": "livingadventurers:chromenickel_steel_dust",
+    "count": 1
+  },
+  "ticks": 60,
+  "bonus_chance": 0.0
+}

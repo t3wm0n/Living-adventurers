@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "PCP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "item": "livingadventurers:chromenickel_steel_plate"
+    },
+    "C": {
+      "item": "livingadventurers:cobalt_ingot"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:chromenickel_turbine_rotor",
+    "count": 1
+  }
+}

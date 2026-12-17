@@ -1,0 +1,13 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "livingadventurers:high_entropy_alloy_ingot"
+  },
+  "primary": {
+    "id": "livingadventurers:high_entropy_alloy_dust",
+    "count": 1
+  },
+  "secondaries": [],
+  "ticks": 40,
+  "rf_per_tick": 30
+}

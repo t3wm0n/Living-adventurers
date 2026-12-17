@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "livingadventurers:chrome_dust"
+  },
+  "result": {
+    "id": "livingadventurers:chrome_ingot"
+  },
+  "experience": 0.9,
+  "cookingtime": 100
+}

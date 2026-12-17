@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "livingadventurers:deepslate_silver_ore"
+  },
+  "result": {
+    "id": "livingadventurers:silver_ingot"
+  },
+  "experience": 0.8,
+  "cookingtime": 100
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DSD",
+    "CFC",
+    "DSD"
+  ],
+  "key": {
+    "D": {
+      "item": "livingadventurers:dense_steel_plate"
+    },
+    "S": {
+      "item": "livingadventurers:dense_tungsten_plate"
+    },
+    "C": {
+      "item": "livingadventurers:carbon_fabric"
+    },
+    "F": {
+      "item": "livingadventurers:heavy_machine_frame"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:excavator_casing",
+    "count": 4
+  }
+}

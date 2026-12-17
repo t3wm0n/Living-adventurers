@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PHP",
+    "ECE",
+    "PHP"
+  ],
+  "key": {
+    "P": {
+      "item": "livingadventurers:chromenickel_steel_plate"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "E": {
+      "item": "livingadventurers:cuprosilver_coil"
+    },
+    "C": {
+      "item": "livingadventurers:press_casing"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:flux_conveyor",
+    "count": 1
+  }
+}

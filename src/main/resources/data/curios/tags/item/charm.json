@@ -1,12 +1,7 @@
 {
   "replace": false,
   "values": [
-    "livingadventurers:keeper_head_charm",
-    "livingadventurers:demon_heart_charm",
     "livingadventurers:oak_root_charm",
-    "livingadventurers:swamp_silt_charm",
-    "livingadventurers:wolf_claw_charm",
-    "livingadventurers:water_tear_charm",
-    "livingadventurers:traveler_dust_charm"
+    "livingadventurers:wayfarer_charm"
   ]
 }

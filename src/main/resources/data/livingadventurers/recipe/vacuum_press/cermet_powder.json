@@ -1,0 +1,20 @@
+{
+  "type": "livingadventurers:vacuum_press",
+  "center_block": "minecraft:air",
+  "reagents": [
+    {
+      "item": "livingadventurers:cobalt_dust"
+    },
+    {
+      "item": "livingadventurers:tungsten_carbide_dust"
+    },
+    {
+      "item": "livingadventurers:tungsten_carbide_dust"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:cermet_dust",
+    "count": 2
+  },
+  "processing_ticks": 100
+}

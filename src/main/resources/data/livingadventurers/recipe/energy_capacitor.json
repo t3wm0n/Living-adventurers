@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SRS",
+    "RQR",
+    "SRS"
+  ],
+  "key": {
+    "S": {
+      "item": "livingadventurers:silver_plate"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "Q": {
+      "item": "livingadventurers:quartz_dust"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:energy_capacitor",
+    "count": 2
+  }
+}

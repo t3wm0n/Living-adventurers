@@ -1,0 +1,12 @@
+{
+  "type": "livingadventurers:replication",
+  "target": {
+    "id": "minecraft:glowstone_dust",
+    "count": 4
+  },
+  "carbon_ml": 15,
+  "ferro_ml": 10,
+  "aether_ml": 5,
+  "ticks": 100,
+  "rf_per_tick": 450
+}

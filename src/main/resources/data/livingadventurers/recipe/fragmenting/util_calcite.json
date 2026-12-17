@@ -1,0 +1,21 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:calcite"
+  },
+  "primary": {
+    "id": "livingadventurers:quartz_dust",
+    "count": 2
+  },
+  "secondaries": [
+    {
+      "item": {
+        "id": "minecraft:bone_meal",
+        "count": 1
+      },
+      "chance": 0.25
+    }
+  ],
+  "ticks": 40,
+  "rf_per_tick": 25
+}

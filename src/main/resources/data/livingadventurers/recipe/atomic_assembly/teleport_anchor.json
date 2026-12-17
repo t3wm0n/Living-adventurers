@@ -1,0 +1,26 @@
+{
+  "type": "livingadventurers:atomic_assembly",
+  "carbon_ml": 120,
+  "ferro_ml": 160,
+  "aether_ml": 70,
+  "catalysts": [
+    {
+      "ingredient": {
+        "item": "livingadventurers:singularity_core"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "livingadventurers:graphene_block"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:teleport_anchor",
+    "count": 2
+  },
+  "ticks": 700,
+  "rf_per_tick": 10000
+}

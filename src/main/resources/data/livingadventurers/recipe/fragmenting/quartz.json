@@ -1,0 +1,13 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:quartz"
+  },
+  "primary": {
+    "id": "livingadventurers:quartz_dust",
+    "count": 2
+  },
+  "secondaries": [],
+  "ticks": 40,
+  "rf_per_tick": 30
+}

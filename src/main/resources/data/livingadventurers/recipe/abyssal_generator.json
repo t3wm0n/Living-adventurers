@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PBP",
+    "CMC",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "item": "livingadventurers:chromenickel_steel_plate"
+    },
+    "B": {
+      "item": "livingadventurers:abyssal_shard"
+    },
+    "C": {
+      "item": "livingadventurers:cuprosilver_coil"
+    },
+    "M": {
+      "item": "livingadventurers:steel_machine_frame"
+    },
+    "E": {
+      "item": "livingadventurers:energy_capacitor"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:abyssal_generator",
+    "count": 1
+  }
+}

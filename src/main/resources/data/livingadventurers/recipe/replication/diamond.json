@@ -1,0 +1,12 @@
+{
+  "type": "livingadventurers:replication",
+  "target": {
+    "id": "minecraft:diamond",
+    "count": 1
+  },
+  "carbon_ml": 80,
+  "ferro_ml": 20,
+  "aether_ml": 20,
+  "ticks": 400,
+  "rf_per_tick": 6000
+}

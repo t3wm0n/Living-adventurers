@@ -1,0 +1,12 @@
+{
+  "type": "livingadventurers:replication",
+  "target": {
+    "id": "livingadventurers:high_entropy_alloy_ingot",
+    "count": 1
+  },
+  "carbon_ml": 100,
+  "ferro_ml": 150,
+  "aether_ml": 50,
+  "ticks": 800,
+  "rf_per_tick": 12500
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "PIP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "item": "livingadventurers:steel_plate"
+    },
+    "I": {
+      "item": "livingadventurers:steel_ingot"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:steel_turbine_rotor",
+    "count": 1
+  }
+}

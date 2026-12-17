@@ -1,0 +1,13 @@
+{
+  "type": "livingadventurers:atomic_assembly",
+  "carbon_ml": 20,
+  "ferro_ml": 40,
+  "aether_ml": 5,
+  "catalysts": [],
+  "result": {
+    "id": "livingadventurers:industrial_circuit",
+    "count": 2
+  },
+  "ticks": 120,
+  "rf_per_tick": 1500
+}

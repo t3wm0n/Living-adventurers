@@ -1,0 +1,21 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:raw_iron"
+  },
+  "primary": {
+    "id": "livingadventurers:iron_dust",
+    "count": 2
+  },
+  "secondaries": [
+    {
+      "item": {
+        "id": "livingadventurers:nickel_dust",
+        "count": 1
+      },
+      "chance": 0.25
+    }
+  ],
+  "ticks": 60,
+  "rf_per_tick": 40
+}

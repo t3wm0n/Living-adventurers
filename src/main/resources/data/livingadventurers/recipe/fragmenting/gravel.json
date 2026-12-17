@@ -1,0 +1,21 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:gravel"
+  },
+  "primary": {
+    "id": "minecraft:sand",
+    "count": 1
+  },
+  "secondaries": [
+    {
+      "item": {
+        "id": "livingadventurers:quartz_dust",
+        "count": 1
+      },
+      "chance": 0.2
+    }
+  ],
+  "ticks": 40,
+  "rf_per_tick": 25
+}

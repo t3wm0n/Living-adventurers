@@ -65,6 +65,8 @@ public final class DungeonProtection {
     }
 
     /** True inside an uncleared plot (or anywhere in the dungeon outside a plot). */
+    public static boolean isLocked(LevelAccessor level, BlockPos pos) { return locked(level, pos); }
+
     static boolean locked(LevelAccessor level, BlockPos pos) {
         if (!(level instanceof ServerLevel server) || server.dimension() != DungeonManager.DUNGEON) return false;
         DungeonData.Plot plot = DungeonData.get(server.getServer()).plotAt(pos);
@@ -73,3 +75,4 @@ public final class DungeonProtection {
 
     private DungeonProtection() {}
 }
+

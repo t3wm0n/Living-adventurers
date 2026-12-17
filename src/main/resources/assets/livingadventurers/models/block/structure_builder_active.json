@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "livingadventurers:block/structure_builder_top",
+    "front": "livingadventurers:block/structure_builder_front_active",
+    "side": "livingadventurers:block/structure_builder_side"
+  }
+}

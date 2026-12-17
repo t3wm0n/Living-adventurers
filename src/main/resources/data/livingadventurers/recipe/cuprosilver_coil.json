@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SNS",
+    " S "
+  ],
+  "key": {
+    "S": {
+      "item": "livingadventurers:cuprosilver_plate"
+    },
+    "N": {
+      "item": "livingadventurers:nickel_ingot"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:cuprosilver_coil",
+    "count": 2
+  }
+}

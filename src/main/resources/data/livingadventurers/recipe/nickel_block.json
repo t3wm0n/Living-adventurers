@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "livingadventurers:nickel_ingot"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:nickel_block",
+    "count": 1
+  }
+}

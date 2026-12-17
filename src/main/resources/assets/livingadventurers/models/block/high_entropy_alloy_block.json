@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "livingadventurers:block/high_entropy_alloy_block"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "livingadventurers:replication",
+  "target": {
+    "id": "minecraft:netherite_scrap",
+    "count": 1
+  },
+  "carbon_ml": 120,
+  "ferro_ml": 140,
+  "aether_ml": 40,
+  "ticks": 800,
+  "rf_per_tick": 12500
+}

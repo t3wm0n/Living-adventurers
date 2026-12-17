@@ -1,0 +1,12 @@
+{
+  "type": "livingadventurers:replication",
+  "target": {
+    "id": "livingadventurers:graphene",
+    "count": 1
+  },
+  "carbon_ml": 120,
+  "ferro_ml": 30,
+  "aether_ml": 30,
+  "ticks": 600,
+  "rf_per_tick": 8000
+}

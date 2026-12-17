@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "livingadventurers:block/abyssal_generator_top",
+    "front": "livingadventurers:block/abyssal_generator_front_lit",
+    "side": "livingadventurers:block/abyssal_generator_side"
+  }
+}

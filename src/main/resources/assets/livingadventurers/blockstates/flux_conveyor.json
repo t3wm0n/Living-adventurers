@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "livingadventurers:block/flux_conveyor"
+    },
+    "formed=true": {
+      "model": "livingadventurers:block/flux_conveyor"
+    }
+  }
+}

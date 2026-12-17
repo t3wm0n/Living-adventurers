@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "livingadventurers:block/tungsten_glass"
+    },
+    "formed=true": {
+      "model": "livingadventurers:block/tungsten_glass"
+    }
+  }
+}

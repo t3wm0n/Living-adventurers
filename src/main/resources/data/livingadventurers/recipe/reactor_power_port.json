@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RSR",
+    "SES",
+    "RSR"
+  ],
+  "key": {
+    "R": {
+      "item": "livingadventurers:reactor_casing"
+    },
+    "S": {
+      "item": "livingadventurers:superconductor_cable"
+    },
+    "E": {
+      "item": "livingadventurers:energy_capacitor"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:reactor_power_port",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:diamond_ore"
+  },
+  "primary": {
+    "id": "minecraft:diamond",
+    "count": 2
+  },
+  "secondaries": [
+    {
+      "item": {
+        "id": "livingadventurers:coal_dust",
+        "count": 2
+      },
+      "chance": 0.35
+    }
+  ],
+  "ticks": 100,
+  "rf_per_tick": 80
+}

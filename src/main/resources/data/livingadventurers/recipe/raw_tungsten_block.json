@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "livingadventurers:raw_tungsten"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:raw_tungsten_block",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:ancient_debris"
+  },
+  "primary": {
+    "id": "minecraft:netherite_scrap",
+    "count": 2
+  },
+  "secondaries": [
+    {
+      "item": {
+        "id": "livingadventurers:tungsten_dust",
+        "count": 1
+      },
+      "chance": 0.25
+    }
+  ],
+  "ticks": 180,
+  "rf_per_tick": 120
+}

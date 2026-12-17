@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    "PTP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "item": "livingadventurers:cermet_plate"
+    },
+    "T": {
+      "item": "livingadventurers:tungsten_ingot"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:tungsten_cobalt_turbine_rotor",
+    "count": 1
+  }
+}

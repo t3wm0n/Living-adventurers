@@ -1,34 +1,29 @@
 package dev.livingadventurers.relic;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.item.TooltipFlag;
 
-/** A relic that grants a mild effect while carried in the hotbar or off hand. */
+import java.util.List;
+
+/**
+ * Reworked Curios-native Relic item.
+ * Keeps the legacy constructor signature so ModRegistry stays 100% compatible while all active abilities
+ * run via RelicEvents whenever worn in its dedicated Curios slot.
+ */
 public class RelicItem extends Item {
-    private final Holder<MobEffect> effect;
-
-    public RelicItem(Properties properties, Holder<MobEffect> effect) {
+    public RelicItem(Properties properties, Holder<MobEffect> unusedLegacyEffect) {
         super(properties.stacksTo(1));
-        this.effect = effect;
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        if (level.isClientSide || !(entity instanceof Player player) || (slot >= 9 && slot != 40)) return;
-        if (player.tickCount % 40 == 0) {
-            player.addEffect(new MobEffectInstance(effect, 300, 0, true, false, true));
-        }
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context, java.util.List<net.minecraft.network.chat.Component> tooltip,
-                                net.minecraft.world.item.TooltipFlag flag) {
-        tooltip.add(net.minecraft.network.chat.Component.translatable(getDescriptionId() + ".desc").withStyle(net.minecraft.ChatFormatting.GRAY));
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.translatable(getDescriptionId() + ".desc").withStyle(ChatFormatting.AQUA));
+        tooltip.add(Component.translatable(getDescriptionId() + ".extra").withStyle(ChatFormatting.DARK_AQUA));
+        super.appendHoverText(stack, context, tooltip, flag);
     }
 }

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PNP",
+    "MEM",
+    "PNP"
+  ],
+  "key": {
+    "P": {
+      "item": "livingadventurers:chromenickel_steel_plate"
+    },
+    "N": {
+      "item": "livingadventurers:nickel_ingot"
+    },
+    "M": {
+      "item": "livingadventurers:electric_motor"
+    },
+    "E": {
+      "item": "livingadventurers:energy_capacitor"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:servo_actuator",
+    "count": 1
+  }
+}

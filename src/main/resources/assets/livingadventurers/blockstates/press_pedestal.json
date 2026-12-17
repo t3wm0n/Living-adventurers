@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "formed=false": {
+      "model": "livingadventurers:block/press_pedestal"
+    },
+    "formed=true": {
       "model": "livingadventurers:block/press_pedestal"
     }
   }

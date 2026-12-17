@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CTC",
+    "DFD",
+    "CTC"
+  ],
+  "key": {
+    "C": {
+      "item": "livingadventurers:carbon_composite"
+    },
+    "T": {
+      "item": "livingadventurers:dense_tungsten_carbide_plate"
+    },
+    "D": {
+      "item": "livingadventurers:dense_chromenickel_plate"
+    },
+    "F": {
+      "item": "livingadventurers:heavy_machine_frame"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:reactor_casing",
+    "count": 4
+  }
+}

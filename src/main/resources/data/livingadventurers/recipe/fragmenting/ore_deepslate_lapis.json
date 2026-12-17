@@ -1,0 +1,13 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:deepslate_lapis_ore"
+  },
+  "primary": {
+    "id": "minecraft:lapis_lazuli",
+    "count": 10
+  },
+  "secondaries": [],
+  "ticks": 80,
+  "rf_per_tick": 50
+}

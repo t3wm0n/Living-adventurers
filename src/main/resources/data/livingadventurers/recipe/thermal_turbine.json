@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PTP",
+    "CMC",
+    "PFP"
+  ],
+  "key": {
+    "P": {
+      "item": "livingadventurers:chromenickel_steel_plate"
+    },
+    "T": {
+      "item": "livingadventurers:tungsten_plate"
+    },
+    "C": {
+      "item": "livingadventurers:cuprosilver_coil"
+    },
+    "M": {
+      "item": "livingadventurers:steel_machine_frame"
+    },
+    "F": {
+      "item": "livingadventurers:furnace_heat_vent"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:thermal_turbine",
+    "count": 1
+  }
+}

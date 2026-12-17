@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "livingadventurers:hunter_exo_helmet",
+    "livingadventurers:hunter_exo_chestplate",
+    "livingadventurers:hunter_exo_leggings",
+    "livingadventurers:hunter_exo_boots",
+    "livingadventurers:hunter_jetpack",
+    "livingadventurers:void_drill",
+    "livingadventurers:singularity_jetpack"
+  ]
+}

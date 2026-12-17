@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "livingadventurers:block/solar_panel_top",
+    "side": "livingadventurers:block/industrial_solar_side",
+    "bottom": "livingadventurers:block/machine_bottom"
+  }
+}

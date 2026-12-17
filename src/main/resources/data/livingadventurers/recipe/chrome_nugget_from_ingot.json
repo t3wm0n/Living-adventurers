@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "livingadventurers:chrome_ingot"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:chrome_nugget",
+    "count": 9
+  }
+}

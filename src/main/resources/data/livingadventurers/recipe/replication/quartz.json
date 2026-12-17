@@ -1,0 +1,12 @@
+{
+  "type": "livingadventurers:replication",
+  "target": {
+    "id": "minecraft:quartz",
+    "count": 4
+  },
+  "carbon_ml": 20,
+  "ferro_ml": 5,
+  "aether_ml": 0,
+  "ticks": 100,
+  "rf_per_tick": 400
+}

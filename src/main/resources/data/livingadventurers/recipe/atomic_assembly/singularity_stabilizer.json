@@ -1,0 +1,26 @@
+{
+  "type": "livingadventurers:atomic_assembly",
+  "carbon_ml": 80,
+  "ferro_ml": 120,
+  "aether_ml": 45,
+  "catalysts": [
+    {
+      "ingredient": {
+        "item": "livingadventurers:quantum_matrix"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "livingadventurers:void_alloy_plate"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:singularity_stabilizer",
+    "count": 1
+  },
+  "ticks": 700,
+  "rf_per_tick": 8000
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "livingadventurers:steel_dust"
+  },
+  "result": {
+    "id": "livingadventurers:steel_ingot"
+  },
+  "experience": 0.8,
+  "cookingtime": 100
+}

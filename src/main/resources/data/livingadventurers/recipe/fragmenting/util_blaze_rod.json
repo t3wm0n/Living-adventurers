@@ -1,0 +1,21 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:blaze_rod"
+  },
+  "primary": {
+    "id": "minecraft:blaze_powder",
+    "count": 4
+  },
+  "secondaries": [
+    {
+      "item": {
+        "id": "minecraft:blaze_powder",
+        "count": 1
+      },
+      "chance": 0.3
+    }
+  ],
+  "ticks": 50,
+  "rf_per_tick": 40
+}

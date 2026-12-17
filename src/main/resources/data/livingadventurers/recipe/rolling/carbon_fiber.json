@@ -1,0 +1,11 @@
+{
+  "type": "livingadventurers:rolling",
+  "ingredient": {
+    "item": "livingadventurers:coal_tar"
+  },
+  "result": {
+    "id": "livingadventurers:carbon_fiber",
+    "count": 2
+  },
+  "ticks": 60
+}

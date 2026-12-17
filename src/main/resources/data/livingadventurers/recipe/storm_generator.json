@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "CKC",
+    "PMP"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:lightning_rod"
+    },
+    "C": {
+      "item": "livingadventurers:cuprosilver_coil"
+    },
+    "K": {
+      "item": "livingadventurers:storm_core"
+    },
+    "P": {
+      "item": "livingadventurers:chromenickel_steel_plate"
+    },
+    "M": {
+      "item": "livingadventurers:steel_machine_frame"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:storm_generator",
+    "count": 1
+  }
+}

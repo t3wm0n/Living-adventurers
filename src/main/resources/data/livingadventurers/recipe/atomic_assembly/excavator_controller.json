@@ -1,0 +1,26 @@
+{
+  "type": "livingadventurers:atomic_assembly",
+  "carbon_ml": 180,
+  "ferro_ml": 220,
+  "aether_ml": 70,
+  "catalysts": [
+    {
+      "ingredient": {
+        "item": "livingadventurers:dense_tungsten_carbide_plate"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "livingadventurers:quantum_matrix"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:excavator_controller",
+    "count": 1
+  },
+  "ticks": 800,
+  "rf_per_tick": 10000
+}

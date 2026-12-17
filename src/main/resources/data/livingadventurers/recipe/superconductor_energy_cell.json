@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HTH",
+    "ECE",
+    "HSH"
+  ],
+  "key": {
+    "H": {
+      "item": "livingadventurers:high_entropy_alloy_plate"
+    },
+    "T": {
+      "item": "livingadventurers:tungsten_copper_plate"
+    },
+    "E": {
+      "item": "livingadventurers:energy_capacitor"
+    },
+    "C": {
+      "item": "livingadventurers:steel_energy_cell"
+    },
+    "S": {
+      "item": "livingadventurers:superconductor_cable"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:superconductor_energy_cell",
+    "count": 1
+  }
+}

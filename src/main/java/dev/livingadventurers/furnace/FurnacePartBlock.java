@@ -1,6 +1,7 @@
 package dev.livingadventurers.furnace;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -39,7 +40,13 @@ public class FurnacePartBlock extends Block {
             CoreFurnaceBlockEntity owner = findOwner(level, pos);
             if (owner != null) {
                 owner.recount(level);
-                if (owner.formed()) player.openMenu(owner);
+                if (owner.formed()) {
+                    if (player instanceof ServerPlayer sp) {
+                        sp.openMenu(owner, buf -> { buf.writeBoolean(owner.hasCrucible()); buf.writeBoolean(owner.isAlloyModeActive()); });
+                    } else {
+                        player.openMenu(owner);
+                    }
+                }
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide());

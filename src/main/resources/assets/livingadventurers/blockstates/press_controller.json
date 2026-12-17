@@ -1,9 +1,15 @@
 {
   "variants": {
-    "active=false": {
+    "active=false,formed=false": {
       "model": "livingadventurers:block/press_controller"
     },
-    "active=true": {
+    "active=false,formed=true": {
+      "model": "livingadventurers:block/press_controller"
+    },
+    "active=true,formed=false": {
+      "model": "livingadventurers:block/press_controller_active"
+    },
+    "active=true,formed=true": {
       "model": "livingadventurers:block/press_controller_active"
     }
   }

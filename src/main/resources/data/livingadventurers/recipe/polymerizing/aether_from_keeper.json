@@ -1,0 +1,23 @@
+{
+  "type": "livingadventurers:polymerizing",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "livingadventurers:keeper_mineral"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "livingadventurers:magestone"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:aether_resin_cartridge",
+    "count": 1
+  },
+  "ticks": 160,
+  "rf_per_tick": 625
+}

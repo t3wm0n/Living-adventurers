@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " S ",
+    " SS",
+    "I  "
+  ],
+  "key": {
+    "S": {
+      "item": "livingadventurers:steel_ingot"
+    },
+    "I": {
+      "item": "livingadventurers:iron_plate"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:industrial_wrench",
+    "count": 1
+  }
+}

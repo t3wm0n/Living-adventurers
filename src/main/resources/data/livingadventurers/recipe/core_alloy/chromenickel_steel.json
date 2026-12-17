@@ -1,0 +1,30 @@
+{
+  "type": "livingadventurers:core_alloy",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "livingadventurers:steel_ingot"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "livingadventurers:chrome_ingot"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "livingadventurers:nickel_ingot"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:chromenickel_steel_ingot",
+    "count": 3
+  },
+  "min_temp": 1800,
+  "cook_time": 100,
+  "experience": 1.8
+}

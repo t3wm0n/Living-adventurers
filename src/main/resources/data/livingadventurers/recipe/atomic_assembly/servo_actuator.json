@@ -1,0 +1,13 @@
+{
+  "type": "livingadventurers:atomic_assembly",
+  "carbon_ml": 30,
+  "ferro_ml": 50,
+  "aether_ml": 5,
+  "catalysts": [],
+  "result": {
+    "id": "livingadventurers:servo_actuator",
+    "count": 2
+  },
+  "ticks": 140,
+  "rf_per_tick": 1800
+}

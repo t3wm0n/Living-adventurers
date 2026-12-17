@@ -1,23 +1,17 @@
 {
-  "type": "livingadventurers:vacuum_press",
-  "center_block": "livingadventurers:storm_core_block",
-  "reagents": [
+  "neoforge:conditions": [
     {
-      "item": "minecraft:leather"
-    },
+      "type": "neoforge:false"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
     {
-      "item": "minecraft:leather"
-    },
-    {
-      "item": "minecraft:leather"
-    },
-    {
-      "item": "minecraft:leather"
+      "item": "minecraft:bedrock"
     }
   ],
   "result": {
-    "id": "livingadventurers:storm_elemental_leather",
-    "count": 6
-  },
-  "processing_ticks": 120
+    "id": "minecraft:barrier",
+    "count": 1
+  }
 }

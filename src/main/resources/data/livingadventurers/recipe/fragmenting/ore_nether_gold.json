@@ -1,0 +1,21 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:nether_gold_ore"
+  },
+  "primary": {
+    "id": "livingadventurers:gold_dust",
+    "count": 2
+  },
+  "secondaries": [
+    {
+      "item": {
+        "id": "minecraft:gold_nugget",
+        "count": 3
+      },
+      "chance": 0.4
+    }
+  ],
+  "ticks": 70,
+  "rf_per_tick": 55
+}

@@ -1,0 +1,26 @@
+{
+  "type": "livingadventurers:atomic_assembly",
+  "carbon_ml": 450,
+  "ferro_ml": 500,
+  "aether_ml": 300,
+  "catalysts": [
+    {
+      "ingredient": {
+        "item": "livingadventurers:hunter_jetpack"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "livingadventurers:singularity_core"
+      },
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:singularity_jetpack",
+    "count": 1
+  },
+  "ticks": 3000,
+  "rf_per_tick": 20000
+}

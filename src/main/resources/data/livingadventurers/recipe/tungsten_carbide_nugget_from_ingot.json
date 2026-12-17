@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "livingadventurers:tungsten_carbide_ingot"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:tungsten_carbide_nugget",
+    "count": 9
+  }
+}

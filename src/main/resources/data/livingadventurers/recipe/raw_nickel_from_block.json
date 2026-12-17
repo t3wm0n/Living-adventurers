@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "livingadventurers:raw_nickel_block"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:raw_nickel",
+    "count": 9
+  }
+}

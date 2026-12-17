@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "livingadventurers:raw_nickel"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:raw_nickel_block",
+    "count": 1
+  }
+}

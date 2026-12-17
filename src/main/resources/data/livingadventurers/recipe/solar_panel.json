@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "SQS",
+    "PMP"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "S": {
+      "item": "livingadventurers:silver_plate"
+    },
+    "Q": {
+      "item": "livingadventurers:quartz_dust"
+    },
+    "P": {
+      "item": "livingadventurers:steel_plate"
+    },
+    "M": {
+      "item": "livingadventurers:copper_coil"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:solar_panel",
+    "count": 1
+  }
+}

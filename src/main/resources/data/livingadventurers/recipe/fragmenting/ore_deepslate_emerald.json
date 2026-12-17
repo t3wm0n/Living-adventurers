@@ -1,0 +1,13 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:deepslate_emerald_ore"
+  },
+  "primary": {
+    "id": "minecraft:emerald",
+    "count": 2
+  },
+  "secondaries": [],
+  "ticks": 110,
+  "rf_per_tick": 80
+}

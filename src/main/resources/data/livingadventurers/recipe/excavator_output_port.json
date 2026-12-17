@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EHE",
+    "RCR",
+    "EHE"
+  ],
+  "key": {
+    "E": {
+      "item": "livingadventurers:excavator_casing"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "R": {
+      "item": "livingadventurers:robotic_arm"
+    },
+    "C": {
+      "item": "livingadventurers:industrial_circuit"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:excavator_output_port",
+    "count": 1
+  }
+}

@@ -1,20 +1,17 @@
 {
-  "type": "livingadventurers:vacuum_press",
-  "center_block": "livingadventurers:soul_core_block",
-  "reagents": [
+  "neoforge:conditions": [
     {
-      "item": "livingadventurers:true_magestone"
-    },
+      "type": "neoforge:false"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
     {
-      "item": "livingadventurers:true_magestone"
-    },
-    {
-      "item": "livingadventurers:true_magestone"
+      "item": "minecraft:bedrock"
     }
   ],
   "result": {
-    "id": "livingadventurers:soul_elemental_prism",
-    "count": 4
-  },
-  "processing_ticks": 120
+    "id": "minecraft:barrier",
+    "count": 1
+  }
 }

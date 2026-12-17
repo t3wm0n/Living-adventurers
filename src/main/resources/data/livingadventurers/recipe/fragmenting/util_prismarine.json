@@ -1,0 +1,21 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:prismarine"
+  },
+  "primary": {
+    "id": "minecraft:prismarine_shard",
+    "count": 4
+  },
+  "secondaries": [
+    {
+      "item": {
+        "id": "minecraft:prismarine_crystals",
+        "count": 1
+      },
+      "chance": 0.25
+    }
+  ],
+  "ticks": 50,
+  "rf_per_tick": 35
+}

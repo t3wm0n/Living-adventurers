@@ -1,0 +1,11 @@
+{
+  "type": "livingadventurers:rolling",
+  "ingredient": {
+    "item": "livingadventurers:tungsten_copper_ingot"
+  },
+  "result": {
+    "id": "livingadventurers:tungsten_copper_plate",
+    "count": 1
+  },
+  "ticks": 80
+}

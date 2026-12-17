@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PEP",
+    "ECE",
+    "PFP"
+  ],
+  "key": {
+    "P": {
+      "item": "livingadventurers:steel_plate"
+    },
+    "E": {
+      "item": "livingadventurers:energy_capacitor"
+    },
+    "C": {
+      "item": "livingadventurers:steel_energy_cell"
+    },
+    "F": {
+      "item": "livingadventurers:steel_machine_frame"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:addon_capacity",
+    "count": 1
+  }
+}

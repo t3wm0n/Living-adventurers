@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "livingadventurers:cuprosilver_dust"
+  },
+  "result": {
+    "id": "livingadventurers:cuprosilver_ingot"
+  },
+  "experience": 0.8,
+  "cookingtime": 200
+}

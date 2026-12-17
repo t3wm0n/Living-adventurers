@@ -1,0 +1,36 @@
+{
+  "type": "livingadventurers:core_alloy",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "livingadventurers:cobalt_ingot"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "livingadventurers:nickel_ingot"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "livingadventurers:chrome_ingot"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "livingadventurers:tungsten_ingot"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:high_entropy_alloy_ingot",
+    "count": 2
+  },
+  "min_temp": 3600,
+  "cook_time": 160,
+  "experience": 3.5
+}

@@ -1,0 +1,20 @@
+{
+  "type": "livingadventurers:atomic_assembly",
+  "carbon_ml": 60,
+  "ferro_ml": 120,
+  "aether_ml": 35,
+  "catalysts": [
+    {
+      "ingredient": {
+        "item": "livingadventurers:high_entropy_alloy_plate"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:void_alloy_plate",
+    "count": 2
+  },
+  "ticks": 500,
+  "rf_per_tick": 5000
+}

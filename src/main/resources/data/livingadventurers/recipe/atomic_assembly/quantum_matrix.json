@@ -1,0 +1,26 @@
+{
+  "type": "livingadventurers:atomic_assembly",
+  "carbon_ml": 100,
+  "ferro_ml": 140,
+  "aether_ml": 60,
+  "catalysts": [
+    {
+      "ingredient": {
+        "item": "livingadventurers:rift_microchip"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "livingadventurers:nanocarbon_mesh"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:quantum_matrix",
+    "count": 1
+  },
+  "ticks": 600,
+  "rf_per_tick": 8500
+}

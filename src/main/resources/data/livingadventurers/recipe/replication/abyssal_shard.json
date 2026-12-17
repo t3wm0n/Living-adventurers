@@ -1,0 +1,12 @@
+{
+  "type": "livingadventurers:replication",
+  "target": {
+    "id": "livingadventurers:abyssal_shard",
+    "count": 1
+  },
+  "carbon_ml": 60,
+  "ferro_ml": 40,
+  "aether_ml": 35,
+  "ticks": 600,
+  "rf_per_tick": 10000
+}

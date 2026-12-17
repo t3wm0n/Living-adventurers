@@ -1,0 +1,28 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "livingadventurers:keeper_mineral"
+  },
+  "primary": {
+    "id": "livingadventurers:eternal_nugget",
+    "count": 2
+  },
+  "secondaries": [
+    {
+      "item": {
+        "id": "livingadventurers:chrome_dust",
+        "count": 1
+      },
+      "chance": 0.4
+    },
+    {
+      "item": {
+        "id": "livingadventurers:pure_magestone",
+        "count": 1
+      },
+      "chance": 0.2
+    }
+  ],
+  "ticks": 80,
+  "rf_per_tick": 60
+}

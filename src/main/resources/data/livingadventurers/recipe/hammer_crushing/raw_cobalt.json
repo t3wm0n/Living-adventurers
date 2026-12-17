@@ -1,0 +1,12 @@
+{
+  "type": "livingadventurers:hammer_crushing",
+  "ingredient": {
+    "item": "livingadventurers:raw_cobalt"
+  },
+  "result": {
+    "id": "livingadventurers:cobalt_dust",
+    "count": 1
+  },
+  "ticks": 60,
+  "bonus_chance": 0.25
+}

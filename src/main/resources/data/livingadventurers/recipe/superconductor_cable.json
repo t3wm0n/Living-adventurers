@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CTC",
+    "KEK",
+    "CTC"
+  ],
+  "key": {
+    "C": {
+      "item": "livingadventurers:cobalt_plate"
+    },
+    "T": {
+      "item": "livingadventurers:tungsten_copper_ingot"
+    },
+    "K": {
+      "item": "livingadventurers:chromenickel_cable"
+    },
+    "E": {
+      "item": "livingadventurers:energy_capacitor"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:superconductor_cable",
+    "count": 8
+  }
+}

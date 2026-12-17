@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PQP",
+    "CMC",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "item": "livingadventurers:chromenickel_steel_plate"
+    },
+    "Q": {
+      "item": "livingadventurers:tungsten_glass"
+    },
+    "C": {
+      "item": "livingadventurers:industrial_circuit"
+    },
+    "M": {
+      "item": "livingadventurers:heavy_machine_frame"
+    },
+    "E": {
+      "item": "livingadventurers:energy_capacitor"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:polymerizer",
+    "count": 1
+  }
+}

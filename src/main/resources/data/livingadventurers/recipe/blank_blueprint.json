@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PLP",
+    "DCD",
+    "PLP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    },
+    "D": {
+      "item": "livingadventurers:chromenickel_steel_plate"
+    },
+    "C": {
+      "item": "livingadventurers:industrial_circuit"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:blank_blueprint",
+    "count": 2
+  }
+}

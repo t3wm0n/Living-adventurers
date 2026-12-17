@@ -1,72 +1,88 @@
 {
   "journal.open": {
     "sounds": [
-      {
-        "name": "livingadventurers:journal/close",
-        "volume": 0.9,
-        "pitch": 1.15
-      }
-    ],
-    "subtitle": "subtitles.livingadventurers.journal_open"
+      "livingadventurers:journal/open"
+    ]
   },
   "journal.close": {
     "sounds": [
-      {
-        "name": "livingadventurers:journal/close",
-        "volume": 0.9,
-        "pitch": 1.0
-      }
-    ],
-    "subtitle": "subtitles.livingadventurers.journal_close"
+      "livingadventurers:journal/close"
+    ]
   },
   "journal.page": {
     "sounds": [
-      {
-        "name": "livingadventurers:journal/page1",
-        "volume": 0.9,
-        "pitch": 1.0
-      },
-      {
-        "name": "livingadventurers:journal/page2",
-        "volume": 0.9,
-        "pitch": 1.0
-      },
-      {
-        "name": "livingadventurers:journal/page3",
-        "volume": 0.9,
-        "pitch": 1.0
-      }
-    ],
-    "subtitle": "subtitles.livingadventurers.journal_page"
+      "livingadventurers:journal/page1",
+      "livingadventurers:journal/page2",
+      "livingadventurers:journal/page3"
+    ]
   },
   "journal.scratch": {
     "sounds": [
-      {
-        "name": "livingadventurers:journal/scratch",
-        "volume": 0.9,
-        "pitch": 1.0
-      }
-    ],
-    "subtitle": "subtitles.livingadventurers.journal_scratch"
+      "livingadventurers:journal/scratch"
+    ]
   },
   "journal.stamp": {
     "sounds": [
-      {
-        "name": "livingadventurers:journal/stamp",
-        "volume": 0.9,
-        "pitch": 1.0
-      }
-    ],
-    "subtitle": "subtitles.livingadventurers.journal_stamp"
+      "livingadventurers:journal/stamp"
+    ]
   },
   "journal.tab": {
     "sounds": [
+      "livingadventurers:journal/tab"
+    ]
+  },
+  "industry.jetpack.takeoff": {
+    "subtitle": "subtitles.livingadventurers.jetpack_takeoff",
+    "sounds": [
       {
-        "name": "livingadventurers:journal/tab",
-        "volume": 0.9,
-        "pitch": 1.0
+        "name": "livingadventurers:industry/jetpack_takeoff",
+        "stream": false
       }
-    ],
-    "subtitle": "subtitles.livingadventurers.journal_tab"
+    ]
+  },
+  "industry.jetpack.thrust": {
+    "subtitle": "subtitles.livingadventurers.jetpack_thrust",
+    "sounds": [
+      {
+        "name": "livingadventurers:industry/jetpack_thrust",
+        "stream": false
+      }
+    ]
+  },
+  "industry.jetpack.landing": {
+    "subtitle": "subtitles.livingadventurers.jetpack_landing",
+    "sounds": [
+      {
+        "name": "livingadventurers:industry/jetpack_landing",
+        "stream": false
+      }
+    ]
+  },
+  "industry.drill.idle": {
+    "subtitle": "subtitles.livingadventurers.drill_idle",
+    "sounds": [
+      {
+        "name": "livingadventurers:industry/drill_idle",
+        "stream": false
+      }
+    ]
+  },
+  "industry.drill.mine": {
+    "subtitle": "subtitles.livingadventurers.drill_mine",
+    "sounds": [
+      {
+        "name": "livingadventurers:industry/drill_mine",
+        "stream": false
+      }
+    ]
+  },
+  "industry.excavator.work": {
+    "subtitle": "subtitles.livingadventurers.excavator_work",
+    "sounds": [
+      {
+        "name": "livingadventurers:industry/excavator_work",
+        "stream": false
+      }
+    ]
   }
 }

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CPC",
+    "PBP",
+    "CPC"
+  ],
+  "key": {
+    "C": {
+      "item": "livingadventurers:core_furnace_casing"
+    },
+    "P": {
+      "item": "livingadventurers:steel_plate"
+    },
+    "B": {
+      "item": "minecraft:cauldron"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:furnace_crucible",
+    "count": 1
+  }
+}

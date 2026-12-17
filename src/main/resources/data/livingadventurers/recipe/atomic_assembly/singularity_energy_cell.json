@@ -1,0 +1,26 @@
+{
+  "type": "livingadventurers:atomic_assembly",
+  "carbon_ml": 200,
+  "ferro_ml": 250,
+  "aether_ml": 100,
+  "catalysts": [
+    {
+      "ingredient": {
+        "item": "livingadventurers:superconductor_energy_cell"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "livingadventurers:quantum_matrix"
+      },
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:singularity_energy_cell",
+    "count": 1
+  },
+  "ticks": 1000,
+  "rf_per_tick": 12000
+}

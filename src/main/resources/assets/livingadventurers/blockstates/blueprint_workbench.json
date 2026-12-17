@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "livingadventurers:block/blueprint_workbench"
+    },
+    "facing=east": {
+      "model": "livingadventurers:block/blueprint_workbench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "livingadventurers:block/blueprint_workbench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "livingadventurers:block/blueprint_workbench",
+      "y": 270
+    }
+  }
+}

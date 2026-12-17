@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "formed=false": {
+      "model": "livingadventurers:block/furnace_input_valve"
+    },
+    "formed=true": {
       "model": "livingadventurers:block/furnace_input_valve"
     }
   }

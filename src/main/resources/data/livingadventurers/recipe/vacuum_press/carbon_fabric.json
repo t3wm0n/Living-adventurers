@@ -1,0 +1,23 @@
+{
+  "type": "livingadventurers:vacuum_press",
+  "center_block": "minecraft:air",
+  "reagents": [
+    {
+      "item": "livingadventurers:carbon_fiber"
+    },
+    {
+      "item": "livingadventurers:carbon_fiber"
+    },
+    {
+      "item": "livingadventurers:carbon_fiber"
+    },
+    {
+      "item": "livingadventurers:carbon_fiber"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:carbon_fabric",
+    "count": 1
+  },
+  "processing_ticks": 100
+}

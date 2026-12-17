@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TMT",
+    "PFP",
+    "CEC"
+  ],
+  "key": {
+    "T": {
+      "item": "livingadventurers:tungsten_carbide_ingot"
+    },
+    "M": {
+      "item": "livingadventurers:electric_motor"
+    },
+    "P": {
+      "item": "livingadventurers:chromenickel_steel_plate"
+    },
+    "F": {
+      "item": "livingadventurers:heavy_machine_frame"
+    },
+    "C": {
+      "item": "livingadventurers:industrial_circuit"
+    },
+    "E": {
+      "item": "livingadventurers:energy_capacitor"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:fragmentator",
+    "count": 1
+  }
+}

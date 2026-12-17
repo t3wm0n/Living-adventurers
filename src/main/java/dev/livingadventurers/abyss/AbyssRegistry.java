@@ -13,7 +13,9 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
@@ -32,6 +34,7 @@ public final class AbyssRegistry {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, ID);
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
+    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, ID);
     private static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, ID);
     private static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, ID);
 
@@ -90,19 +93,28 @@ public final class AbyssRegistry {
             () -> new AbyssalFluxBucketItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
     // ---- vacuum press ----
-    public static final DeferredBlock<Block> PRESS_CASING = BLOCKS.registerBlock("press_casing", Block::new, metal(5.0F, 8.0F));
-    public static final DeferredBlock<Block> PRESS_PEDESTAL = BLOCKS.registerBlock("press_pedestal", Block::new, metal(5.0F, 8.0F));
-    public static final DeferredBlock<PressBatteryBlock> PRESS_BATTERY = BLOCKS.registerBlock("press_battery", PressBatteryBlock::new, metal(5.0F, 8.0F));
+    private static BlockBehaviour.Properties pressPart() {
+        return metal(5.0F, 8.0F).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK);
+    }
+
+    public static final DeferredBlock<PressPartBlock> PRESS_CASING = BLOCKS.registerBlock("press_casing", PressPartBlock::new, pressPart());
+    public static final DeferredBlock<PressPedestalBlock> PRESS_PEDESTAL = BLOCKS.registerBlock("press_pedestal", PressPedestalBlock::new, pressPart());
+    public static final DeferredBlock<PressBatteryBlock> PRESS_BATTERY = BLOCKS.registerBlock("press_battery", PressBatteryBlock::new, pressPart());
     public static final DeferredBlock<PressControllerBlock> PRESS_CONTROLLER = BLOCKS.registerBlock("press_controller", PressControllerBlock::new,
-            metal(5.0F, 8.0F).lightLevel(s -> s.getValue(PressControllerBlock.ACTIVE) ? 10 : 0));
+            pressPart().lightLevel(s -> s.getValue(PressControllerBlock.ACTIVE) ? 10 : 0));
     public static final DeferredItem<BlockItem> PRESS_CASING_ITEM = ITEMS.registerSimpleBlockItem(PRESS_CASING, new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final DeferredItem<BlockItem> PRESS_PEDESTAL_ITEM = ITEMS.registerSimpleBlockItem(PRESS_PEDESTAL, new Item.Properties().rarity(Rarity.UNCOMMON));
     public static final DeferredItem<BlockItem> PRESS_BATTERY_ITEM = ITEMS.registerSimpleBlockItem(PRESS_BATTERY, new Item.Properties().rarity(Rarity.RARE));
     public static final DeferredItem<BlockItem> PRESS_CONTROLLER_ITEM = ITEMS.registerSimpleBlockItem(PRESS_CONTROLLER, new Item.Properties().rarity(Rarity.RARE));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PressPedestalBlockEntity>> PRESS_PEDESTAL_BE =
+            BLOCK_ENTITIES.register("press_pedestal", () -> BlockEntityType.Builder.of(PressPedestalBlockEntity::new, PRESS_PEDESTAL.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PressBatteryBlockEntity>> PRESS_BATTERY_BE =
             BLOCK_ENTITIES.register("press_battery", () -> BlockEntityType.Builder.of(PressBatteryBlockEntity::new, PRESS_BATTERY.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PressControllerBlockEntity>> PRESS_CONTROLLER_BE =
             BLOCK_ENTITIES.register("press_controller", () -> BlockEntityType.Builder.of(PressControllerBlockEntity::new, PRESS_CONTROLLER.get()).build(null));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<PressControllerMenu>> PRESS_CONTROLLER_MENU =
+            MENUS.register("press_controller", () -> IMenuTypeExtension.create(PressControllerMenu::new));
 
     public static final DeferredHolder<RecipeType<?>, RecipeType<VacuumPressRecipe>> VACUUM_PRESS =
             RECIPE_TYPES.register("vacuum_press", () -> RecipeType.simple(LivingAdventurers.id("vacuum_press")));
@@ -127,9 +139,11 @@ public final class AbyssRegistry {
         ITEMS.register(bus);
         ENTITIES.register(bus);
         BLOCK_ENTITIES.register(bus);
+        MENUS.register(bus);
         RECIPE_TYPES.register(bus);
         RECIPE_SERIALIZERS.register(bus);
     }
 
     private AbyssRegistry() {}
 }
+

@@ -1,9 +1,12 @@
 {
   "replace": false,
   "values": [
-    "livingadventurers:shield_of_atonement",
-    "livingadventurers:cleansed_shield_of_atonement",
-    "livingadventurers:bone_shield",
-    "livingadventurers:bone_wings"
+    "livingadventurers:hunter_exo_helmet",
+    "livingadventurers:hunter_exo_chestplate",
+    "livingadventurers:hunter_exo_leggings",
+    "livingadventurers:hunter_exo_boots",
+    "livingadventurers:hunter_jetpack",
+    "livingadventurers:void_drill",
+    "livingadventurers:singularity_jetpack"
   ]
 }

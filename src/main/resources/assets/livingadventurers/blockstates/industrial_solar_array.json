@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "formed=false,master=false": {
+      "model": "livingadventurers:block/industrial_solar_array"
+    },
+    "formed=false,master=true": {
+      "model": "livingadventurers:block/industrial_solar_array"
+    },
+    "formed=true,master=false": {
+      "model": "livingadventurers:block/industrial_solar_array"
+    },
+    "formed=true,master=true": {
+      "model": "livingadventurers:block/industrial_solar_array"
+    }
+  }
+}

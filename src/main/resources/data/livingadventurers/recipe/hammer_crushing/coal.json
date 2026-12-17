@@ -1,0 +1,12 @@
+{
+  "type": "livingadventurers:hammer_crushing",
+  "ingredient": {
+    "item": "minecraft:coal"
+  },
+  "result": {
+    "id": "livingadventurers:coal_dust",
+    "count": 1
+  },
+  "ticks": 40,
+  "bonus_chance": 0.0
+}

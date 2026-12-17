@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "livingadventurers:cermet_block"
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:cermet_ingot",
+    "count": 9
+  }
+}

@@ -97,7 +97,37 @@ public final class Config {
     public static final ModConfigSpec.IntValue DUNGEON_REWARD_COOLDOWN = B.comment("Minutes before the same player can get the boss reward again")
             .defineInRange("dungeon.rewardCooldownMinutes", 60, 0, 100000);
 
+    public static final ModConfigSpec.DoubleValue SOUND_FURNACE = B.comment("Core Furnace sound volume multiplier (0.0 = mute)")
+            .defineInRange("sound.coreFurnace", 1.0D, 0.0D, 2.0D);
+    public static final ModConfigSpec.DoubleValue SOUND_TURBINE = B.comment("Thermal Turbine rotor sound volume multiplier")
+            .defineInRange("sound.thermalTurbine", 1.0D, 0.0D, 2.0D);
+    public static final ModConfigSpec.DoubleValue SOUND_PRESS = B.comment("Vacuum Press sound volume multiplier")
+            .defineInRange("sound.vacuumPress", 1.0D, 0.0D, 2.0D);
+    public static final ModConfigSpec.DoubleValue SOUND_INDUCTION_MILL = B.comment("Induction Rolling Mill sound volume multiplier")
+            .defineInRange("sound.inductionMill", 1.0D, 0.0D, 2.0D);
+    public static final ModConfigSpec.DoubleValue SOUND_FRAGMENTATOR = B.comment("Fragmentator sound volume multiplier")
+            .defineInRange("sound.fragmentator", 1.0D, 0.0D, 2.0D);
+    public static final ModConfigSpec.DoubleValue SOUND_POLYMERIZER = B.comment("Polymerizer sound volume multiplier")
+            .defineInRange("sound.polymerizer", 1.0D, 0.0D, 2.0D);
+    public static final ModConfigSpec.DoubleValue SOUND_ASSEMBLER = B.comment("Atomic Assembler sound volume multiplier")
+            .defineInRange("sound.atomicAssembler", 1.0D, 0.0D, 2.0D);
+    public static final ModConfigSpec.DoubleValue SOUND_REACTOR = B.comment("Singularity Reactor sound volume multiplier")
+            .defineInRange("sound.singularityReactor", 1.0D, 0.0D, 2.0D);
+    public static final ModConfigSpec.DoubleValue SOUND_GENERATORS = B.comment("Storm & Abyssal Generators sound volume multiplier")
+            .defineInRange("sound.generators", 1.0D, 0.0D, 2.0D);
+    public static final ModConfigSpec.DoubleValue SOUND_EXCAVATOR = B.comment("Rotary Excavator sound volume multiplier")
+            .defineInRange("sound.rotaryExcavator", 1.0D, 0.0D, 2.0D);
+    public static final ModConfigSpec.DoubleValue SOUND_CHARGING_PAD = B.comment("Induction Charging Pad sound volume multiplier")
+            .defineInRange("sound.chargingPad", 1.0D, 0.0D, 2.0D);
+    public static final ModConfigSpec.DoubleValue SOUND_JETPACK = B.comment("Jetpack engine sound volume multiplier")
+            .defineInRange("sound.jetpack", 1.0D, 0.0D, 2.0D);
+    public static final ModConfigSpec.DoubleValue SOUND_DRILL = B.comment("Void Drill idle & mining sound volume multiplier")
+            .defineInRange("sound.voidDrill", 1.0D, 0.0D, 2.0D);
+    public static final ModConfigSpec.DoubleValue SOUND_PORTAL = B.comment("Portal Gun & Rift Portal sound volume multiplier")
+            .defineInRange("sound.portals", 1.0D, 0.0D, 2.0D);
+
     public static final ModConfigSpec SPEC = B.build();
 
     private Config() {}
 }
+

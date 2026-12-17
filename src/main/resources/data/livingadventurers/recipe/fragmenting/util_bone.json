@@ -1,0 +1,13 @@
+{
+  "type": "livingadventurers:fragmenting",
+  "ingredient": {
+    "item": "minecraft:bone"
+  },
+  "primary": {
+    "id": "minecraft:bone_meal",
+    "count": 6
+  },
+  "secondaries": [],
+  "ticks": 40,
+  "rf_per_tick": 25
+}

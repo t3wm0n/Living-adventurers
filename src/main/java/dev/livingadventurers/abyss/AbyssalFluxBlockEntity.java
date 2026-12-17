@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-/** Holds the single reagent of one pressing cell. */
+/** Holds the reagent(s) of one pressing cell. With an adjacent Flux Conveyor, accepts up to a full stack of one item type. */
 public class AbyssalFluxBlockEntity extends BlockEntity {
     private ItemStack stored = ItemStack.EMPTY;
     private boolean locked;
@@ -35,9 +35,34 @@ public class AbyssalFluxBlockEntity extends BlockEntity {
         setChanged();
     }
 
+    public boolean batchEnabled() {
+        return level != null && PressStructure.hasAdjacentConveyor(level, worldPosition);
+    }
+
     public boolean accepts(ItemStack stack) {
-        return stored.isEmpty() && !locked && !stack.isEmpty() && !stack.is(AbyssRegistry.ICHOR.get())
-                && !stack.is(AbyssRegistry.FLUX_BUCKET.get()) && getBlockState().getValue(AbyssalFluxBlock.CHARGES) >= 1;
+        if (locked || stack.isEmpty() || stack.is(AbyssRegistry.ICHOR.get())
+                || stack.is(AbyssRegistry.FLUX_BUCKET.get()) || getBlockState().getValue(AbyssalFluxBlock.CHARGES) < 1) {
+            return false;
+        }
+        if (stored.isEmpty()) return true;
+        return batchEnabled() && ItemStack.isSameItemSameComponents(stored, stack) && stored.getCount() < stored.getMaxStackSize();
+    }
+
+    /** Inserts up to maxCount items from the given stack into this flux cell. Returns amount actually inserted. */
+    public int insertFrom(ItemStack from, int maxCount) {
+        if (!accepts(from) || maxCount <= 0) return 0;
+        int limit = batchEnabled() ? from.getMaxStackSize() : 1;
+        int room = stored.isEmpty() ? limit : Math.max(0, limit - stored.getCount());
+        int move = Math.min(room, Math.min(maxCount, from.getCount()));
+        if (move <= 0) return 0;
+        if (stored.isEmpty()) {
+            stored = from.split(move);
+        } else {
+            stored.grow(move);
+            from.shrink(move);
+        }
+        sync();
+        return move;
     }
 
     public void store(ItemStack one) {
@@ -52,19 +77,30 @@ public class AbyssalFluxBlockEntity extends BlockEntity {
         return out;
     }
 
+    public void shrink(int count) {
+        if (stored.isEmpty() || count <= 0) return;
+        stored.shrink(count);
+        if (stored.isEmpty()) stored = ItemStack.EMPTY;
+        sync();
+    }
+
     private void sync() {
         setChanged();
         if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, AbyssalFluxBlockEntity be) {
-        if (level.getGameTime() % 5 != 0 || !be.stored.isEmpty() || be.locked || state.getValue(AbyssalFluxBlock.ANIMATING)) return;
+        if (level.getGameTime() % 5 != 0 || be.locked || state.getValue(AbyssalFluxBlock.ANIMATING)) return;
+        boolean batch = be.batchEnabled();
+        if (!batch && !be.stored.isEmpty()) return;
         for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, new AABB(pos))) {
             ItemStack stack = item.getItem();
             if (!be.accepts(stack)) continue;
-            be.store(stack.split(1));
-            if (stack.isEmpty()) item.discard();
-            return;
+            int moved = be.insertFrom(stack, batch ? stack.getCount() : 1);
+            if (moved > 0) {
+                if (stack.isEmpty()) item.discard();
+                return;
+            }
         }
     }
 

@@ -560,22 +560,10 @@ public final class ModRegistry {
     public static final DeferredHolder<net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType, net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType> SURFACE_PIECE =
             PIECES.register("surface", () -> (net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType) SurfacePiece::new);
 
-    private static final DeferredRegister<net.minecraft.world.item.CreativeModeTab> TABS =
-            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
-
-    public static final net.neoforged.neoforge.registries.DeferredHolder<net.minecraft.world.item.CreativeModeTab, net.minecraft.world.item.CreativeModeTab> TAB =
-            TABS.register("main", () -> net.minecraft.world.item.CreativeModeTab.builder()
-                    .title(net.minecraft.network.chat.Component.translatable("itemGroup." + ID))
-                    .icon(() -> new net.minecraft.world.item.ItemStack(MAGESTONE.get()))
-                    .displayItems((parameters, output) -> {
-                        ITEMS.getEntries().forEach(entry -> output.accept(entry.get()));
-                        dev.livingadventurers.abyss.AbyssRegistry.ITEMS.getEntries().forEach(entry -> output.accept(entry.get()));
-                    })
-                    .build());
-
     static void register(IEventBus bus) {
-        TABS.register(bus);
+        ModCreativeTabs.register(bus);
         dev.livingadventurers.abyss.AbyssRegistry.register(bus);
+        dev.livingadventurers.industry.IndustryRegistry.register(bus);
         SOUNDS.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
@@ -592,3 +580,4 @@ public final class ModRegistry {
 
     private ModRegistry() {}
 }
+

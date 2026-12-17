@@ -2,6 +2,8 @@ package dev.livingadventurers.mob;
 
 import dev.livingadventurers.Config;
 import dev.livingadventurers.ModRegistry;
+import dev.livingadventurers.industry.IndustryRegistry;
+import dev.livingadventurers.industry.teleport.RiftPortalEntity;
 import dev.livingadventurers.dungeon.ArenaFx;
 import dev.livingadventurers.dungeon.DungeonData;
 import dev.livingadventurers.dungeon.DungeonLayout;
@@ -622,8 +624,18 @@ public class CosmicHunterEntity extends Monster implements GeoEntity {
         BlockPos p = BlockPos.containing(near);
         for (int i = 0; i < 6 && level.getBlockState(p).getCollisionShape(level, p).isEmpty() && level.isLoaded(p); i++) p = p.below();
         for (int i = 0; i < 4 && !level.getBlockState(p).getCollisionShape(level, p).isEmpty(); i++) p = p.above();
-        portals.add(new Portal(new Vec3(near.x, p.getY(), near.z), type, type == P_BOLT ? 28 : 34));
+        Portal np = new Portal(new Vec3(near.x, p.getY(), near.z), type, type == P_BOLT ? 28 : 34);
+        portals.add(np);
+        spawnBossRedPortal(level, np.top(), 0.0F, RiftPortalEntity.ORIENT_HORIZONTAL_CEILING, np.duration());
         playSound(SoundEvents.ENDERMAN_TELEPORT, 1.2F, 0.5F);
+    }
+
+    /** Spawns a visible shimmering Crimson Red Rift Portal for Cosmic Hunter's attacks & warps. */
+    private void spawnBossRedPortal(ServerLevel level, Vec3 at, float yaw, int orientation, int durationTicks) {
+        RiftPortalEntity rp = new RiftPortalEntity(IndustryRegistry.RIFT_PORTAL.get(), level);
+        rp.setPos(at.x, at.y, at.z);
+        rp.configureBossVisual(yaw, orientation, Math.max(20, durationTicks));
+        level.addFreshEntity(rp);
     }
 
     private static Vector3f color(int type) {
@@ -776,6 +788,7 @@ public class CosmicHunterEntity extends Monster implements GeoEntity {
             setPose(WARP);
             setDeltaMovement(Vec3.ZERO);
             playSound(SoundEvents.PORTAL_TRAVEL, 0.6F, 1.8F);
+            spawnBossRedPortal(level, position(), getYRot(), RiftPortalEntity.ORIENT_VERTICAL, 34);
         }
         if (actTick < 19) {
             level.sendParticles(ParticleTypes.REVERSE_PORTAL, getX(), getY() + 1.2, getZ(), 12, 0.5, 0.9, 0.5, 0.2);
@@ -785,6 +798,7 @@ public class CosmicHunterEntity extends Monster implements GeoEntity {
             moveTo(dest.x, dest.y, dest.z, getYRot(), getXRot());
             getNavigation().stop();
             setDeltaMovement(Vec3.ZERO);
+            spawnBossRedPortal(level, dest, getYRot(), RiftPortalEntity.ORIENT_VERTICAL, 34);
             level.sendParticles(ParticleTypes.PORTAL, dest.x, dest.y + 1.2, dest.z, 40, 0.5, 1.0, 0.5, 0.8);
             playSound(SoundEvents.ENDERMAN_TELEPORT, 1.5F, 0.7F);
             setPose(enraged ? HOVER : NORMAL);
@@ -1031,3 +1045,4 @@ public class CosmicHunterEntity extends Monster implements GeoEntity {
         setPose(enraged ? HOVER : NORMAL);
     }
 }
+

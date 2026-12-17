@@ -1,0 +1,13 @@
+{
+  "type": "livingadventurers:core_smelting",
+  "ingredient": {
+    "item": "livingadventurers:coal_dust"
+  },
+  "result": {
+    "id": "livingadventurers:graphite",
+    "count": 1
+  },
+  "min_temp": 2000,
+  "cook_time": 60,
+  "experience": 0.8
+}

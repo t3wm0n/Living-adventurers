@@ -1,6 +1,9 @@
 {
   "variants": {
-    "": {
+    "formed=false": {
+      "model": "livingadventurers:block/furnace_heat_vent"
+    },
+    "formed=true": {
       "model": "livingadventurers:block/furnace_heat_vent"
     }
   }

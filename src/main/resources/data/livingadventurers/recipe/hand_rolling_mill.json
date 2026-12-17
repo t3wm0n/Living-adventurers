@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SIS",
+    "BHB",
+    "CCC"
+  ],
+  "key": {
+    "S": {
+      "item": "livingadventurers:steel_ingot"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "minecraft:iron_block"
+    },
+    "H": {
+      "item": "minecraft:stick"
+    },
+    "C": {
+      "item": "minecraft:smooth_stone"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:hand_rolling_mill",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "livingadventurers:block/singularity_stabilizer"
+    },
+    "active=true": {
+      "model": "livingadventurers:block/singularity_stabilizer_active"
+    }
+  }
+}

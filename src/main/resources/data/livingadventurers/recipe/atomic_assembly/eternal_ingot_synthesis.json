@@ -1,0 +1,20 @@
+{
+  "type": "livingadventurers:atomic_assembly",
+  "carbon_ml": 80,
+  "ferro_ml": 140,
+  "aether_ml": 45,
+  "catalysts": [
+    {
+      "ingredient": {
+        "item": "livingadventurers:keeper_mineral"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:eternal_ingot",
+    "count": 2
+  },
+  "ticks": 600,
+  "rf_per_tick": 6000
+}

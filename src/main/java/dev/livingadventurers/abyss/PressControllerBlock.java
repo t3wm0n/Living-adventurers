@@ -2,6 +2,7 @@ package dev.livingadventurers.abyss;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -19,10 +20,11 @@ import org.jetbrains.annotations.Nullable;
 public class PressControllerBlock extends BaseEntityBlock {
     public static final MapCodec<PressControllerBlock> CODEC = simpleCodec(PressControllerBlock::new);
     public static final BooleanProperty ACTIVE = BooleanProperty.create("active");
+    public static final BooleanProperty FORMED = PressPartBlock.FORMED;
 
     public PressControllerBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(ACTIVE, false));
+        registerDefaultState(stateDefinition.any().setValue(ACTIVE, false).setValue(FORMED, false));
     }
 
     @Override
@@ -32,12 +34,12 @@ public class PressControllerBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
-        builder.add(ACTIVE);
+        builder.add(ACTIVE, FORMED);
     }
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
+        return state.getValue(FORMED) ? RenderShape.INVISIBLE : RenderShape.MODEL;
     }
 
     @Nullable
@@ -54,14 +56,32 @@ public class PressControllerBlock extends BaseEntityBlock {
     }
 
     @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (!level.isClientSide() && !state.is(oldState.getBlock()) && level.getBlockEntity(pos) instanceof PressControllerBlockEntity be) {
+            be.recheckStructure(level);
+        }
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof PressControllerBlockEntity be) be.tryStart(player);
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof PressControllerBlockEntity be) {
+            be.recheckStructure(level);
+            if (player.isShiftKeyDown()) {
+                be.tryStart(player);
+            } else if (be.isFormedNow(level)) {
+                be.refreshDisplaySlots(level);
+                player.openMenu(be);
+            } else {
+                player.displayClientMessage(net.minecraft.network.chat.Component.translatable("msg.livingadventurers.press.incomplete"), true);
+            }
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-        if (!state.is(newState.getBlock()) && level instanceof net.minecraft.server.level.ServerLevel server
+        if (!state.is(newState.getBlock()) && level instanceof ServerLevel server
                 && level.getBlockEntity(pos) instanceof PressControllerBlockEntity be) {
             be.onBroken(server);
         }

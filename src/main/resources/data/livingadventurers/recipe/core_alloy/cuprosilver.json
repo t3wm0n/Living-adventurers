@@ -1,0 +1,24 @@
+{
+  "type": "livingadventurers:core_alloy",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "minecraft:copper_ingot"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "livingadventurers:silver_ingot"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "livingadventurers:cuprosilver_ingot",
+    "count": 3
+  },
+  "min_temp": 1100,
+  "cook_time": 70,
+  "experience": 1.2
+}

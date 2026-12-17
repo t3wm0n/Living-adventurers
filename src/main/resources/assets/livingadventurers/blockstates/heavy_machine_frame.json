@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "formed=false": {
+      "model": "livingadventurers:block/heavy_machine_frame"
+    },
+    "formed=true": {
+      "model": "livingadventurers:block/heavy_machine_frame"
+    }
+  }
+}

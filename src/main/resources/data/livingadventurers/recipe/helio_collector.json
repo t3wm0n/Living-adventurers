@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GTG",
+    "DFD",
+    "SCS"
+  ],
+  "key": {
+    "G": {
+      "item": "livingadventurers:graphene"
+    },
+    "T": {
+      "item": "livingadventurers:tungsten_glass"
+    },
+    "D": {
+      "item": "livingadventurers:dense_cobalt_plate"
+    },
+    "F": {
+      "item": "livingadventurers:heavy_machine_frame"
+    },
+    "S": {
+      "item": "livingadventurers:superconductor_cable"
+    },
+    "C": {
+      "item": "livingadventurers:carbon_fabric"
+    }
+  },
+  "result": {
+    "id": "livingadventurers:helio_collector",
+    "count": 4
+  }
+}
